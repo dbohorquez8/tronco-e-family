@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<!-- Family tree page. build.py fills in the {{PLACES}}. No outside service is called: data, photos, letters, icon and map are inside this file. Nothing about one family is written here: it all comes from that family's own folder. -->
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<title>{{TITLE}}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#141210">
+<meta name="robots" content="noindex">
+{{ICON}}
+<style>
+/*{{FONTS}}*/
+/* The colors belong to whoever is selected. v j r e: the lines of their four grandparents, always father's father, father's mother, mother's father, mother's mother. i their father and o their mother, each a mix of that side's two colors, p uncles and cousins through both of the father's parents and q through both of the mother's, softer than i and o. s brothers, sisters, nephews, children and anyone tied through both sides, w not blood, m themselves, k the head of their card. 1 the fill, 2 the other stripe when something is still to be confirmed, 3 the thin line, t the text on 1 and 2. Quiet on purpose: white is kept for the selected person and for the one main button */
+:root{color-scheme:dark;
+--bg:#141210;--ink:#f5f0e9;--soft:#b5aba0;--line:#4b443d;--hair:#35302b;--field:#1f1c19;--up:#2c2824;--slot:#191714;
+--v1:#35473c;--v2:#3f5347;--v3:#8fb59d;--vt:#f1f6f2;
+--j1:#313f54;--j2:#3b4a61;--j3:#8fadd3;--jt:#f1f5fa;
+--r1:#5a4a2c;--r2:#665536;--r3:#d9b777;--rt:#fdf6e8;
+--e1:#593b44;--e2:#66464f;--e3:#d99cab;--et:#fdf2f4;
+--i1:#7fb0b4;--i2:#92bfc2;--i3:#92c6ca;--it:#121a1b;
+--o1:#d69f6d;--o2:#e0b086;--o3:#e3ad7c;--ot:#1d140c;
+--s1:#5a4b74;--s2:#665682;--s3:#b5a2d2;--st:#f7f3fb;
+--p1:#2f6a73;--p2:#28585f;--p3:#63aab3;--pt:#f3fafb;
+--q1:#8a532b;--q2:#744422;--q3:#d08e5c;--qt:#fdf6f0;
+--w1:#24211d;--w2:#2e2a26;--w3:#8a8074;--wt:#b5aba0;
+--m1:#ffffff;--m2:#e6e1da;--m3:#e6e1da;--mt:#1c1916;--k1:#2c2824;--kt:#f5f0e9;
+/* one color per line, for the card: a and b its ground, f a strong button; 3 above is its light tone. x: more than one line, or nobody's; n: not blood */
+--va:#20352a;--vb:#416a53;--vf:#3d6b53;--ja:#1f2f47;--jb:#41618f;--jf:#406295;--ra:#40310f;--rb:#7a6128;--rf:#7d6126;--ea:#43222e;--eb:#874a5e;--ef:#8a4c61;
+--vq:#3c564e;--jq:#3c5079;--rq:#65502f;--eq:#6e3f56;--iq:#2f5f66;--oq:#7d4a26;--ia:#17363b;--ib:#326b73;--if:#2d6972;--oa:#48270f;--ob:#93562a;--of:#965628;--xa:#2f2440;--xb:#5f4780;--xf:#6d5193;--x3:#cdb6e6;--na:#2a2622;--nb:#4d443b;--nf:#5d5247;--n3:#cbbfb0;--lit:#ece3d8;
+--serif:Newsreader,"Iowan Old Style",Georgia,serif;--sans:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif}
+html{background:var(--bg)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+main{max-width:1520px;margin:auto;padding:26px 24px 56px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12;letter-spacing:-.012em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,3.6vw,46px);font-weight:400}
+h2{font-size:clamp(26px,2.4vw,32px)}
+p{margin:0;text-wrap:pretty}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+b{font-weight:600}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:start;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.act{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:4px 20px;border-radius:23px;background:var(--xf);color:#fff;font-size:16.5px;font-weight:600;line-height:1.15;text-align:center}
+/* the two views */
+#bar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-top:14px;padding:10px 0;background:var(--bg)}
+#views,.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;border-radius:26px;background:var(--field)}
+#views{display:flex}#views button{flex:1 1 auto;white-space:nowrap}.tabs:not(:has(:nth-child(3))){grid-template-columns:1fr 1fr}
+#views button,.tabs button{display:flex;gap:9px;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:22px;font-size:16.5px;font-weight:500;color:var(--soft);text-align:center}
+#views button[aria-pressed=true],.tabs button[aria-selected=true]{background:var(--up);color:var(--ink)}
+#idioma{flex:none;display:flex;padding:3px;border-radius:23px;background:var(--field)}#idioma button{min-width:42px;min-height:40px;border-radius:20px;font-size:15.5px;font-weight:500;color:var(--soft);text-align:center}#idioma button[aria-pressed=true]{background:var(--up);color:var(--ink)}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.lead{max-width:66ch;margin:4px 0 14px;color:var(--soft)}
+#title{margin-top:12px}
+/* everyone */
+.stage{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}.stage.hold{cursor:grabbing}
+.ground{position:absolute;left:0;top:0;transform-origin:0 0}.hold>.ground{will-change:transform}
+#a,.room{position:relative}.ground>svg{display:block}
+#tree>svg{position:absolute;left:0;top:0;pointer-events:none}
+#gens{position:absolute;inset:0 0 auto;height:40px;overflow:hidden;background:var(--bg);pointer-events:none}
+#gens span{position:absolute;bottom:8px;font-size:15px;line-height:1.1;color:var(--soft)}
+.ctl{position:absolute;right:12px;bottom:12px;z-index:2;display:flex;gap:8px;pointer-events:none}
+.ctl button{display:flex;align-items:center;pointer-events:auto;min-height:44px;padding:0 18px;white-space:nowrap;border-radius:22px;font-size:16px;font-weight:500;background:var(--up);box-shadow:0 2px 12px #0007}
+#tip{position:absolute;z-index:2;left:12px;right:12px;top:48px;width:fit-content;margin:auto;padding:10px 20px;border-radius:22px;color:var(--ink);background:var(--up);box-shadow:0 2px 12px #0007;line-height:1.25;text-align:center;pointer-events:none}
+#cap h1{flex:1}#cap{display:flex;align-items:center;justify-content:space-between;gap:10px}#ver,#menos{display:none}
+.who{position:absolute;display:flex;align-items:center;gap:11px;cursor:inherit;padding:0 10px 0 15px;border-radius:14px;color:var(--ct);background:var(--c1);font:500 18.5px/1.12 var(--serif);white-space:nowrap;overflow:hidden}
+.who span,.who small,.who i{display:block}.who small{margin-top:1px;font:400 14.5px/1.2 var(--sans)}.who i{margin-top:3px;font:400 14.5px/1.1 var(--sans)}
+.who.duda{background:repeating-linear-gradient(-45deg,var(--c1) 0,var(--c1) 5px,var(--c2) 5px,var(--c2) 10px)}
+.who img{flex:none;width:52px;height:100%;margin-left:-15px;object-fit:cover;pointer-events:none}.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.who:focus-visible{z-index:1}
+.mases button{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px dashed rgba(255,255,255,.55);border-radius:22px;color:var(--ink);font:500 15.5px/1 var(--sans)}
+/* find yourself */
+#find{position:relative;max-width:560px;margin:0 0 16px}
+#find label{display:block;font:500 22px/1.2 var(--serif);margin-bottom:8px}
+#find input{width:100%;height:52px;padding:0 20px;border:1px solid var(--w3);border-radius:26px;font:inherit;font-size:18px;color:var(--ink);background:var(--field)}
+#find input::placeholder{color:var(--soft);opacity:1}
+#hits{position:absolute;z-index:3;left:0;right:0;top:100%;margin-top:6px;padding:8px;border-radius:22px;background:var(--field);box-shadow:0 8px 32px #000a;max-height:330px;overflow:auto}
+#hits button{display:block;width:100%;min-height:50px;padding:8px 14px;border-radius:14px;font:500 19px/1.2 var(--serif)}#hits button:hover,#hits button:focus-visible{background:var(--up)}
+#hits small{display:block;font:400 15px/1.3 var(--sans);color:var(--soft)}#hits p{padding:8px 14px}
+#me{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin:0 0 12px;color:var(--soft)}#me b{color:var(--ink);font-weight:500}#me button,#me a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+#none{padding:28px 0;font:400 24px/1.3 var(--serif);max-width:30ch}
+/* the fan */
+.view{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chips button{min-height:44px;padding:0 18px;border-radius:22px;background:var(--field);color:var(--soft)}
+.chips button[aria-pressed=true]{background:var(--up);color:var(--ink)}
+#fan g{cursor:inherit;outline:none}#fan g:focus-visible>path:first-child{stroke:var(--ink);stroke-width:3}
+#fan text{pointer-events:none;font-family:var(--serif);font-weight:500}#fan text.y{font-family:var(--sans);font-weight:400}
+.key{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:18px;color:var(--soft)}.key span{display:inline-flex;align-items:center;gap:10px}.key span>i{flex:none;width:18px;height:18px;border-radius:6px;background:var(--c)}
+/* the stories: a map that moves along with the chapters */
+#historias{position:relative}.apes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.apes button,.otra button{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:var(--field);font:500 18px/1 var(--serif)}.apes button[aria-pressed=true]{color:var(--ink);background:var(--up);box-shadow:inset 0 0 0 1px var(--w3)}.apes i{flex:none;margin-right:9px;width:12px;height:12px;border-radius:6px;background:var(--c)}
+.mapa{position:sticky;z-index:2;overflow:hidden;background:#0c1518}.mapa svg{position:absolute;inset:0;width:100%;height:100%}.rutas path{vector-effect:non-scaling-stroke}
+.sitio{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none}.sitio i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:5px;background:var(--soft)}.sitio span{position:absolute;left:13px;top:-10px;font:500 15px/1.15 var(--serif);color:#cfc6ba;text-shadow:0 0 4px #14120f,0 0 4px #14120f,0 0 8px #14120f}.sitio small{display:none;font:400 13.5px/1.2 var(--sans);color:#d8d0c6}
+.sitio.aqui{z-index:1}.sitio.aqui i{left:-9px;top:-9px;width:18px;height:18px;border-radius:9px;background:var(--c);}.sitio u{display:none}.sitio.aqui u{display:block;position:absolute;left:-20px;top:-20px;width:40px;height:40px;border-radius:20px;border:1.5px solid var(--c)}.sitio.mudo span{display:none}.sitio.aqui span{left:22px;top:-15px;font-size:23px;color:var(--ink)}.sitio.aqui small{display:block;margin-top:1px}.sitio.izq span{left:auto;right:13px;text-align:right}.sitio.aqui.izq span{right:22px}
+.agua{position:absolute;left:0;top:0;font:italic 400 14px/1 var(--serif);color:#7fa9b8;white-space:nowrap;letter-spacing:.06em;pointer-events:none}
+.pasos{position:absolute;z-index:2;left:14px;right:14px;bottom:0;display:flex;gap:5px}.pasos button{flex:1;height:30px;padding:18px 0 9px}.pasos button::before{content:'';display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.28)}.pasos button.ya::before{background:var(--c)}
+.caps .cap{margin:0;padding-top:26px}.cap .big{display:block;font:400 46px/1 var(--serif);color:var(--c);letter-spacing:-.01em}.cap .big.sf{font-size:23px;line-height:1.2}.cap h3{margin:8px 0 8px;font-size:26px;line-height:1.15}.cap p{font-size:17.5px;line-height:1.5;color:#e6ddd2;max-width:46ch}.cap .hueco{margin-top:10px;font:italic 400 17.5px/1.4 var(--serif);color:var(--soft)}.cap .gentes{margin-top:16px}.cap .docs{margin-top:14px}
+.caps .cap.tapa{min-height:0;padding-bottom:34px}.cap.tapa .big{font-size:64px;color:var(--ink)}.cap.tapa p{font-size:19px}.cap.tapa small{display:block;margin-top:14px;font-size:15.5px;color:var(--soft)}.otra{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.mundo,.lejos .cerca{display:none}.lejos .mundo{display:inline}.sinmapa .cap{min-height:0!important;max-width:640px}.sinmapa .caps{padding-bottom:40px!important}.mapa.antes{--c:#d8cdbd}.cap.raiz .big{color:#d8cdbd}
+.salto{margin:6px 0 10px;text-align:center;color:var(--soft)}.salto i{display:block;width:2px;height:64px;margin:0 auto;background:linear-gradient(#d8cdbd 34%,transparent 34%,transparent 44%,#d8cdbd 44%,#d8cdbd 58%,transparent 58%,transparent 72%,#d8cdbd 72%,#d8cdbd 78%,transparent 78%)}.salto i:last-child{background:linear-gradient(0deg,var(--c) 34%,transparent 34%,transparent 44%,var(--c) 44%,var(--c) 58%,transparent 58%,transparent 72%,var(--c) 72%,var(--c) 78%,transparent 78%)}.salto b{display:block;margin:12px 0 6px;font:400 34px/1.1 var(--serif);color:var(--ink)}.salto p{max-width:32ch;margin:0 auto 14px;font:italic 400 17.5px/1.4 var(--serif)}
+/* the curious facts, all of them */
+.ver{display:flex;flex-wrap:wrap;align-items:flex-start;gap:18px}.ver .col{flex:1 1 380px;min-width:0}.dato+.dato{margin-top:18px}@media(max-width:440px){.ver .col{flex-basis:100%}}.dato{padding:22px 20px 18px;border-radius:26px;background:var(--field);overflow:hidden}.dato h4{font:500 23px/1.2 var(--serif);margin:0 0 4px}.dato>p{font-size:16.5px;color:#d8d0c6}.dato .docs{margin-top:12px}.vis{margin:18px 0 16px}
+.pill{display:block;padding:9px 16px 10px;border-radius:14px;color:var(--ct);background:var(--c1);font:500 18.5px/1.12 var(--serif);text-align:left}.pill small{display:block;margin-top:2px;font:400 14.5px/1.2 var(--sans)}.pill.gris{color:#d8d0c6;background:#34302a}.pill.talvez{color:var(--ink);background:none;box-shadow:none;border:1px dashed var(--w3)}
+.nube{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;margin-top:12px;line-height:1.02}.nube span{font-family:var(--serif);color:#d9cde6}.nube .gana{color:var(--ink)}.nube small{font:500 14px/1 var(--sans);margin-left:4px;color:#d9cde6;vertical-align:super}
+.cadena{list-style:none;margin:0;padding:0}.cadena li{position:relative;width:72%}.cadena li+li{margin-top:12px}.cadena li+li::before{content:'';position:absolute;left:-18px;top:-12px;width:18px;height:calc(50% + 12px);border:solid var(--w3);border-width:0 0 2px 2px;border-radius:0 0 0 12px}.cadena .pill{width:100%}
+.bandos{position:relative;display:flex}.bandos .bando{flex:1 1 0;min-width:0;padding:16px 14px}.bando.uno{padding-right:28px;border-radius:20px 0 0 20px;background:linear-gradient(100deg,#2f4364,#20283a)}.bando.der{padding-left:28px;border-radius:0 20px 20px 0;background:linear-gradient(260deg,#74333b,#3b2024);text-align:right}.bandos h5{margin:0 0 10px;font:600 15.5px/1.2 var(--sans)}.bandos button{display:block;width:100%;min-height:44px;text-align:inherit;font:500 19.5px/1.15 var(--serif);padding:8px 0}.bandos small{display:block;margin-top:3px;font:400 14.5px/1.25 var(--sans);color:#ddd5cb}.bandos .fr{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;display:grid;place-items:center;border-radius:23px;background:var(--field);color:var(--ink)}.bandos .fr svg{width:24px;height:24px}
+.dato[data-look=quote] h4{font:400 32px/1.12 var(--serif);color:#f0dcb4;letter-spacing:-.01em}.fila{display:flex;gap:10px}.fila .pill{flex:1 1 0;min-width:0}.fila.varias{flex-wrap:wrap}.fila.varias .pill{flex:0 1 auto}
+.camino{position:relative;margin:0 auto;max-width:100%}.camino svg{position:absolute;left:0;top:0}.camino>i{position:absolute;width:30px;height:20px;border-radius:7px;background:#34302a;box-shadow:inset 0 0 0 1px #8d8377}.camino .nom{position:absolute}.camino .pill{position:relative;width:100%;height:52px;padding:7px 10px 7px 13px;font-size:17px;white-space:nowrap}.camino .pill small{font-size:14px}.camino .pill+.pill{margin-top:-2px}.camino .pill.talvez{background:var(--field)}.camino.poco .pill{padding:7px 6px 7px 9px;font-size:16px}.camino.poco .pill small{font-size:13px}.camino .pill .i{position:absolute;left:calc(100% - 26px);top:8px;width:18px;height:18px}.viaje{position:relative;border-radius:20px;overflow:hidden;background:#0c1518}.viaje svg{display:block;width:100%;height:auto}
+.camino em{position:absolute;left:0;top:0;text-align:center;font:italic 400 16px/1.2 var(--serif);color:var(--soft)}
+#datos section{margin-top:10px}#datos section+section{margin-top:44px}#datos h3{font-size:25px;margin-bottom:18px}
+#datos .nombres{margin:4px 0 14px}@media(min-width:900px){.gentes button{white-space:nowrap}}
+.gentes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.gentes button{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 16px 4px 5px;border-radius:22px;background:var(--field);font:500 17px/1.15 var(--serif)}.gentes i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:17px;overflow:hidden;font:400 14px/1 var(--serif);color:var(--ct);background:var(--c1)}.gentes i img{width:34px;height:34px;object-fit:cover}
+/* one person */
+#who{background:var(--field);border-radius:26px;overflow:hidden}#who:focus-visible{outline:none}
+.rings{background-image:repeating-radial-gradient(circle at 100% 0,rgba(255,255,255,.07) 0,rgba(255,255,255,.07) 1px,rgba(255,255,255,0) 2px,rgba(255,255,255,0) 17px),var(--g)}
+#who .crown{color:var(--ink);background-color:var(--h)}
+#who header{padding:20px 24px 20px}
+#who .top{display:flex;align-items:center;gap:18px}
+.face{flex:none;display:grid;place-items:center;width:84px;height:84px;border-radius:50%;overflow:hidden;font:400 30px/1 var(--serif);color:var(--ink);background:rgba(0,0,0,.24);box-shadow:0 0 0 1px rgba(255,255,255,.28),0 0 0 6px rgba(255,255,255,.07)}.face img{display:block;width:84px;height:84px;object-fit:cover}
+#who header h2{font-size:30px;font-weight:500;line-height:1.08;overflow-wrap:anywhere}
+#who header p{margin-top:6px;font-size:16px;line-height:1.35;color:var(--lit)}#who header .top+p{margin-top:14px}
+/* a life, on one scale of years for everyone */
+.age{position:relative;height:74px;margin:20px 10px 0}
+.age>i{position:absolute;top:34px;height:2px;left:-10px;right:-10px;border-radius:1px;background:rgba(255,255,255,.34)}
+.age u{position:absolute;top:30px;height:10px;border-radius:5px;background:var(--l)}
+.age u.pre{border-radius:5px 0 0 5px;background:linear-gradient(90deg,rgba(255,255,255,0),var(--l))}.age u.pos{border-radius:0 5px 5px 0;background:linear-gradient(90deg,var(--l),rgba(255,255,255,0))}
+.age button{position:absolute;top:15px;width:30px;height:40px;margin-left:-15px}.age s{position:absolute;top:11px;left:6px;width:18px;height:18px;border:3px solid var(--h);border-radius:9px;background:var(--ink)}
+.age b,.age small{position:absolute;transform:translateX(-50%);line-height:1;white-space:nowrap}
+.age b{top:0;font:500 21px/1 var(--serif)}.age b.leve{font-weight:400;color:var(--lit)}.age small{top:56px;font-size:14px;color:var(--lit)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;padding:18px 24px 0}.acts .act{flex:1 1 auto}.acts .act:first-child{background:var(--b);color:#fff}.acts .act+.act,.acts .alt{color:var(--ink);background:var(--up);font-weight:500}
+.tabs{margin:18px 24px 0;background:var(--bg)}.tabs button{padding:0 6px;min-height:46px}
+#who .in{padding:24px 24px 32px;display:grid;gap:30px}.pane{display:grid;gap:30px}
+#who h3{font-size:22px;margin-bottom:10px}
+#who .big{font:400 22px/1.32 var(--serif)}
+.born{color:var(--soft)}
+.slim{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 18px;border-radius:16px;background:var(--bg);line-height:1.25}.slim span{flex:1}.slim small{display:block;font-size:14.5px;color:var(--soft)}.slim svg{color:var(--soft)}
+.life{list-style:none;margin:0;padding:0}
+.life li{position:relative;padding:0 0 var(--gap,30px) 66px}
+.life li::after{content:"";position:absolute;left:22px;top:52px;bottom:6px;width:2px;border-radius:1px;background:var(--l);opacity:.55}
+.life li:last-child{padding-bottom:0}.life li:last-child::after{display:none}
+.life .dot{position:absolute;left:0;top:0;display:grid;place-items:center;width:46px;height:46px;border-radius:23px;color:var(--l);background:var(--ha)}.life .dot svg{width:23px;height:23px}
+.life .on{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;min-height:46px;padding-top:4px;font-size:15.5px;line-height:1.3;color:var(--soft)}.life .on b{font:400 35px/1.05 var(--serif);letter-spacing:-.01em;color:var(--l)}
+.life .on.no{align-items:center;padding:0}
+.life .what b,.life .what p.solo{display:block;font-size:17.5px;font-weight:600;line-height:1.35;color:var(--ink)}
+.life .what p{margin-top:3px;font-size:16.5px;line-height:1.48;color:#d8d0c6}
+.life .luego{position:absolute;left:66px;bottom:19px;font:italic 400 16px/1 var(--serif);color:var(--soft)}
+.life .docs a{width:100%;min-height:46px;margin-top:8px;padding:6px 14px;border-radius:14px;background:var(--up);color:var(--ink)}.life .docs a:first-child{margin-top:6px}.life .docs svg{color:var(--l)}.life .docs a span{flex:1}
+/* the small tree in the card: parents, the person, children */
+.arbolito{--g1:12px}.arbolito ul{list-style:none;margin:0;padding:0}.arbolito i{position:absolute;display:block}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nodo{position:relative;display:flex;align-items:stretch;width:100%;min-height:64px;padding:10px 14px;border-radius:16px;overflow:hidden;color:var(--ct);background:var(--c1);font:500 17.5px/1.16 var(--serif)}
+.nodo>span{flex:1;min-width:0;display:flex;flex-direction:column}.nodo b{display:block;margin-top:1px;font-weight:500;line-height:20.5px;overflow-wrap:break-word}.nodo small{display:block;font:400 14.5px/1.3 var(--sans)}.nodo .ys{min-height:19px;margin-top:auto;padding-top:3px;box-sizing:content-box}
+.nodo.duda{background:repeating-linear-gradient(-45deg,var(--c1) 0,var(--c1) 5px,var(--c2) 5px,var(--c2) 10px)}
+.nodo img{flex:none;align-self:stretch;width:84px;min-height:84px;margin:-10px 14px -10px -14px;object-fit:cover}
+.nodo.no{color:var(--soft);background:none;border:1px dashed var(--w3);font:400 15.5px/1.25 var(--sans)}.nodo.no b{font:400 15.5px/20.5px var(--sans)!important}.nodo.no .ys{color:var(--ink)}.nodo.no u{display:block;margin-top:auto;padding-top:3px;font-weight:500;font-size:15px;color:var(--ink);text-underline-offset:4px;text-decoration-thickness:1px}
+.une{position:relative;height:34px}.une i{border:0 solid var(--l)}
+.une .a{left:calc(25% - 3px);right:50%;top:0;height:17px;border-width:0 0 2px 2px;border-radius:0 0 0 12px}.une .b{left:50%;right:calc(25% - 3px);top:0;height:17px;border-width:0 2px 2px 0;border-radius:0 0 12px 0}.une .c{left:50%;top:15px;width:2px;height:19px;margin-left:-1px;background:var(--l)}.une.uno .c{top:0;height:34px}.dos.uno,.pares.uno{grid-template-columns:62%;justify-content:center}
+.yo{width:fit-content;min-width:62%;max-width:100%;margin:0 auto;padding:14px 24px;border-radius:26px;text-align:center;color:#17131c;background:#fff;font:500 19px/1.15 var(--serif)}
+.baja{position:relative;height:60px;padding-top:18px;text-align:center}.kin .baja p{margin:0;font:400 15px/22px var(--sans);color:var(--soft)}.baja i{left:50%;top:0;width:2px;height:15px;margin-left:-1px;background:var(--l)}.baja i:last-child{top:45px}
+.nodo b{text-wrap:balance}.arbolito .ramas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 30px}.arbolito li{position:relative;display:flex}.ramas li{width:calc(50% - 15px)}.arbolito .solo li{width:62%;margin:0 auto}
+.arbolito li i{background:var(--l)}.arbolito .v{top:-12px;bottom:0;right:-16px;width:2px}.arbolito .iz:first-child .v{top:0}.arbolito .v.u{bottom:50%}.arbolito .h{top:50%;margin-top:-1px;width:15px;height:2px}.iz .h{right:-15px}.de .h{left:-15px}
+.arbolito .fin .v{left:50%;right:auto;bottom:auto;height:12px;margin-left:-1px}
+/* a photo goes across the top of its box, so two always fit side by side. Its neighbor without one keeps the same space, with the initials */
+.nodo.alta{flex-direction:column;padding-top:0}.nodo.alta img,.nodo.alta em{flex:none;align-self:auto;width:calc(100% + 28px);height:124px;min-height:0;margin:0 -14px 9px;object-fit:cover;object-position:50% 13%}.nodo.alta em{display:block;text-align:center;font:400 34px/124px var(--serif);background:rgba(0,0,0,.15)}.nodo.alta>span{flex:1 0 auto;width:100%}.nodo.no.alta{padding-top:10px;justify-content:center}.nodo.no.alta>span{flex:none}
+.hnos ul{list-style:none;margin:0;padding:0}.hnos li{display:flex}.kin .hnos h3{margin-bottom:12px!important}
+/* the grandparents, two over each parent */
+.kin .sobre{margin:0 0 8px;text-align:center;font:400 15px/22px var(--sans);color:var(--soft)}
+.pares{display:grid;grid-template-columns:1fr 1fr;gap:12px}.par{position:relative;display:flex;padding-bottom:16px}.par>div{flex:1;min-width:0;display:grid;grid-auto-rows:1fr;gap:3px}.par>i{left:50%;bottom:0;width:2px;height:16px;margin-left:-1px;background:var(--l)}
+.par .nodo{min-height:46px;padding:7px 14px;border-radius:5px}.par .nodo:first-child{border-radius:16px 16px 5px 5px}.par .nodo:last-child{border-radius:5px 5px 16px 16px}.par .nodo>span{justify-content:center}.par .nodo .ys{min-height:0;margin-top:0;padding-top:1px}
+.par .foto{min-height:76px;padding-right:8px}.par .nodo img{width:44px;min-height:60px;margin:-7px 8px -7px -14px}@media(max-width:379px){.par .nodo img{width:34px}}.par .nodo.no b{margin:0}
+.nombres{display:flex;flex-wrap:wrap;gap:6px 40px;padding:20px 22px;border-radius:20px;color:var(--ink)}.nombres h4{width:100%;margin:0;font:500 16px/1.3 var(--sans);color:var(--lit)}.nombres b{display:block;font:400 38px/1.05 var(--serif);letter-spacing:-.01em}.nombres span{font-size:15px;color:var(--lit)}
+.docs{display:grid;justify-items:start;margin-top:5px;font-size:15px;color:var(--soft)}
+.docs a,.docs span{display:inline-flex;align-items:center;gap:9px;min-height:34px;line-height:1.25;text-decoration:none}.docs a:hover{color:var(--ink);text-decoration:underline}.docs svg{width:16px;height:16px}
+.path{display:flex;flex-wrap:wrap;gap:0 8px;align-items:center;font-size:16px;margin-top:8px}
+.path button{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;min-height:44px}.path b{font-weight:500}
+.path i{font-style:normal;color:var(--soft)}.lk{padding:1px 9px;border-radius:10px;background:var(--up);font-size:14px}
+.kin{display:grid;gap:24px}.kin h3{margin-bottom:4px!important}
+.how>b{display:block;font-weight:500;margin-bottom:6px}.how p{font-size:16.5px;color:#d8d0c6}.how p+p{margin-top:10px}
+.recs{list-style:none;margin:0;padding:0}.recs li+li{border-top:1px solid var(--hair)}
+.recs a{display:flex;align-items:center;gap:14px;min-height:62px;padding:10px 0;text-decoration:none;line-height:1.3}.recs a>span{flex:1}.recs small{display:block;margin-top:2px;font-size:14.5px;color:var(--soft)}.recs svg{color:var(--soft)}
+.note{font-size:15.5px;color:var(--soft)}
+section{margin-top:56px}
+.want{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:26px 32px;margin:18px 0 0;padding:0;list-style:none;color:var(--soft)}
+.want b{display:block;font:500 20px/1.25 var(--serif);color:var(--ink);margin-bottom:6px}
+footer{margin-top:48px;color:var(--soft);font-size:15px}
+#shut{display:none;align-items:center;gap:8px;min-height:44px;margin:-10px 0 4px;font-size:16px;color:var(--lit)}#shut svg{transform:rotate(180deg);width:16px;height:16px}
+@media(min-width:900px) and (min-height:520px){
+ [data-view=abanico] .view,.open .view{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:32px;align-items:start}.view{position:relative}
+ #a,#b{height:max(420px,calc(100vh - 92px))}#b{display:flex;flex-direction:column}.room{flex:1}
+ #a,.room{display:flow-root}.ctl{position:sticky;top:calc(var(--bar,72px) + 8px);bottom:auto;right:auto;justify-content:flex-end;width:fit-content;margin:48px 12px 0 auto} /* they stay under the bar as the page moves, never over its buttons. --bar is its real height: it takes two lines when there is little room */
+ #bar{z-index:4}
+ main{padding-top:10px}#cap{min-height:0}#bar{margin:0;min-height:72px;flex-wrap:nowrap;justify-content:flex-start}h1{flex:0 1 auto;font-size:34px;line-height:1.25;margin-right:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#views{flex:none}#idioma{margin-left:auto}
+ [data-view=arbol] #title{display:none}#title{margin-top:6px}#lead{margin:0 0 12px}#me{justify-content:flex-end;margin:-48px 0 6px;pointer-events:none}#me>*{pointer-events:auto}[data-view=datos] #me,[data-view=historias] #me{display:none}
+ #datos{min-height:60vh}
+ .hilo{display:flex;align-items:flex-start;gap:56px}.mapa{flex:1.15 1 0;min-width:0;top:76px;height:calc(100vh - 150px);min-height:380px;border-radius:26px}.caps{flex:1 1 0;min-width:0;padding:4vh 0 40vh}.cap{min-height:62vh}.caps .cap.tapa{min-height:48vh}
+ #who{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto}
+ main:not([data-view=abanico]) #who{display:none}main:not([data-view=abanico]).open #who{display:block}main:not([data-view=abanico]) #shut{display:flex}}
+@media(min-width:900px) and (max-width:1120px) and (min-height:520px){h1{font-size:27px;margin-right:4px}#views button{padding:0 14px}}
+/* a phone, or a small tablet: the picture fills the screen and the page itself doesn't scroll */
+@media(max-width:899px),(max-height:519px){
+ html{height:100%;overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0;overflow:hidden}
+ main{height:100%;display:flex;flex-direction:column;padding:max(4px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left))}
+ #cap{min-height:48px}#idioma{padding:2px}#idioma button{min-height:38px}h1{font-size:23px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #ver{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;color:var(--soft)}
+ #bar{position:static;flex:none;margin:0;padding:0 0 2px}#views{flex:1 1 230px}#views button{min-height:42px;padding:0 6px;gap:7px;font-size:16px}@media(max-width:599px){#views svg{display:none}#views button{padding:0 4px;font-size:15.5px}}@media(max-width:374px){#views button{padding:0 2px;font-size:14px}}
+ #lead,[data-view=arbol] #title,[data-view=datos] #title,[data-view=historias] #title{display:none}#title{flex:none;margin:6px 0;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #me{flex:none;flex-wrap:nowrap;gap:12px;margin:0;font-size:15.5px}#me span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#me button,#me a{flex:none;min-height:40px}[data-view=abanico] #me,[data-view=datos] #me,[data-view=historias] #me{display:none}
+ #find{flex:none;width:100%;margin:6px 0 8px;z-index:3}#find label{font-size:19px;margin-bottom:6px}#find input{height:48px}
+ .view{flex:1;position:relative;display:block;min-height:0;margin-inline:calc(-1*max(14px,env(safe-area-inset-left))) calc(-1*max(14px,env(safe-area-inset-right)))}
+ #a,#b,.room,#datos,#historias{height:100%}#historias{overflow:auto;overscroll-behavior:contain}#historias .apes{padding:10px 16px 0;gap:6px}.apes button{padding:0 8px;font-size:15px}.apes i{margin-right:5px;width:9px;height:9px}.mapa{top:0;height:36vh;height:38svh;min-height:210px}.caps{padding:0 20px 34vh}.cap{min-height:46vh}#datos{overflow:auto;overscroll-behavior:contain;padding:10px 18px 28px}#datos h3{font-size:22px;margin-bottom:14px}.lista{columns:1}.chips{display:none}#none{padding:28px 16px}
+ #pie:empty{padding:0}
+ #site{flex:none;padding:8px 0 max(8px,env(safe-area-inset-bottom))}#site:empty{padding:0}
+ #who,#mas{position:fixed;z-index:4;left:0;right:0;bottom:0;height:64vh;height:64dvh;overflow:auto;overscroll-behavior:contain;border-radius:26px 26px 0 0;box-shadow:0 -2px 20px #0007;padding-bottom:env(safe-area-inset-bottom);visibility:hidden;transform:translateY(100%);transition:transform .22s,visibility .22s}
+ .open #who,.info #mas{visibility:visible;transform:none}#shut,#menos{display:flex}
+ #mas{height:82vh;height:82dvh;padding:0 18px calc(24px + env(safe-area-inset-bottom));background:var(--field)}#mas section{margin-top:32px}#mas footer{margin-top:28px}
+ #menos{position:sticky;top:0;z-index:1;align-items:center;gap:8px;width:calc(100% + 36px);min-height:52px;margin:0 -18px;padding:6px 18px 0;font-size:16px;color:var(--soft);background:var(--field)}#menos svg{transform:rotate(180deg);width:16px;height:16px}
+ #who header{padding:14px 18px 18px}#who .top{gap:16px}#who .in{padding:22px 18px 32px}.acts{padding:16px 18px 0;gap:8px}.acts .act{padding-inline:14px}.tabs{margin:14px 18px 0}
+ .face,.face img{width:74px;height:74px}.face{font-size:27px}#who header h2{font-size:26px}}
+@media(max-height:519px){#cap,#title,#me{display:none!important}#bar{padding-top:4px}#views button{min-height:38px}#who{height:78vh;height:78dvh}}
+@media(max-width:374px){#views svg{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+{{HEAD}}
+</head>
+<body>
+<main id="main" data-view="arbol">
+<div id="cap"><h1></h1><div id="idioma" role="group" hidden></div><button id="ver" data-do="mas"></button></div>
+<div id="bar"><div id="views" role="group"><button data-view="arbol"></button><button data-view="abanico"></button><button data-view="historias"></button><button data-view="datos"></button></div></div>
+<h2 id="title"></h2>
+<p class="lead" id="lead"></p>
+<p id="me" hidden></p>
+<div id="find" hidden><label for="name"></label><input id="name" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits"><div id="hits" hidden></div></div>
+<div class="view">
+ <div id="a">
+  <div class="stage" id="pan"><div class="ground" id="tree"></div><div id="gens" aria-hidden="true"></div></div>
+  <div class="ctl"><button data-do="me" hidden></button><button data-do="all"></button></div>
+ </div>
+ <div id="b" hidden>
+  <p id="none" hidden></p>
+  <div class="chips" id="chips" role="group"></div>
+  <div class="room"><div class="stage" id="round"><div class="ground"><svg id="fan" role="group"></svg></div></div>
+  <div class="ctl"><button data-do="me" hidden></button><button data-do="all"></button></div></div>
+ </div>
+ <div id="historias" hidden></div>
+ <div id="datos" hidden></div>
+ <p id="tip" hidden></p>
+ <aside id="who" tabindex="-1"></aside>
+</div>
+<div id="site"></div>
+<div id="mas" tabindex="-1"><button id="menos" data-do="menos"></button>
+<div class="key" id="key"></div>
+<section id="falta"><h2></h2><ul class="want" id="want"></ul></section>
+<footer id="foot"></footer>
+</div>
+</main>
+{{BODY}}
+<script type="application/json" id="data">{{DATA}}</script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const HUES=['v','j','r','e'];
+// ---- the words of the page. To add a language, copy one block, translate it, and use its code in "lang" or "langs" of family.json ----
+const low=s=>s.charAt(0).toLowerCase()+s.slice(1);
+const LANGS={
+es:{lang:'es',name:'Español',locale:'es',title:'Árbol familiar',tree:'Árbol',fan:'Abanico',stories:'Historias',facts:'Datos curiosos',
+ storiesLead:'De dónde viene cada apellido y por dónde pasó.',factsLead:'Lo que une a unos con otros.',everyone:'Toda la familia',everyoneLead:n=>`${n} personas. Toca a alguien para ver su historia.`,theFan:'El abanico',fanLead:'Una persona en el centro y sus ancestros alrededor.',fanOf:n=>'El abanico '+LANGS.es.of(n),ancestors:n=>`${n===1?'1 ancestro':n+' ancestros'} hasta ahora.`,
+ list:a=>a.length<2?a[0]||'':a.slice(0,-1).join(', ')+(/^(i|hi)(?!e)/i.test(a.at(-1))?' e ':' y ')+a.at(-1),of:n=>('de '+n).replace(/^de el /,'del '),
+ role:g=>g==='f'?'Mamá':'Papá',childOf:a=>'De '+LANGS.es.list(a),parentOf:(g,a)=>(g==='f'?'Mamá ':'Papá ')+LANGS.es.of(LANGS.es.list(a)),parentLow:(g,n)=>(g==='f'?'mamá ':'papá ')+LANGS.es.of(n),
+ children:g=>(n=>g.every(x=>x==='f')?n>1?'Hijas':'Hija':n===1&&g[0]==='m'?'Hijo':'Hijos')(g.length),siblings:g=>(n=>g.every(x=>x==='f')?n>1?'Hermanas':'Hermana':n===1&&g[0]==='m'?'Hermano':'Hermanos')(g.length),
+ kin(u,d,s,g,name){ // u steps up from the one who asks, d steps down, s the parent it goes through: {g, n}, with n, their name, only when both parents are called the same. '' when the word would need to know man or woman and nobody has said
+  const e=g==='f'?'a':'o',of=LANGS.es.of(name),side=u>1&&u<9?`, por el lado ${s.n?LANGS.es.of(s.n):s.g==='f'?'de la mamá':'del papá'}`:'';
+  if(!d)return u===1?LANGS.es.role(g)+' '+of:(u<5?['Abuel','Bisabuel','Tatarabuel'][u-2]+e+' '+of:`Antepasad${e} ${of}, ${u} generaciones atrás`)+side;
+  const w={'0,1':'Hij_','0,2':'Niet_','0,3':'Bisniet_','1,1':'Herman_','1,2':'Sobrin_','1,3':'Sobrin_ niet_','2,1':'Tí_','2,2':'Prim_','3,1':'Tí_ abuel_','4,1':'Tí_ bisabuel_'}[u+','+d];
+  return w&&g?w.replaceAll('_',e)+' '+of+side:''},
+ via:(q,r)=>`De ${q}, ${r}`,
+ generation:(n,me)=>n>4?n+' generaciones atrás':n<0?['Hijos y sobrinos','Nietos','Bisnietos'][-n-1]||'Más jóvenes':n?['Papás y tíos','Abuelos','Bisabuelos','Tatarabuelos'][n-1]:me?'Generación '+LANGS.es.of(me):'Los más jóvenes',
+ familyOf:(n,s)=>`Familia ${LANGS.es.of(n)} ${s.split(' ')[0]}`.trim(),keySide:s=>`Tíos y primos por ${s.n||(s.g==='f'?'la mamá':'el papá')}`,keyClose:'Hermanos, sobrinos y descendientes',
+ link:{told:'Según la familia',record:'Con documento',likely:'Por confirmar'},unsure:'por confirmar',youAre:n=>`Eres ${n}`,notMe:'No soy yo',thatsMe:'Soy yo',whoAreYou:'¿Quién eres?',findName:'Busca tu nombre',noHit:'Ese nombre no está en el árbol. Busca a tu papá o a tu mamá.',
+ backToMe:'Volver a mí',seeAll:'Ver todo',none:'Vuelve al árbol y toca a alguien para ver su abanico.',tip:'Toca a alguien para ver su historia',missing:'Lo que falta por encontrar',colorsAnd:'Los colores y lo que falta',view:'Vista',language:'Idioma',whoCenter:'Quién va en el centro',fanAria:'Abanico de ancestros. Cada anillo hacia afuera es una generación más atrás.',about:'Sobre esta persona',back:'Volver',
+ gap:(r,of,living)=>`${r} ${of}: ${living?'falta el nombre':'sin encontrar'}`,updated:d=>`Último cambio: ${d}.`,mapCredit:'Mapa: Natural Earth.',lifeAria:(a,x,alive,b,z)=>`Su vida: ${a||'desde antes de '+x} a ${alive?'hoy':b||'después de '+z}`,
+ bornIn:p=>'Nació en '+p,bornThen:'Nació por ese año',told:by=>'Según '+by,names:'Los nombres que más se repiten',between:n=>n===1?'La casilla vacía es la persona que hay entre ellos en el árbol.':`Las ${n} casillas vacías son las personas que hay entre ellos en el árbol.`,
+ inFamily:n=>'En la familia '+LANGS.es.of(n),otherBranches:'De otras ramas',surnames:'Apellidos',chapter:(i,t)=>`Capítulo ${i}: ${t}`,beginning:'El comienzo',beginning1:'Su comienzo',road:'La línea de puntos une dos lugares. No sabemos por qué camino fueron.',noDate:'Sin fecha',otherStory:'Otra historia',
+ about0:/^hacia/i,about1:/^hacia$/,rough:/^(hacia|antes|despu|entre|~)/i,later:(n,r)=>`${r?'unos ':''}${n} años después`,nameMissing:'Falta el nombre',elder:g=>g==='f'?'Abuela':'Abuelo',elderBy:(w,n)=>`${w} por ${n}`,elderMissing:w=>'Falta '+(w==='Abuela'?'la abuela':'el abuelo'),grandparents:'Abuelos',family:'Su familia',
+ leans:(rec,a,n)=>`${rec?'Este vínculo tiene documento, pero se apoya':'Además, se apoya'} en ${a.length>1?'otros por confirmar: los':'otro por confirmar: el'} de ${LANGS.es.list(a)}. Si resulta equivocado, ${n} no es de esta familia.`,
+ howKnown:'Cómo se sabe',documents:'Documentos',fsNote:'Las páginas de FamilySearch abren con una cuenta gratis.',photoCredit:'Crédito de la foto',seeFan:'Ver su abanico',putCenter:n=>`Poner a ${n} en el centro`,nameUnsure:'Falta confirmar el nombre.',linkUnsure:(g,n)=>`Falta confirmar que sea ${g==='f'?'la mamá':'el papá'} ${LANGS.es.of(n)}.`,aboveUnsure:a=>`Falta confirmar a ${LANGS.es.list(a)}, y de ahí viene.`,
+ photoOf:n=>'Foto '+LANGS.es.of(n),tabFamily:'Familia',tabStory:'Historia',backFacts:'Volver a los datos',backStory:'Volver a la historia',backTree:'Volver al árbol',backFan:'Volver al abanico',also:t=>'También aparece como '+t+'.'},
+en:{lang:'en',name:'English',locale:'en-GB',title:'Family tree',tree:'Tree',fan:'Fan',stories:'Stories',facts:'Curious facts',
+ storiesLead:'Where each surname comes from and the places it passed through.',factsLead:'What connects people in the family.',everyone:'The whole family',everyoneLead:n=>`${n} people. Tap someone to see their story.`,theFan:'The fan',fanLead:'One person in the middle and their ancestors around them.',fanOf:n=>LANGS.en.of(n)+' fan',ancestors:n=>`${n===1?'1 ancestor':n+' ancestors'} so far.`,
+ list:a=>a.length<2?a[0]||'':a.slice(0,-1).join(', ')+' and '+a.at(-1),of:n=>/s$/i.test(n)?n+'’':n+'’s',
+ role:g=>g==='f'?'Mother':'Father',childOf:a=>'Child of '+LANGS.en.list(a),parentOf:(g,a)=>(g==='f'?'Mother':'Father')+' of '+LANGS.en.list(a),parentLow:(g,n)=>LANGS.en.of(n)+(g==='f'?' mother':' father'),
+ children:g=>g.length===1?({m:'Son',f:'Daughter'}[g[0]]||'Child'):'Children',siblings:g=>g.length===1?({m:'Brother',f:'Sister'}[g[0]]||'Sibling'):g.every(x=>x==='f')?'Sisters':g.every(x=>x==='m')?'Brothers':'Brothers and sisters',
+ kin(u,d,s,g,name){const w=(m,f,n)=>g==='m'?m:g==='f'?f:n,of=LANGS.en.of(name),side=u>1&&u<9?`, on ${s.n?LANGS.en.of(s.n):s.g==='f'?'the mother’s':'the father’s'} side`:'',great=n=>'great-'.repeat(Math.max(0,n)),th=n=>['','first','second','third','fourth','fifth'][n]||n+'th';
+  if(!d)return u===1?`${of} ${w('father','mother','parent')}`:u<6?`${of} ${great(u-2)}${w('grandfather','grandmother','grandparent')}${side}`:`${of} ancestor, ${u} generations back${side}`;
+  if(!u)return`${of} ${d===1?w('son','daughter','child'):great(d-2)+w('grandson','granddaughter','grandchild')}`;
+  if(u===1)return`${of} ${d===1?w('brother','sister','sibling'):great(d-2)+w('nephew','niece','niece or nephew')}`;
+  if(d===1)return`${of} ${great(u-2)}${w('uncle','aunt','aunt or uncle')}${side}`;
+  const n=Math.min(u,d)-1,r=Math.abs(u-d);return`${of} ${n===1&&!r?'cousin':th(n)+' cousin'}${r?r===1?' once removed':r===2?' twice removed':` ${r} times removed`:''}${side}`},
+ via:(q,r)=>`Child of ${q}, ${r}`,
+ generation:(n,me)=>n>4?n+' generations back':n<0?['Children, nieces, nephews','Grandchildren','Great-grandchildren'][-n-1]||'Younger':n?['Parents, aunts, uncles','Grandparents','Great-grandparents','Great-great-grandparents'][n-1]:me?LANGS.en.of(me)+' generation':'The youngest',
+ familyOf:(n,s)=>`${LANGS.en.of((n+' '+s.split(' ')[0]).trim())} family`,keySide:s=>`Aunts, uncles, cousins on ${s.n?LANGS.en.of(s.n):s.g==='f'?'the mother’s':'the father’s'} side`,keyClose:'Brothers, sisters, nieces, nephews, descendants',
+ link:{told:'Told by the family',record:'With a record',likely:'To be confirmed'},unsure:'to be confirmed',youAre:n=>`You are ${n}`,notMe:'Not me',thatsMe:'That’s me',whoAreYou:'Who are you?',findName:'Find your name',noHit:'That name isn’t in the tree. Look for your father or mother.',
+ backToMe:'Back to me',seeAll:'See all',none:'Go back to the tree and tap someone to see their fan.',tip:'Tap someone to see their story',missing:'What is still missing',colorsAnd:'The colors and what is missing',view:'View',language:'Language',whoCenter:'Who is in the middle',fanAria:'Fan of ancestors. Each ring outward is one generation further back.',about:'About this person',back:'Back',
+ gap:(r,of,living)=>`${of} ${low(r)}: ${living?'name missing':'not found yet'}`,updated:d=>`Last change: ${d}.`,mapCredit:'Map: Natural Earth.',lifeAria:(a,x,alive,b,z)=>`Their life: ${a||'from before '+x} to ${alive?'today':b||'after '+z}`,
+ bornIn:p=>'Born in '+p,bornThen:'Born around that year',told:by=>'Told by '+by,names:'The names that repeat the most',between:n=>n===1?'The empty box is the person between them in the tree.':`The ${n} empty boxes are the people between them in the tree.`,
+ inFamily:n=>`In ${LANGS.en.of(n)} family`,otherBranches:'From other branches',surnames:'Surnames',chapter:(i,t)=>`Chapter ${i}: ${t}`,beginning:'The beginning',beginning1:'Their beginning',road:'The dotted line joins two places. We don’t know which route they took.',noDate:'No date',otherStory:'Another story',
+ about0:/^(about|around|circa|c\.)/i,about1:/^(about|around|circa|c\.)$/,rough:/^(about|around|circa|c\.|before|after|between|~)/i,later:(n,r)=>`${r?'about ':''}${n} years later`,nameMissing:'Name missing',elder:g=>g==='f'?'Grandmother':'Grandfather',elderBy:(w,n)=>`${w}, through ${n}`,elderMissing:w=>w+' missing',grandparents:'Grandparents',family:'Their family',
+ leans:(rec,a,n)=>`${rec?'This link has a record, but it rests':'It also rests'} on ${a.length>1?'others still to be confirmed: those':'another still to be confirmed: the one'} of ${LANGS.en.list(a)}. If that turns out wrong, ${n} is not from this family.`,
+ howKnown:'How we know',documents:'Records',fsNote:'FamilySearch pages open with a free account.',photoCredit:'Photo credit',seeFan:'See their fan',putCenter:n=>`Put ${n} in the middle`,nameUnsure:'The name still has to be confirmed.',linkUnsure:(g,n)=>`It still has to be confirmed that this is ${LANGS.en.parentLow(g,n)}.`,aboveUnsure:a=>`${LANGS.en.list(a)} still to be confirmed, and this line comes from there.`,
+ photoOf:n=>'Photo of '+n,tabFamily:'Family',tabStory:'Story',backFacts:'Back to the facts',backStory:'Back to the story',backTree:'Back to the tree',backFan:'Back to the fan',also:t=>'Also written as '+t+'.'}};
+const code=c=>{c=String(c||'').split('-')[0];return LANGS[c]?c:''};
+// ---- two languages: a text of the family may be written once, or once for each language, as {"es": "...", "en": "..."}. RAW keeps them all, and D has the ones of the language that shows ----
+const each=v=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length&&Object.keys(v).every(c=>LANGS[c]&&typeof v[c]==='string');
+let RAW,main,langs,KEY; // main: the language the family is written in. langs: the ones of the button
+function begin(d){RAW=d;FOTO={...FOTO,...RAW.photos};delete RAW.photos;main=code(RAW.lang)||'en';langs=[...new Set([main,...(RAW.langs||[]).map(code).filter(Boolean)])];if(RAW.langs)langs.sort((a,b)=>RAW.langs.indexOf(a)-RAW.langs.indexOf(b));D=structuredClone(RAW);M={};hues=new Map;KEY=each(RAW.title)?RAW.title[main]:RAW.title;
+ const l=kept('lang');say(langs.includes(l)?l:main);$('idioma').hidden=langs.length<2;$('idioma').innerHTML=langs.map(c=>`<button data-lang="${c}" lang="${c}" aria-label="${LANGS[c].name}">${c.toUpperCase()}</button>`).join('')}
+function say(l){ // the same people and the same places, in other words. What nobody has translated stays as it was written
+ const fill=(to,of)=>{for(const k in of){const v=of[k];if(each(v))to[k]=v[l]??v[main]??Object.values(v)[0];else if(v&&typeof v==='object')fill(to[k],v)}};fill(D,RAW);L=LANGS[l];document.documentElement.lang=l}
+function speak(l){ // someone pressed the button: everything is written again where it stands
+ if(L===LANGS[l])return;const open=$('main').classList.contains('open'),id=$('who').dataset.of,down=$('who').scrollTop,box=$('historias'),at=capi,top=()=>box.querySelectorAll('.cap')[at]?.getBoundingClientRect().top||0,was=top(),far=box.scrollTop;
+ say(l);keep('lang',l);settled='';fixed();who();head();if($('name').value)seek();
+ if(view==='abanico'&&S)center(S.id);
+ if(id&&(open||view==='abanico')){show(id);$('who').scrollTop=down}else{view==='arbol'?tree():draw();if(datos)list()}
+ if(cuento){tell1();box.scrollTop=far;const d=top()-was;wide()?scrollBy(0,d):box.scrollTop+=d;chapter(at,true)} // the chapter being read stays where it was
+ key()}
+
+const PATHS={tree:'M4 6h5M4 18h5M9 6c4 0 2 6 6 6M9 18c4 0 2-6 6-6M15 12h5',fan:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 3v6M12 15v6M3 12h6M15 12h6',
+ birth:'M12 21v-9M12 13c0-4-3-6-7-6 0 4 3 6 7 6zM12 10c0-4 3-6 7-6 0 4-3 6-7 6z',death:'M9 12h6v9H9zM12 12V9M12 3c2 2.2 2 4.4 0 6-2-1.600-2-3.800 0-6z',doc:'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',land:'M3 11l9-7 9 7M6 9v11h12V9M10 20v-6h4v6',info:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.500v.2',war:'M6 21V3M6 4h12l-3 4 3 4H6',child:'M12 9a2.700 2.700 0 1 0 0-5.400A2.700 2.700 0 0 0 12 9zM7 21v-4a5 5 0 0 1 10 0v4',school:'M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14',road:'M4 20c8 0 2-8 9-8 4 0 3-6 6-7M15 4h5v5',go:'M9 5l7 7-7 7',spark:'M9 18h6M10 21h4M9 15.500c0-1-.5-1.700-1.200-2.400a6 6 0 1 1 8.400 0c-.7.7-1.200 1.400-1.200 2.400z',pin:'M12 21c4.500-5.500 7-8.500 7-12a7 7 0 1 0-14 0c0 3.500 2.500 6.500 7 12zM12 11.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z'};
+const icon=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${PATHS[k]||PATHS.doc}"/></svg>`;
+const SITE=window.SITE||{};
+let FOTO={}; // person id -> {full, mini}: the photos, inside this file
+// A fill always brings its own letters: tint() sets both, and names of its own (--c1 --c2 --ct) that can't be mistaken for a color's
+const pic=(p,big)=>FOTO[p.id]?FOTO[p.id][big?'full':'mini']:'',doubt=p=>p.maybe||['likely','above'].includes(p.sure),tint=h=>`--c1:var(--${h}1);--c2:var(--${h}2);--ct:var(--${h}t)`;
+let D,L,M={},view='arbol',me=null,sel=null,S=null,base,C,fan,known=false,cur=null,opener=null,came=null; // me: who is looking, once they say so. sel: chosen in the tree. S: in the center of the fan. fan: everyone C comes from; known: C is me or S, so relations can be told from C
+const wide=()=>innerWidth>=900&&innerHeight>=520;
+const SIDES=['father','mother'],o=p=>p.side==='mother'?'a':'o';
+const y=a=>L.list(a),ref=p=>p.ref||p.short[0],de=p=>L.of(ref(p)),role=(q,s)=>L.role(q?sex(q):s==='father'?'m':'f'); // father and mother are two places: a parent with g set is called by g, so two mothers or two fathers read right
+const mem=k=>'tree:'+(KEY||'')+':'+k,keep=(k,v)=>{try{localStorage.setItem(mem(k),v)}catch{}},kept=k=>{try{return localStorage.getItem(mem(k))}catch{return null}};
+
+// ---- facts derived from the data ----
+function prepare(){
+ for(const p of D.people){M[p.id]=p;p.kids=[];if(/^\? - ?\?$/.test(p.ys||'')){p.dead=true;p.ys=''}} // "? - ?": dead, and no year is known
+ for(const p of D.people)for(const s of SIDES)if(p[s])M[p[s]].kids.push(p);
+ const sure=(p,c)=>{p.sure=c;for(const s of SIDES)if(p[s]){const q=M[p[s]];sure(q,q.link==='likely'?'likely':['likely','above'].includes(c)?'above':q.link)}};
+ for(const p of D.people)if(!p.kids.length)sure(p,'told');
+}
+let hues=new Map; // selected id -> person id -> color
+const tone=p=>{const a=view==='arbol'?M[sel]:S;return a?hue(a,p):'s'}; // the color of p, seen from whoever is selected in the tree or stands in the center of the fan
+function hue(a,p){let m=hues.get(a.id);
+ if(!m){const at=new Map,up=(q,b,d)=>{at.set(q.id,(at.get(q.id)||0)|(d<2?15:b));SIDES.forEach((s,i)=>{if(q[s])up(M[q[s]],d===0?i*2:d===1?1<<b+i:b,d+1)})}; // which of the four grandparents each ancestor is reached through
+  const bits=q=>SIDES.reduce((n,s)=>q[s]?n|bits(M[q[s]]):n,at.get(q.id)||0);up(a,0,0);
+  m={};for(const q of D.people){const b=bits(q);m[q.id]=q===a?'m':a.father===q.id?'i':a.mother===q.id?'o':!b?'w':HUES[[1,2,4,8].indexOf(b)]||{3:'p',12:'q'}[b]||'s'}hues.set(a.id,m)}
+ return m[p.id]}
+const four=()=>{const a=view==='arbol'?M[sel]:S;return a?SIDES.flatMap(s=>SIDES.map(t=>M[M[a[s]]?.[t]])):[]}; // their grandparents, in order, with the gaps
+function around(id){ // everyone id comes from, with depth, side and certainty counted from there
+ const out=new Map,walk=(id,d,side,kid)=>{const p=M[id];out.set(id,p);p.depth=d;p.side=side;p.kid=kid;
+  p.state=!d?'root':p.link==='likely'?'likely':['likely','above'].includes(M[kid].state)?'above':p.link;
+  for(const s of SIDES)if(p[s])walk(p[s],d+1,s,id)};
+ walk(id,0);C=M[id];fan=out}
+const has=(id,q)=>id===q||SIDES.some(s=>M[id][s]&&has(M[id][s],q)); // is q in id's fan
+const last=p=>p.kids.length?p.kids.flatMap(last):[p]; // the youngest who come from p
+const sibs=p=>p.father||p.mother?D.people.filter(x=>x!==p&&(p.father&&x.father===p.father||p.mother&&x.mother===p.mother)):[];
+const twins=p=>sibs(p).filter(x=>x.father===p.father&&x.mother===p.mother);
+const word=(w,a)=>L[w](a.map(sex));
+const from=p=>{const a=SIDES.filter(s=>p[s]).map(s=>M[p[s]].short[0]);return a.length?L.childOf(a):''};
+const sex=p=>p.g||(p.kids[0]?(p.kids[0].father===p.id?'m':'f'):'');
+const plain=p=>p.kids.length?L.parentOf(sex(p),p.kids.map(ref)):from(p); // when nobody has said who is looking
+const gone=p=>p.dead||/^\S+ - \S/.test(p.ys||'')||(p.life||[]).some(e=>e.k==='death'); // certainly dead
+const maybeHere=p=>!p.unnamed&&!gone(p)&&(p.living||place[p.id].c<4); // someone who could be looking at the page
+const sideOf=(a,s)=>{const[f,m]=SIDES.map(t=>M[a[t]]),q=M[a[s]],g=q?sex(q):s==='father'?'m':'f';return{g,n:f&&m&&sex(f)===sex(m)?ref(q):''}}; // how to say which side: with two mothers or two fathers, by name
+function kin(a,p){ // what p is to a, by blood, or '' when the words are not certain
+ const up=q=>{const m=new Map,go=(x,n,s)=>{if(m.has(x.id))return;m.set(x.id,[n,s]);for(const t of SIDES)if(x[t])go(M[x[t]],n+1,s||t)};go(q,0,'');return m};
+ const A=up(a),B=up(p);let hit=null;for(const[i,[n,s]]of A)if(B.has(i)&&(!hit||n+B.get(i)[0]<hit[0]+hit[1]))hit=[n,B.get(i)[0],s];if(!hit)return'';
+ const[u,d,s]=hit;if(!u&&!d)return'';const w=p.unnamed?'':L.kin(u,d,s?sideOf(a,s):{},sex(p),ref(a));if(w)return w;
+ const q=SIDES.map(t=>M[p[t]]).find(x=>x&&A&&[...up(x).keys()].some(i=>A.has(i)));if(!q||q===a)return'';const r=kin(a,q);return r?L.via(q.short[0],r.charAt(0).toLowerCase()+r.slice(1)):'';
+}
+const relation=p=>known?p===C?from(p):kin(C,p)||plain(p):me?kin(me,p)||plain(p):plain(p);
+const trail=p=>{const t=[p];while(p.kid)t.unshift(p=M[p.kid]);return t}; // the center first
+const home=p=>me&&has(me.id,p.id)?me.id:S&&has(S.id,p.id)?S.id:p.father||p.mother?p.id:last(p)[0].id; // whose fan shows p
+
+// ---- moving and zooming, the same for both views. A stage is the window; its ground is drawn once at full size and only moved and scaled ----
+const now=()=>performance.now(),calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+let tabbed=-1e4;addEventListener('keydown',e=>{if(e.key==='Tab')tabbed=now()},true);
+const pinched=()=>(window.visualViewport?.scale||1)>1.05; // the browser's own zoom is on: leave the fingers to it, so there is a way out
+function stage(box,opt){ // opt: pad (room around), top (kept free), max, move(v), pick(x,y,target), home(v,ms)
+ const ground=box.querySelector('.ground'),v={s:1,x:0,y:0,w:1,h:1,vw:0,vh:0,below:0,placed:false,hands:0};let run=0,rest=0;
+ const least=()=>Math.min(1,(v.vw-20)/v.w,(v.vh-opt.top-80)/v.h),axis=(p,view,size,a,b)=>size+a+b<=view?a+(view-a-b-size)/2:Math.min(a,Math.max(view-size-b,p));
+ const legal=q=>{const s=Math.min(opt.max,Math.max(least(),q.s)),a=opt.pad*(s>least()*1.02?1:0)+8;return{s,x:axis(q.x,v.vw,v.w*s,a,a),y:axis(q.y,v.vh,v.h*s,a+opt.top+(wide()&&opt.top?52:0),a+Math.max(v.below,wide()?0:60))}};
+ const paint=()=>{ground.style.transform=`translate(${v.x.toFixed(2)}px,${v.y.toFixed(2)}px) scale(${v.s.toFixed(4)})`;opt.move?.(v)};
+ v.busy=()=>{box.classList.add('hold');clearTimeout(rest);rest=setTimeout(()=>box.classList.remove('hold'),180)}; // at rest the layer goes, and the letters are drawn again at their size
+ v.stop=()=>{cancelAnimationFrame(run);run=0};
+ v.go=(q,ms)=>{v.stop();const to=legal({s:v.s,x:v.x,y:v.y,...q}),a={s:v.s,x:v.x,y:v.y};if(!ms||calm()){Object.assign(v,to);paint();return}
+  const t0=now(),f=()=>{const t=Math.min(1,(now()-t0)/ms),e=1-(1-t)**3,s=a.s*(to.s/a.s)**e,k=to.s===a.s?e:(s-a.s)/(to.s-a.s);v.s=s;v.x=a.x+(to.x-a.x)*k;v.y=a.y+(to.y-a.y)*k;v.busy();paint();run=t<1?requestAnimationFrame(f):0};f()};
+ v.by=(dx,dy)=>{const x=v.x,yy=v.y;v.go({x:x+dx,y:yy+dy});return v.x!==x||v.y!==yy};
+ v.at=(px,py,k,ms)=>{const s=Math.min(opt.max,Math.max(least(),v.s*k)),f=s/v.s;v.go({s,x:px-(px-v.x)*f,y:py-(py-v.y)*f},ms);return Math.abs(f-1)>.001}; // the point under the fingers stays there
+ v.put=(r,s,ax,ay,ms)=>v.go({s,x:v.vw*ax-(r.x+r.w/2)*s,y:opt.top+(v.vh-opt.top-v.below)*ay-(r.y+r.h/2)*s},ms);
+ v.reveal=(r,ms)=>{const s=v.s,m=18,in1=(p,a,b,size)=>size>b-a?(a+b-size)/2:Math.min(Math.max(p,a),b-size),x=v.x+r.x*s,yy=v.y+r.y*s; // move only as much as it takes
+  v.go({x:v.x+in1(x,m,v.vw-m,r.w*s)-x,y:v.y+in1(yy,opt.top+m+(wide()&&opt.top?56:0),v.vh-v.below-m,r.h*s)-yy},ms)};
+ v.all=ms=>v.go({s:least(),x:0,y:0},ms);
+ v.size=()=>{const a=box.clientWidth,b=box.clientHeight;if(!a||!b)return false;const o=[v.vw,v.vh];v.vw=a;v.vh=b;return o};
+ v.home=ms=>{if(v.size()){v.placed=true;opt.home(v,ms)}};
+ let turn=innerWidth+'x'+innerHeight;
+ v.fit=()=>{const o=v.size();if(!o)return;const t=innerWidth+'x'+innerHeight,turned=t!==turn;turn=t;if(!v.placed)return v.home();if(o[0]===v.vw&&o[1]===v.vh)return;
+  v.go(turned&&o[0]?{x:v.x+(v.vw-o[0])/2,y:v.y+(v.vh-o[1])/2}:{})}; // a turned phone keeps what was in the middle; a panel beside it moves nothing
+
+ // fingers, pen and mouse
+ const on=new Map;let mode='',from=null,ref=null,vel=null,last=null,timer=0,tapped=-1e4,dragged=false;
+ const two=()=>{const[a,b]=[...on.values()],r=box.getBoundingClientRect();return{d:Math.max(20,Math.hypot(a.x-b.x,a.y-b.y)),x:(a.x+b.x)/2-r.left,y:(a.y+b.y)/2-r.top}};
+ box.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button||pinched())return;v.stop();dragged=false;if(on.size>1)return;on.set(e.pointerId,{x:e.clientX,y:e.clientY});$('tip').hidden=true;
+  if(on.size===1){mode='';from={x:e.clientX,y:e.clientY,t:now(),on:e.target,far:e.pointerType==='mouse'?5:10};vel={x:0,y:0,t:now()}}else{mode='two';ref=two();clearTimeout(timer);last=null}});
+ addEventListener('pointermove',e=>{const p=on.get(e.pointerId);if(!p)return;if(e.pointerType==='mouse'&&!e.buttons)return lift(e); // let go outside the window
+  
+  if(on.size===2){p.x=e.clientX;p.y=e.clientY;const q=two(),s=Math.min(opt.max,Math.max(least(),v.s*q.d/ref.d)),f=s/v.s;v.hands++;v.busy();v.go({s,x:q.x-(ref.x-v.x)*f,y:q.y-(ref.y-v.y)*f});ref=q;return}
+  if(mode!=='one'){if(mode==='two'||Math.hypot(e.clientX-from.x,e.clientY-from.y)<from.far)return;mode='one';p.x=e.clientX;p.y=e.clientY;vel.t=now();return}
+  const dx=e.clientX-p.x,dy=e.clientY-p.y,t=now(),dt=Math.max(1,t-vel.t);p.x=e.clientX;p.y=e.clientY;vel={x:.6*vel.x+.4*dx/dt,y:.6*vel.y+.4*dy/dt,t};v.hands++;v.busy();v.by(dx,dy)});
+ const lift=e=>{if(!on.delete(e.pointerId))return;
+  if(mode==='two'){if(on.size===1){mode='one';vel={x:0,y:0,t:now()}}else mode='';return}
+  if(e.type==='pointercancel'){mode='';return}
+  if(mode==='one'){mode='';dragged=true;setTimeout(()=>dragged=false,60);const t=now()-vel.t;if(t<60&&!calm()&&Math.hypot(vel.x,vel.y)>.15){let t1=now();const f=()=>{const d=Math.min(40,now()-t1);t1=now();const k=.996**d;vel.x*=k;vel.y*=k;v.busy();if(Math.hypot(vel.x,vel.y)>.02&&v.by(vel.x*d,vel.y*d))run=requestAnimationFrame(f)};run=requestAnimationFrame(f)}return} // it glides to a stop
+  if(e.pointerType==='mouse')return; // a mouse, and the keyboard, use the ordinary click
+  tapped=now();const r=box.getBoundingClientRect(),x=e.clientX-r.left,yy=e.clientY-r.top,target=from.on;
+  if(last&&now()-last.t<320&&Math.hypot(last.x-x,last.y-yy)<40){clearTimeout(timer);last=null;v.hands++;v.at(x,yy,2,240);return}
+  last={x,y:yy,t:now()};clearTimeout(timer);timer=setTimeout(()=>{last=null;opt.pick(x,yy,target)},260)}; // wait for a second tap before opening anything
+ addEventListener('pointerup',lift);addEventListener('pointercancel',lift);
+ box.addEventListener('click',e=>{if(dragged||e.isTrusted&&now()-tapped<700){e.stopPropagation();e.preventDefault()}},true);
+ box.addEventListener('touchmove',e=>{if(!pinched()&&e.cancelable)e.preventDefault()},{passive:false});
+ box.addEventListener('dragstart',e=>e.preventDefault());
+ box.addEventListener('scroll',()=>{box.scrollLeft=box.scrollTop=0}); // the browser scrolls to what gets the keyboard's focus; move the ground instead
+ box.addEventListener('focusin',e=>{if(now()-tabbed>400)return;const a=box.getBoundingClientRect(),q=e.target.getBoundingClientRect();v.reveal({x:(q.left-a.left-v.x)/v.s,y:(q.top-a.top-v.y)/v.s,w:q.width/v.s,h:q.height/v.s},160)});
+ box.addEventListener('wheel',e=>{const r=box.getBoundingClientRect(),x=e.clientX-r.left,yy=e.clientY-r.top,line=e.deltaMode?16:1,notch=e.deltaMode===1||!e.deltaX&&Math.abs(e.deltaY)>=100&&Number.isInteger(e.deltaY);v.hands++;v.busy(); // a wheel zooms, two fingers on a trackpad move, and pinching there zooms. At the limit the page scrolls on
+  if(e.ctrlKey||e.metaKey){v.at(x,yy,Math.exp(-Math.max(-60,Math.min(60,e.deltaY*line))*.01));e.preventDefault()}else if(notch?v.at(x,yy,e.deltaY>0?1/1.25:1.25,110):v.by(-e.deltaX*line,-e.deltaY*line))e.preventDefault()},{passive:false});
+ let g=1;box.addEventListener('gesturestart',e=>{g=1;if(!pinched())e.preventDefault()});box.addEventListener('gesturechange',e=>{if(pinched())return;e.preventDefault();if(on.size)return;const r=box.getBoundingClientRect();v.hands++;v.busy();v.at(e.clientX-r.left,e.clientY-r.top,e.scale/g);g=e.scale}); // Safari's own gestures: on a Mac they are the trackpad
+ return v}
+let T,F,spot={},ring0={},back=null; // the tree's stage and the fan's, where each person is in them, and where the view was before a panel opened
+const here=()=>view==='arbol'?T:F,seat=id=>(view==='arbol'?spot:ring0)[id];
+const covered=()=>{const m=$('main').classList;if(wide()||!m.contains('open'))return 0;const r=$(view==='arbol'?'pan':'round').getBoundingClientRect();return Math.max(0,r.bottom-(innerHeight-$('who').offsetHeight))};
+
+// ---- the tree with everyone ----
+let place,lines,rank,lane; // place: id -> {c,y}, the middle in px. lines: [child, parent]. rank: the units of each column from top to bottom. lane: where each family's lines go down between two columns
+const tallness=p=>p.ys?72:p.short[1]?54:FOTO[p.id]?54:44; // px
+const pairOf=p=>(p.father||'')+'|'+(p.mother||'');
+// Who goes where, worked out from father and mother alone. Two rules: the parents of a person touch each other, and nobody else's family goes in between.
+// plan() only puts everyone in order: a unit is one person, or the parents of someone together, and its column is the generation. settle() then gives the heights, and lanes() keeps the lines of each family apart
+function plan(){ // columns: 0 the youngest, 1 their parents, 2 and so on
+ place={};lines=[];rank=[];const seen=new Set,size=a=>a.reduce((n,u)=>n+u.of.length,0);
+ const mates=p=>{const m=new Map;for(const k of p.kids){const q=SIDES.map(s=>k[s]).find(i=>i&&i!==p.id)||'';m.has(q)?m.get(q).push(k):m.set(q,[k])}return[...m]};
+ const fresh=p=>p&&!seen.has(p.id)&&!!seen.add(p.id),others=p=>mates(p).map(m=>M[m[0]]).filter(fresh);
+ const unit=(c,of)=>({c,of}),who=p=>({id:p.id});
+ const amid=(c,strips,own,after)=>{ // the parents go in the middle of their children: as many above as below. With brothers and sisters of their own, outside, so that no cousin lands among the children
+  if(own.some(u=>u.c<c))return after?[...strips.flat(),...own]:[...own,...strips.flat()];
+  const z=strips.map(x=>size(x.filter(u=>u.c<c))),all=size(strips.flat().filter(u=>u.c<c));let i=0,n=0;while(i<z.length&&n+z[i]/2<all/2)n+=z[i++];
+  return[...strips.slice(0,i).flat(),...own,...strips.slice(i).flat()]};
+ const strip=(p,c)=>{ // p, whoever they had children with, everyone below, and the families of those who came in
+  const g=mates(p),mom=g.findIndex(m=>m[0]===M[D.root].mother&&p.id===M[D.root].father);if(mom>=0)g.push(...g.splice(mom,1)); // the root's mother comes last: her side of the family goes below
+  const q=g.map(m=>M[m[0]]).filter(fresh),row=q.length>1?[q[0],p,...q.slice(1)]:q.length&&p.kids[0].father!==p.id?[q[0],p]:[p,...q],at=row.indexOf(p),below=g.flatMap(m=>m[1]).filter(fresh).map(k=>strip(k,c-1));
+  return amid(c,below,[...row.slice(0,at).flatMap(x=>up(x,c,0)),unit(c,row.map(who)),...row.slice(at+1).flatMap(x=>up(x,c,1))],1)};
+ const up=(p,c,after)=>{ // p's parents, everyone they come from, and p's brothers and sisters: all above p's place, or all below
+  const f=M[p.father],m=M[p.mother];if(!f&&!m)return[];
+  const a=fresh(f)?f:0,b=fresh(m)?m:0;if(!a&&!b)return[];const x=a?others(a):[],z=b?others(b):[];
+  const row=[...x.map(who),...a?[who(a)]:[],...b?[who(b)]:[],...z.map(who)];
+  const own=[...x.flatMap(q=>up(q,c+1,0)),...a?up(a,c+1,0):[],unit(c+1,row),...b?up(b,c+1,1):[],...z.flatMap(q=>up(q,c+1,1))];
+  const kin=[...new Set([a,b,...x,...z].filter(Boolean).flatMap(q=>q.kids))].filter(fresh).map(k=>strip(k,c));return amid(c+1,kin,own,after)};
+ const d=M[D.root],top=M[d.father]||M[d.mother]||d,c0=top===d?1:2;let all=[];
+ fresh(top);const mid=strip(top,c0);all=[...up(top,c0,0),...mid];
+ for(const p of D.people)if(fresh(p))all.push(...strip(p,1),...up(p,1,1)); // nobody is ever left out, even if no line reaches them
+ const low=Math.min(...all.map(u=>u.c));for(const u of all){u.c-=low;(rank[u.c]??=[]).push(u);for(const o of u.of)place[o.id]={c:u.c,y:0}}
+ for(const p of D.people)for(const s of SIDES)if(p[s])lines.push([p.id,p[s]]);
+}
+let settled='';
+function settle(){ // the heights: everyone as near as possible to their children and their parents, in the order of plan(), with nobody on top of anybody
+ const key=D.people.map(tallness).join();if(settled===key&&lane)return;settled=key;
+ const spot=new Map,units=rank.flat();
+ for(const u of units){let h=-10;for(const o of u.of){o.h=tallness(M[o.id]);h+=10;o.at=h+o.h/2;h+=o.h}u.h=h;u.y=0;u.pull=[];for(const o of u.of){o.at-=h/2;spot.set(o.id,[u,o.at])}}
+ const tie=(a,b,w)=>{a[0].pull.push([b[0],b[1]-a[1],w]);b[0].pull.push([a[0],a[1]-b[1],w])};
+ const n={};for(const p of D.people)n[pairOf(p)]=(n[pairOf(p)]||0)+1; // many children weigh together as much as one, so that an uncle stays by his own
+ for(const p of D.people){const w=1/n[pairOf(p)],a=SIDES.map(s=>spot.get(p[s])||0).filter(Boolean);if(a.length>1&&a[0][0]===a[1][0]||a.length===1)tie(spot.get(p.id),[a[0][0],a.reduce((n,x)=>n+x[1],0)/a.length],w);else for(const x of a)tie(spot.get(p.id),x,w/2)}
+ const alone=u=>u.of.length<2&&pairOf(M[u.of[0].id]);
+ for(const col of rank){let v=0;col.forEach((u,i)=>{const b=col[i-1];if(b)v+=b.h/2+u.h/2+(alone(b)&&alone(b)===alone(u)&&alone(u)!=='|'?10:26);u.s=v});col.forEach(u=>u.y=u.s-v/2)}
+ const step=col=>{let moved=0;const g=[]; // the best heights of one column while the others stay still, never closer than they may be
+  for(const u of col){let w=1e-6,z=(u.y-u.s)*1e-6;for(const[o,d,k]of u.pull)if(o!==u){w+=k;z+=k*(o.y+d-u.s)}let b={w,z,us:[u]};while(g.length&&g.at(-1).z/g.at(-1).w>=b.z/b.w){const a=g.pop();b={w:a.w+b.w,z:a.z+b.z,us:[...a.us,...b.us]}}g.push(b)}
+  for(const b of g)for(const u of b.us){const y=b.z/b.w+u.s;moved=Math.max(moved,Math.abs(y-u.y));u.y=y}return moved};
+ for(let i=0,m=9;i<400&&m>.05;i++){m=0;for(const c of i%2?[...rank].reverse():rank)m=Math.max(m,step(c))}
+ const y0=Math.min(...units.map(u=>u.y-u.h/2));for(const u of units){u.y=Math.round(u.y-y0+2);for(const o of u.of)place[o.id].y=u.y+o.at}
+ lanes()}
+function lanes(){ // between two columns each family has a place of its own to go up and down, so two families never share a line
+ lane={n:[],of:{}};const cols=rank.map(()=>new Map);
+ const add=(c,k,l,r)=>{const m=cols[c];m.has(k)||m.set(k,{k,l:[],r:[]});m.get(k).l.push(l);m.get(k).r.push(...r)};
+ for(const p of D.people){const ps=SIDES.filter(s=>p[s]).map(s=>place[p[s]].y);if(ps.length)add(place[p.id].c,pairOf(p),place[p.id].y,ps)}
+ cols.forEach((m,c)=>{const a=[...m.values()];for(const b of a){b.lo=Math.min(...b.l,...b.r);b.hi=Math.max(...b.l,...b.r)}
+  const cut=(ys,b)=>ys.filter(y=>y>b.lo+1&&y<b.hi-1).length,cost=(x,z)=>cut([...new Set(x.r)],z)+cut(z.l,x),o=[];
+  for(const b of a.filter(b=>b.hi-b.lo>1).sort((x,z)=>x.lo-z.lo)){let best=0,v=Infinity;for(let i=0;i<=o.length;i++){const t=o.reduce((n,x,j)=>n+(j<i?cost(x,b):cost(b,x)),0);if(t<v){v=t;best=i}}o.splice(best,0,b)}
+  let n=1;o.forEach((b,i)=>{b.n=0;for(let j=0;j<i;j++)if(o[j].lo<b.hi+16&&b.lo<o[j].hi+16)b.n=Math.max(b.n,o[j].n+1);n=Math.max(n,b.n+1);lane.of[b.k]=b.n});lane.n[c]=n})}
+const BOX=176,shrink=(t,f,max,sans)=>`font-size:${Math.max(12,Math.min(f,f*max/(tw(t,f,sans)*1.02))).toFixed(1)}px`; // a long surname gets smaller letters, never cut
+function tree(){
+ if(!D||view!=='arbol')return;
+ const cols=Math.max(...Object.values(place).map(q=>q.c))+1,room=0,w=BOX,w0=BOX;settle();const between=c=>Math.max(36,28+((lane.n[c]||1)-1)*8),xs=[0];for(let c=0;c<cols+room;c++)xs.push(xs[c]+BOX+between(c));
+ const X=c=>xs[c],W=X(cols-1+room)+w,Y=p=>place[p].y,bend=(c,k)=>X(c)+BOX+between(c)/2+((lane.of[k]||0)-((lane.n[c]||1)-1)/2)*8,H=Math.max(...D.people.map(p=>Y(p.id)+tallness(p)/2));
+ spot={};for(const p of D.people){const c=place[p.id].c;spot[p.id]={x:X(c),y:Y(p.id)-tallness(p)/2,w:c?w:w0,h:tallness(p)}}T.w=W;T.h=H;
+ const t=$('tree');t.style.width=W+'px';t.style.height=H+'px';
+ const up=new Set,go=id=>{up.add(id);for(const s of SIDES)if(M[id][s])go(M[id][s])};if(sel)go(sel);
+ const under=new Set,dn=p=>{under.add(p.id);p.kids.forEach(dn)};if(sel)dn(M[sel]);
+ const path=([a,b])=>{const x1=X(place[a].c)+(place[a].c?w:w0),x2=X(place[b].c),y1=Y(a),y2=Y(b),k=M[a];
+  const m=bend(place[a].c,pairOf(k)),q=y2-y1,r=Math.min(12,Math.abs(q)/2),s=Math.sign(q);
+  return Math.abs(q)<1?`M${x1} ${y1}H${x2}`:Math.abs(q)<20?`M${x1} ${y1}H${m-13}C${m} ${y1} ${m} ${y2} ${m+13} ${y2}H${x2}`:`M${x1} ${y1}H${m-r}Q${m} ${y1} ${m} ${y1+s*r}V${y2-s*r}Q${m} ${y2} ${m+r} ${y2}H${x2}`};
+ const on=([a,b])=>up.has(a)&&up.has(b)||under.has(a)&&under.has(b);
+ const thin=lines.map(l=>on(l)?'':`<path d="${path(l)}"/>`).join('');
+ const thick=lines.filter(on).map(l=>`<path d="${path(l)}" stroke="var(--${tone(M[l[1]])}3)"/>`).join('');
+ const zero=me?place[me.id].c:0,heads=c=>L.generation(c-zero,me?ref(me):'');
+ $('gens').innerHTML=[...Array(cols)].map((_,c)=>`<span data-x="${X(c)}" data-w="${c?w:w0}">${esc(heads(c))}</span>`).join('');
+ t.innerHTML=`<svg width="${W}" height="${H}" fill="none"><g stroke="var(--line)" stroke-width="1">${thin}</g><g stroke-width="1.750">${thick}</g></svg>`
+  +D.people.map(p=>[p,place[p.id]]).sort((a,b)=>a[1].c-b[1].c||a[1].y-b[1].y).map(([p,q])=>{const a=p.short,f=pic(p),max=BOX-27-(f?48:0),d=doubt(p);
+   return`<button class="who${p.id===sel?' me':''}${d?' duda':''}" data-tree="${esc(p.id)}" aria-pressed="${p.id===sel}" style="left:${X(q.c)}px;top:${Y(p.id)-tallness(p)/2}px;height:${tallness(p)}px;width:${BOX}px;${tint(tone(p))}">${f?`<img src="${f}" alt="" loading="lazy">`:''}<span><span style="${shrink(a[0],18.5,max)}">${esc(a[0])}</span>${a[1]?`<small style="${shrink(a[1],14.5,max,1)}">${esc(a[1])}</small>`:''}${p.ys?`<i>${esc(p.ys)}</i>`:''}${d?`<span class="sr">${L.unsure}</span>`:''}</span></button>`}).join('');
+ key();over(T)}
+function over(v){const g=$('gens');g.hidden=v.s<.6;if(!g.hidden)for(const e of g.children){e.style.left=v.x+e.dataset.x*v.s+'px';e.style.width=e.dataset.w*v.s+'px'}} // the names of the generations stay on top
+function look(id){ // bring the chosen person out from under the panel, and remember where the view was
+ const v=here(),q=seat(id);if(!q||!v.size())return;if(!v.placed)v.home();if(back?.v!==v)back={v,s:v.s,x:v.x,y:v.y,hands:v.hands,id};else if(back.id!==id)back.id=null;
+ v.below=covered();v.reveal(q,220)}
+function near(x,yy){ // who is under the finger, or within a few millimetres
+ const px=(x-T.x)/T.s,py=(yy-T.y)/T.s;let best=null,d0=16/T.s;for(const id in spot){const q=spot[id],d=Math.hypot(Math.max(q.x-px,0,px-q.x-q.w),Math.max(q.y-py,0,py-q.y-q.h));if(d<d0||!d){d0=d;best=id}}return best}
+function choose(id){if(T.vw&&T.s<.45&&spot[id])return T.put(spot[id],1,.4,.4,300);go(id)} // too small to read: come closer first
+function iam(id){me=id?M[id]:null;keep('yo',id||'');base=null;who();head();if(datos)list();if(cuento){owner=sel;tell1()}if(view==='arbol')tree();else if(S)center(S.id)}
+function who(){
+ document.querySelectorAll('[data-do=me]').forEach(b=>b.hidden=!me);$('find').hidden=!!me;$('me').hidden=!me||!D.askWho;if(!me)return;
+ $('me').innerHTML=`<span>${L.youAre(`<b>${esc(me.name)}</b>`)}</span><button data-out="1">${L.notMe}</button>`}
+const flat=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function seek(){
+ const q=flat($('name').value.trim()),box=$('hits');box.hidden=!q;$('name').setAttribute('aria-expanded',!!q);if(!q)return;
+ const all=D.people.filter(maybeHere).concat(D.people.filter(p=>!maybeHere(p))),hit=all.filter(p=>!p.unnamed&&q.split(/\s+/).every(w=>flat(p.name).split(' ').some(x=>x.startsWith(w)))).slice(0,8);
+ box.innerHTML=hit.map(p=>`<button data-${maybeHere(p)?'am':'id'}="${esc(p.id)}">${esc(p.name+(p.maybe?` (${L.unsure})`:''))}<small>${esc(from(p)||plain(p))}</small></button>`).join('')||`<p>${L.noHit}</p>`}
+
+
+// ---- the fan: every place in a generation gets the same room ----
+const ctx=document.createElement('canvas').getContext?.('2d');
+const tw=(s,f,sans)=>{ctx.font=sans?'400 '+f+'px "Hanken Grotesk",Arial,sans-serif':'500 '+f+'px Newsreader,Georgia,serif';return ctx.measureText(s).width};
+function cells(){
+ const out=[],deep=Math.min(10,Math.max(1,...[...fan.values()].map(p=>p.depth))) /* ten rings at most: the eleventh would hold two thousand places */,put=(p,of,side,d,i)=>{
+  const a=180+i*360/2**d;out.push({p,of,side,d,a,b:a+360/2**d}); // the father's half is on the left
+  if(d<deep)for(const s of SIDES)put(p&&p[s]&&M[p[s]],p,s,d+1,2*i+(s==='mother'))};
+ put(S,null,null,0,0);return{out,deep};
+}
+const pt=(r,a)=>[(r*Math.sin(a*Math.PI/180)).toFixed(2),(-r*Math.cos(a*Math.PI/180)).toFixed(2)].join(' ');
+const ring=(r1,r2,a,b)=>{const L=b-a>180?1:0;return`M${pt(r1,a)}L${pt(r2,a)}A${r2} ${r2} 0 ${L} 1 ${pt(r2,b)}L${pt(r1,b)}A${r1} ${r1} 0 ${L} 0 ${pt(r1,a)}Z`};
+function label(c,r1,r2,i){ // the biggest text that fits: along the arc, or outward. The years come along when the name stays readable
+ const t=c.p?c.p.short:['?',''],two=t.filter(Boolean),mid=(c.a+c.b)/2,span=Math.min(c.b-c.a,175)*Math.PI/180,rw=r2-r1,min=11,K=.8;
+ const cut=two[0].lastIndexOf(' '),sets=[two,[two[0]],...(cut>0?[[two[0].slice(0,cut),two[0].slice(cut+1)]]:[]),...(two[1]?[[two[1]]]:[])];
+ const fit=(ls,n)=>{const k=ls.map((_,j)=>j<ls.length-n?1:K),sum=k.reduce((a,b)=>a+b,0); // the last n lines are smaller
+  for(let f=18.5;f>=min&&(!n||f*K>=min-1.6);f-=.5){const h=f*1.06,wmax=Math.max(...ls.map((s,j)=>tw(s,f*k[j],j>=ls.length-n)));
+   const arc=sum*h<=rw-(f>13?14:4)&&wmax<=span*(r1+(rw-sum*h)/2)-(f>13?20:8);if(arc||wmax<=rw-(f>13?14:8)&&sum*h<=span*r1-4)return{ls,k,sum,f,h,arc,n}}};
+ let best;for(const ls of sets)if(best=fit(ls,0))break;
+ if(c.wrap&&two[1]){const w=two[0].split(' ');for(let j=1;j<w.length;j++){const q=fit([w.slice(0,j).join(' '),w.slice(j).join(' '),two[1]],0);if(q&&(!best||best.ls!==two||q.f>best.f+1))if(!best||best.ls.length<3||q.f>best.f)best=q}} // beside a photo a long name takes three lines, so that no surname is lost
+ if(!best)return{t:'',f:0};
+ const more=c.p?.ys&&best.ls.length<3?[[c.p.ys]]:[];
+ search:for(const a of more)for(const ls of best.ls.length===two.length&&best.ls[1]===two[1]?[two]:[best.ls]){const q=fit([...ls,...a],a.length);if(q&&q.f>=Math.min(best.f-5,12)){best=q;break search}}
+ const{ls,k,sum,f,h,arc,n:ny}=best,all=!two[1]||ls.includes(two[1])&&(ls.length>1&&ls[0]!==two[1]),yr=n=>n>=ls.length-ny?' class="y"':'',m=((mid%360)+360)%360,pos=k.map((_,n)=>k.slice(0,n).reduce((a,b)=>a+b,0)+k[n]/2-sum/2); // middle of each line, from the middle of the block
+ if(arc){const low=m>90&&m<270,q=Math.min((c.b-c.a)/2,88);
+  return{f,arc,all,n:ls.length,t:ls.map((s,n)=>{const r=(r1+r2)/2+(low?1:-1)*(pos[n]*h+f*k[n]*.32),A=low?mid+q:mid-q,B=low?mid-q:mid+q,id='t'+i+'_'+n;
+   return`<path id="${id}" d="M${pt(r,A)}A${r.toFixed(2)} ${r.toFixed(2)} 0 0 ${low?0:1} ${pt(r,B)}" fill="none"/><text${yr(n)} font-size="${(f*k[n]).toFixed(1)}" text-anchor="middle"><textPath href="#${id}" startOffset="50%">${esc(s)}</textPath></text>`}).join('')}}
+ const flip=m>180,rot=flip?m+90:m-90,x=(r1+r2)/2*(flip?-1:1);
+ return{f,arc,all,n:ls.length,t:ls.map((s,n)=>`<text${yr(n)} font-size="${(f*k[n]).toFixed(1)}" text-anchor="middle" transform="rotate(${rot})" x="${x}" y="${(pos[n]*h+f*k[n]*.32).toFixed(1)}">${esc(s)}</text>`).join('')};
+}
+const halves=t=>{const w=t.split(' ');let best;for(let j=1;j<w.length;j++){const a=[w.slice(0,j).join(' '),w.slice(j).join(' ')],n=Math.max(...a.map(x=>tw(x,20)));if(!best||n<best.n)best={a,n}}return best.a}; // a long name in two even lines
+function spread(c,r1,r2,i){ // a photo fills one end of the place, beside the name, cut by the place's own edges, and ends in a straight edge where the name begins. Never a strip where the face is lost
+ const rw=r2-r1,m=(r1+r2)/2,ang=c.b-c.a,mid=(((c.a+c.b)/2)%360+360)%360,low=mid>90&&mid<270,plain=label(c,r1,r2,i);
+ const frame=t=>{const[s1,s2,a,b]=t.box,P=[];for(let k=0;k<=8;k++)for(const r of[s1,s2])P.push(pt(r,a+(b-a)*k/8).split(' ').map(Number));
+  const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),W=Math.max(...xs)-Math.min(...xs),H=Math.max(...ys)-Math.min(...ys),z=t.z=Math.max(W,H);t.x=Math.min(...xs)+W/2-z/2;t.y=Math.min(...ys)-(z-H)*.3;
+  let seen=0,all=0;for(let u=-4;u<=4;u++)for(let v=-4;v<=4;v++)if(u*u+v*v<=16){const x=t.x+z*(.5+u*.045),y=t.y+z*(.4+v*.055),r=Math.hypot(x,y),q=((Math.atan2(x,-y)*180/Math.PI-a)%360+360)%360;all++;seen+=r>=s1&&r<=s2&&q<=b-a} // how much of where a face goes is inside
+  t.k=t.f*Math.min(t.w,70)*Math.min(1,(1.35*H/W)**3)*(t.n<Math.min(plain.n,2)?.6:1)*(t.c>1.9*t.w&&Math.abs(Math.cos(mid*Math.PI/180))>.6?.4:1);t.seen=seen/all;t.ok=t.seen>=.8;return t}; // a wide, low cut loses the face
+ const beside=(n,wrap)=>{const q=Math.min(ang*.45,rw*n/m*57.3),w=q*m/57.3,side=low?[c.b-q,c.b]:[c.a,c.a+q];return w<30?[]:[frame({...label({...c,wrap,a:low?c.a:c.a+q,b:low?c.b-q:c.b},r1,r2,i),box:[r1,r2,...side],w})]}; // along the arc: the end where the name starts
+ const outer=[.54,.48,.42].flatMap(n=>{const h=Math.min(rw*n,ang*r2/57.3*1.05);return h<20?[]:[frame({...label(c,r1,r2-h,i),box:[r2-h,r2,c.a,c.b],w:h,c:ang*r2/57.3})]}); // a narrow place: the outer end
+ const best=a=>a.filter(t=>t.f>=11&&t.f>=plain.f*.5).sort((x,z)=>z.k-x.k)[0];let good=best([...beside(.95),...outer]);
+ if(good&&!good.ok)good=best([.95,.8,.66].flatMap(n=>beside(n,1)).filter(t=>t.ok&&(t.all||!plain.all)))||best([...beside(.95),...outer].filter(t=>t.ok))||(good.seen>=.6?good:0); // a long name: a smaller photo and up to three lines, so that both fit
+ if(!good)return plain;
+ return{t:`<clipPath id="f${i}"><path d="${ring(...good.box)}"/></clipPath><image href="${pic(c.p,good.z>120)}" x="${good.x.toFixed(1)}" y="${good.y.toFixed(1)}" width="${good.z.toFixed(1)}" height="${good.z.toFixed(1)}" preserveAspectRatio="xMidYMid slice" clip-path="url(#f${i})"/>${good.t}`,w:good.w}}
+function draw(){
+ if(view!=='abanico')return;$('none').hidden=!!S;$('round').parentNode.hidden=!S;if(!S){$('chips').hidden=true;return}
+ if(C!==S||!known){around(S.id);known=true}
+ const{out,deep}=cells(),W=1000,R=W/2-3;
+ const hub=R*(deep<4?.2:deep<6?.15:.13),wt=Array.from({length:deep},(_,i)=>[1.1,1.2,1.3,1.3,1.35,1.4,1.35][i]||1.1),sum=wt.reduce((a,b)=>a+b,0);
+ const rs=[0,hub];for(const w of wt)rs.push(rs.at(-1)+(R-hub)*w/sum);
+ const on=cur?new Set(trail(cur).map(p=>p.id)):new Set;let top='',bare='';const odd=new Set;
+ ring0={};for(const c of out)if(c.p){const r1=rs[c.d],r2=rs[c.d+1],q=c.d?pt((r1+r2)/2,(c.a+c.b)/2).split(' ').map(Number):[0,0],h=c.d?(r2-r1)*.55:hub;ring0[c.p.id]={x:W/2+q[0]-h,y:W/2+q[1]-h,w:2*h,h:2*h}}F.w=F.h=W;
+ const g=out.map((c,i)=>{const r1=rs[c.d],r2=rs[c.d+1],edge=c.d>4?1:1.5;
+  if(!c.p){if(!c.of||c.of.living){bare+=ring(r1,r2,c.a,c.b);return''}const l=role(null,c.side);
+   return`<g data-gap="${esc(c.of.id)}" aria-label="${esc(L.gap(l,de(c.of),c.of.living))}"><path d="${ring(r1,r2,c.a,c.b)}" fill="var(--slot)" stroke="var(--bg)" stroke-width="${edge}"/><g fill="var(--soft)">${label({...c,p:{short:[l,'']}},r1,r2,'g'+i).t}</g></g>`}
+  const p=c.p,h=tone(p),ink=`var(--${h}t)`,f=pic(p,1),bad=c.d&&(p.state==='likely'||p.state==='above');if(bad)odd.add(h);
+  const shape=c.d?ring(r1,r2,c.a,c.b):`M0 ${-hub+2}A${hub-2} ${hub-2} 0 1 1 0 ${hub-2}A${hub-2} ${hub-2} 0 1 1 0 ${-hub+2}Z`;
+  const face=!c.d&&f,text=c.d?(f?spread:label)(c,r1,r2,i).t:face?`<clipPath id="h${i}"><path d="${shape}"/></clipPath><image href="${f}" x="${-hub}" y="${-hub}" width="${2*hub}" height="${2*hub}" preserveAspectRatio="xMidYMid slice" clip-path="url(#h${i})"/>`:(tw(p.short[0],24)>1.65*hub&&p.short[0].includes(' ')?halves(p.short[0]):p.short.slice(0,1)).map((t,i,a)=>{let z=27;while(tw(t,z)>hub*(a.length>1?1.65:2)-(a.length>1?0:6)&&z>8)z-=.5;return`<text text-anchor="middle" y="${(z*.32+(i-(a.length-1)/2)*z*1.05).toFixed(1)}" font-size="${z}">${esc(t)}</text>`}).join('');
+  if(face){const t=p.short[0];let z=18;while(tw(t,z)>1.7*hub&&z>10)z-=.5;const w=tw(t,z)+22,y=hub-9;top+=`<g pointer-events="none"><rect x="${(-w/2).toFixed(1)}" y="${(y-13).toFixed(1)}" width="${w.toFixed(1)}" height="26" rx="13" fill="var(--${h}1)" stroke="var(--bg)" stroke-width="3"/><text text-anchor="middle" y="${(y+z*.31).toFixed(1)}" font-size="${z}" fill="${ink}">${esc(t)}</text></g>`} // the whole face, with the name on its lower edge
+  if(cur&&on.has(p.id)&&c.d)top+=`<path d="${ring(r1+1,r2-1,c.a+60/r2,c.b-60/r2)}" fill="none" stroke="var(--ink)" stroke-width="${p===cur?2.5:1.25}" stroke-linejoin="round" pointer-events="none"/>`;
+  return`<g data-id="${esc(p.id)}" role="button" tabindex="0" aria-label="${esc([p.name+', '+relation(p),c.d&&['likely','above'].includes(p.state)?L.unsure:'',p.years,p.place].filter(Boolean).join('. '))}"><path d="${shape}" fill="${bad?`url(#duda-${h})`:`var(--${h}1)`}" stroke="var(--bg)" stroke-width="${edge}"/><g fill="${ink}">${text}</g></g>`}).join('');
+ const svg=$('fan'),V=W/2;svg.setAttribute('viewBox',`${-V} ${-V} ${W} ${W}`);svg.style.width=svg.style.height=W+'px';svg.innerHTML=`<defs>${[...odd].map(h=>`<linearGradient id="duda-${h}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="8" y2="8" spreadMethod="repeat">${[[0,1],[.5,1],[.5,2],[1,2]].map(([o,n])=>`<stop offset="${o}" stop-color="var(--${h}${n})"/>`).join('')}</linearGradient>`).join('')}</defs><path d="${bare}" fill="var(--slot)" stroke="var(--bg)" stroke-width="1"/>${g}${top}`;key();
+}
+function center(id){
+ const was=S;S=M[id];if(me&&has(me.id,id))base=me;else if(!S.kids.length||!base||!has(base.id,id))base=S;
+ around(id);known=true;if(cur&&!fan.has(cur.id))cur=null;
+ const ids=[...(me&&me!==base?[me.id]:[]),base.id,...SIDES.flatMap(s=>SIDES.map(t=>M[base[s]]?.[t])).filter(Boolean)];if(!ids.includes(id))ids.push(id);
+ $('chips').hidden=ids.length<2;
+ $('chips').innerHTML=ids.map(i=>`<button data-mid="${esc(i)}" aria-pressed="${i===id}">${esc(ids.some(q=>q!==i&&M[q].short[0]===M[i].short[0])?M[i].name:M[i].short[0])}</button>`).join('');
+ head();draw();if(was!==S)F.home(F.placed&&was?260:0);
+}
+
+// ---- the words around the picture ----
+function head(){
+ document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===(datos?'datos':cuento?'historias':view)));
+ const[t,l]=cuento?[L.stories,L.storiesLead]:datos?[L.facts,L.factsLead]:view==='arbol'?[L.everyone,L.everyoneLead(D.people.length)]:!S?[L.theFan,L.fanLead]:[L.fanOf(ref(S)),L.ancestors(fan.size-1)];
+ $('title').textContent=t;$('lead').textContent=l}
+function key(){ // the four families, by the grandparents of whoever is selected
+ const q=four(),a1=view==='arbol'?M[sel]:S;$('key').innerHTML=q.map((p,i)=>p?`<span><i style="--c:var(--${HUES[i]}3)"></i>${esc(L.familyOf(ref(p),p.short[1]||''))}</span>`:'').join('')+(q.some(Boolean)||a1?[['p','father'],['q','mother'],['s','']].filter(([h])=>a1&&D.people.some(x=>hue(a1,x)===h)).map(([h,s])=>`<span><i style="--c:var(--${h}3)"></i>${esc(s?L.keySide(sideOf(a1,s)):L.keyClose)}</span>`).join(''):'');$('key').hidden=!$('key').innerHTML}
+function fixed(){
+ $('menos').innerHTML=icon('go')+L.back;
+ document.querySelectorAll('#idioma button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L.lang));
+ const set=(s,t)=>document.querySelectorAll(s).forEach(e=>e.textContent=t),aria=(s,t)=>document.querySelectorAll(s).forEach(e=>e.setAttribute('aria-label',t));
+ document.title=D.title||L.title;set('h1',D.title||L.title);set('[data-do=me]',L.backToMe);set('[data-do=all]',L.seeAll);set('#none',L.none);set('#tip',L.tip);set('#find label',L.whoAreYou);$('name').placeholder=L.findName;set('#falta h2',L.missing);
+ aria('#ver,#mas',L.colorsAnd);aria('#views',L.view);aria('#idioma',L.language);aria('#chips',L.whoCenter);aria('#fan',L.fanAria);aria('#who',L.about);
+ for(const[v,i,t]of[['arbol','tree',L.tree],['abanico','fan',L.fan],['historias','road',L.stories],['datos','spark',L.facts]])document.querySelector(`#views [data-view=${v}]`).innerHTML=icon(i)+`<span>${t}</span>`;
+ document.querySelector('#views [data-view=historias]').hidden=!D.stories?.length;document.querySelector('#views [data-view=datos]').hidden=!D.facts?.length;
+ $('falta').hidden=!D.missing?.length;$('want').innerHTML=(D.missing||[]).map(s=>`<li><b>${esc(s.what)}</b>${esc(s.why)}</li>`).join('');
+ const[yy,m,d]=(D.updated||'').split('-').map(Number);
+ $('foot').textContent=[yy?L.updated(new Date(yy,m-1,d).toLocaleDateString(L.locale,{day:'numeric',month:'long',year:'numeric'})):'',D.map?L.mapCredit:'',D.note||''].filter(Boolean).join(' ')}
+function swap(v){ // the curious facts and the stories lie over the tree, which keeps the chosen person
+ const over=v==='datos'||v==='historias',was=datos?'datos':cuento?'historias':view;if(v===was)return;$('tip').hidden=true;
+ if(over){if(view==='abanico')turn('arbol');else shut(true)}else if(v!==view)turn(v);else shut(true);datos=v==='datos';cuento=v==='historias';
+ $('a').hidden=over||view!=='arbol';$('b').hidden=over||view==='arbol';$('datos').hidden=!datos;$('historias').hidden=!cuento;$('main').dataset.view=over?v:view;head();if(datos){list();$('datos').scrollTop=0}else if(cuento){owner=sel;tell1()}else if(view==='arbol'){tree();T.placed?T.fit():T.home()}}
+function turn(v){ // the chosen person comes along both ways
+ if(v===view)return;shut(true);const p=v==='arbol'?cur||S:M[sel]||me,old=sel;view=v;keep('vista',v);$('main').dataset.view=v;$('a').hidden=v!=='arbol';$('b').hidden=v==='arbol';
+ if(v==='arbol'){sel=p?.id||null;came=sel;cur=null;head();tree();if(!T.placed)T.home();else{T.fit();if(sel&&sel!==old)T.put(spot[sel],Math.max(T.s,.8),.4,.45)}}
+ else{if(!p){S=null;head();draw();return}
+  const s=S&&sel&&sel===came&&has(S.id,sel)?S:M[p.father||p.mother?p.id:home(p)];cur=p===s?null:p;center(s.id);if(!F.placed)F.home();else F.fit();if(cur&&F.vw)F.reveal(ring0[cur.id]);if(wide())show(p.id)}}
+function mine(){ // back to the visitor, in the view that is open
+ if(!me)return;shut(true);if(view==='arbol'){sel=me.id;tree();T.home(300)}else{cur=null;if(S!==me)center(me.id);else draw();F.home(300);if(wide())show(me.id)}}
+
+// ---- one person ----
+const when=t=>{const m=String(t||'').match(/\d{4}/);if(!m)return null;const r=(t.slice(0,m.index)+t.slice(m.index+4)).replace(/\sde\s*$/,'').trim();return{y:+m[0],r:r.charAt(0).toLowerCase()+r.slice(1)}};
+// ---- curious facts, always seen from the person on the card and their family by blood ----
+const blood=(a,q)=>hue(a,q)!=='w'||SIDES.some(s=>a[s]===q.id);
+function steps2(a,b){const up=q=>{const m=new Map,go=(x,n)=>{if(m.has(x.id)&&m.get(x.id)<=n)return;m.set(x.id,n);for(const s of SIDES)if(x[s])go(M[x[s]],n+1)};go(q,0);return m},A=up(a),B=up(b);let n=99;for(const[i,k]of A)if(B.has(i))n=Math.min(n,k+B.get(i));return n} // degrees by blood
+function facts(p,most=3){ // what p has in common with someone first, then what people of p's family have, the closest first. Three at most
+ const all=(D.facts||[]).map((c,i)=>({...c,own:c.who.includes(p.id),i,n:Math.min(...c.who.map(k=>blood(p,M[k])?steps2(p,M[k]):99))})).filter(c=>c.own||c.n<99).sort((a,b)=>b.own-a.own||a.n-b.n||a.i-b.i).slice(0,most);
+ return[all.filter(c=>c.own),all.filter(c=>!c.own)]}
+const kin2=(p,q)=>{const r=blood(p,q)?kin(p,q):'';return r?', '+r.charAt(0).toLowerCase()+r.slice(1):''};
+const given=p=>{const i=p.short[1]?p.name.indexOf(' '+p.short[1].split(' ')[0]):-1;return i<0?p.name:p.name.slice(0,i)};
+function names(p){ // the names most repeated in p's family. Whether a name is a man's or a woman's comes from people we know, never from the name. The highest count wins; a first and second name together only breaks a tie
+ const n=new Map,put=(k,q,two)=>{const v=n.get(k)||{k,two,c:0,m:0,f:0};v.c++;const s=sex(q);if(s)v[s]++;n.set(k,v)};
+ for(const q of D.people)if(!q.unnamed&&(!p||blood(p,q))){const g=given(q),w=g.replace(/ (de|del) .*/,'').split(' ');new Set(w).forEach(x=>put(x,q));if(g.includes(' '))put(g,q,true)}
+ const best=s=>{const a=[...n.values()].filter(v=>v[s]>v[s==='m'?'f':'m']&&v.c>1),top=Math.max(0,...a.map(v=>v.c)),b=a.filter(v=>v.c===top);return b.some(v=>v.two)?b.filter(v=>v.two):b};
+ return['m','f'].map(best).filter(a=>a.length&&a.length<3).flat().map(v=>[v.k,v.c])}
+// the lines of the visitor's four grandparents that p belongs to: their color on the card. Someone from one line has one, a cousin two, a brother or sister four
+const rama=q=>{const h=hue(me||M[D.root],q);return h==='m'?'s':h}; // the side of the visitor's family someone is from
+const lined=p=>{const a=me||M[D.root],two=SIDES.map((s,n)=>{const q=M[a[s]],g=q?SIDES.map(t=>M[q[t]]):[],known=g.filter(Boolean),side=n?'o':'i';
+  if(!known.length)return q&&steps2(q,p)<99?[side]:[]; // nobody above that parent yet: the whole side is one color
+  const l=g.flatMap((x,i)=>x&&steps2(x,p)<99?[HUES[n*2+i]]:[]);return l.length===1&&known.length===1&&(has(p.id,q.id)&&p!==a&&!has(p.id,a[SIDES[1-n]]||'-')||[p.father,p.mother].includes(known[0].id))?[side]:l});
+ return two[0].length&&two[1].length?two.flatMap((l,n)=>l.length<two[1-n].length?[...l,...l]:l):two.flat()}; // each side takes half of the card
+function dress(e,p){const l=lined(p),side=({vj:'i',re:'o',i:'i',o:'o'})[l.join('')],h=side||(l.length===1?l[0]:l.length?'x':'n'),set=(k,v)=>e.style.setProperty(k,v),two=l.length>1&&!side; // the father's whole side is cyan, the mother's orange
+ set('--g',two?`linear-gradient(118deg,${l.map(k=>`var(--${k}q)`).join(',')})`:`linear-gradient(155deg,var(--${h}b),var(--${h}a) 78%)`);
+ set('--h',`var(--${two?l[0]:h}b)`);set('--ha',`var(--${h}a)`);set('--l',`var(--${h}3)`);set('--b',`var(--${h}f)`)}
+let AGE; // one scale of years for every card, so that lives can be compared
+const scale=()=>AGE??=(()=>{const now=new Date().getFullYear(),ys=D.people.flatMap(p=>[...(p.ys||'').matchAll(/\d{4}/g),...(p.life||[]).flatMap(e=>[...(e.when||'').matchAll(/\d{4}/g)])].map(m=>+m[0])),lo=Math.min(now-150,Math.floor((Math.min(now,...ys)-15)/10)*10),hi=now+4,gap=hi-lo>330?100:50,marks=[];for(let v=Math.ceil((lo+gap*.16)/gap)*gap;v<hi-gap*.16;v+=gap)marks.push(v);return{lo,hi,marks}})();
+function span(p,ev){ // an end nobody knows fades out, and so does a life that goes on
+ const m=/^(~?\d{4}|\?) - ?(~?\d{4}|\?)?$/.exec(p.ys||''),n=x=>x&&x!=='?'?+x.replace('~',''):null,a0=n(m?.[1]),b0=n(m?.[2]),alive=!!m&&m[2]===undefined,end=ev.findIndex(e=>e.k==='death');
+ const E=(end<0?ev:ev.slice(0,end+1)).map((e,i)=>({e,i})).filter(({e})=>e.t&&!(b0&&e.t.y>b0)),ys=[a0,b0,...E.map(q=>q.e.t.y)].filter(Boolean);if(!ys.length)return''; // papers made after a death are not part of the life
+ const{lo,hi,marks}=scale(),YEAR=new Date().getFullYear(),a=Math.min(...ys),b=Math.max(...ys),X=v=>(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo)*100,w=(l,r)=>`left:${X(l)}%;width:${X(r)-X(l)}%`,far=X(b)-X(a),T=[a0?m[1]:'',b0?m[2]:''];
+ const at=new Map;for(const{e,i}of E)at.has(e.t.y)||at.set(e.t.y,[e,i]);
+ return`<div class="age" role="group" aria-label="${esc(L.lifeAria(T[0],a,alive,T[1],b))}"><i></i>${marks.map(v=>`<small style="left:${X(v)}%">${v}</small>`).join('')}${a0?'':`<u class="pre" style="${w(a-15,a)}"></u>`}${b>a?`<u style="${w(a,b)}"></u>`:''}${alive?`<u class="pos" style="${w(b,Math.max(YEAR,b+12))}"></u>`:b0?'':`<u class="pos" style="${w(b,b+15)}"></u>`}${[...at].map(([v,[e,i]])=>`<button data-ev="${i}" style="left:${X(v)}%" aria-label="${esc((e.when||v)+': '+(e.title||e.text))}"><s></s></button>`).join('')}${b0&&!at.has(b0)?`<button tabindex="-1" aria-hidden="true" style="left:${X(b0)}%"><s></s></button>`:''}<b class="${a0?'':'leve'}" style="left:${b>a&&far<17?X(a)-(17-far)/2:X(a)}%">${esc(T[0]||a)}</b>${b>a?`<b class="${b0?'':'leve'}" style="left:${far<17?X(b)+(17-far)/2:X(b)}%">${esc(T[1]||b)}</b>`:''}</div>`}
+const birth=p=>p.born?[{when:p.born.when||'',text:p.born.place?L.bornIn(p.born.place):L.bornThen,k:'birth'}]:[]; // someone with only a birth: that is their story so far
+const docs=(a,by)=>{const c=(a||[]).map(k=>D.sources[k]).filter(Boolean).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${icon('doc')}<em>${esc(s.short||s.title)}</em></a>`).join('')+(by?`<span>${esc(L.told(by))}</span>`:'');return c?`<div class="docs">${c}</div>`:''};
+const fact=(c,from,people)=>`<div><b>${esc(c.title)}</b><p>${esc(c.text)}</p>${from}${people}</div>`;
+const repeated=(a,p)=>{if(!a.length)return'';const top=new Map(a),n=new Map;for(const q of D.people)if(!q.unnamed&&(!p||blood(p,q)))new Set(given(q).replace(/ (de|del) .*/,'').split(' ')).forEach(x=>n.set(x,(n.get(x)||0)+1)); // every name that repeats, as big as it is common. The first of men's and women's stand out
+ for(const[k,c]of a)n.set(k,c);const all=[...n].filter(([k,c])=>c>2&&(top.has(k)||!a.some(([t])=>t.includes(' ')&&t.split(' ').includes(k)))).sort((x,z)=>z[1]-x[1]||x[0].localeCompare(z[0])).slice(0,9);if(!all.length)return'';const most=all[0][1];
+ return`<div class="nombres rings" style="--g:linear-gradient(120deg,var(--xb),var(--xa))"><h4>${L.names}</h4><div class="nube">${all.map(([k,c])=>`<span${top.has(k)?' class="gana"':''} style="font-size:${Math.round(18+42*((c-1)/Math.max(1,most-1))**.8)}px">${esc(k)}<small>${c}</small></span>`).join('')}</div></div>`};
+const face0=q=>pic(q)?`<img src="${pic(q)}" alt="">`:esc(q.short[0][0]+((q.short[1]||'')[0]||''));
+// ---- a look of its own for each kind of curious fact ----
+const two=a=>{const l=a.split(/(?=<article )/).filter(Boolean),h=[0,0],o=['',''],tall={trip:3,sides:2.6,chain:2.6,cross:2.4,kin:2.4};l.forEach(x=>{const i=h[1]<h[0]?1:0;o[i]+=x;h[i]+=tall[/data-look="(\w+)/.exec(x)?.[1]]||1.5});return o.filter(Boolean).map(x=>`<div class="col">${x}</div>`).join('')}; // two columns on a wide screen, the shorter one first
+const pill=(k,more='',cls='',first='')=>{const p=M[k];return`<button class="pill${cls}${tone(p)==='w'?' gris':''}" data-id="${esc(k)}" style="${tint(tone(p))}">${esc(first||p.short[0])}<small>${esc([p.short[1],more].filter(Boolean).join(', '))}</small></button>`};
+// how far apart people are in the tree: the shortest way from one to the other, up to a parent or down to a child, each person in between a blank box on the row of their generation
+const beside=k=>[...SIDES.map(t=>M[M[k][t]]).filter(Boolean).map(p=>[p.id,-1]),...D.people.filter(p=>SIDES.some(t=>p[t]===k)).map(p=>[p.id,1])];
+function way(a,b,through=[]){const far={[a]:0},line=[a];for(let i=0;i<line.length&&!(b in far);i++)for(const[k]of beside(line[i]))if(!(k in far)){far[k]=far[line[i]]+1;line.push(k)}
+ if(!(b in far))return null;const all=[];const back=(k,w)=>{if(k===a)return all.push([k,...w]);for(const[q]of beside(k))if(far[q]===far[k]-1)back(q,[k,...w])};back(b,[]);
+ return all.find(w=>through.every(k=>w.includes(k))&&(through.length||w.includes(sel)))||all[0]} // several ways of the same length: the one through the chosen person
+let roomy=314;
+function camino(from,to,{named=[],icon:ic='',maybe=[],kin=''}={}){const w=way(from[0],to[0],named);if(!w)return'';let v=0;const lv=w.map((k,i)=>i?v+=beside(w[i-1]).find(([q])=>q===k)[1]:0),top=Math.min(...lv),W=roomy,RH=58,n=w.length-1,show=i=>i===0?from:i===n?to:named.includes(w[i])?[w[i]]:null;
+ const near=i=>lv[i?i-1:Math.min(1,n)],plus=i=>((show(i)?.length||1)-1)*50,rise=w.map((k,i)=>near(i)>lv[i]?plus(i):0),drop=w.map((k,i)=>near(i)>lv[i]?0:plus(i)); // several people at one end: away from the line, up when it leaves below
+ const head=(kin?46:0)+Math.max(0,...w.map((k,i)=>rise[i]-(lv[i]-top)*RH)),y=lv.map(l=>head+27+(l-top)*RH),half=i=>show(i)?26:10,H=Math.max(...w.map((k,i)=>y[i]+half(i)+drop[i]))+2;
+ let BW=Math.min(152,W*.482),x; // from left to right, with room between boxes at the same height. What is left over is shared out, and when there is none the boxes get narrower
+ for(;;BW-=6){x=[];w.forEach((k,i)=>{x[i]=i?x[i-1]+8:BW/2;for(let j=0;j<i;j++)if(y[i]-half(i)-rise[i]<y[j]+half(j)+drop[j]+4&&y[j]-half(j)-rise[j]<y[i]+half(i)+drop[i]+4)x[i]=Math.max(x[i],x[j]+(show(i)?BW/2:15)+(show(j)?BW/2:15)+8)});const free=W-BW/2-x[n];if(free>=0||BW<84){x=x.map((q,i)=>n?q+free*i/n:q);break}}
+ const line=w.slice(1).map((k,i)=>{const[a,b]=lv[i]<lv[i+1]?[i,i+1]:[i+1,i],y1=y[a]+half(a),y2=y[b]-half(b),m=(y1+y2)/2;return`<path d="M${x[a].toFixed(1)} ${y1}C${x[a].toFixed(1)} ${m} ${x[b].toFixed(1)} ${m} ${x[b].toFixed(1)} ${y2}"/>`}).join('');
+ const blank=w.length-w.filter((k,i)=>show(i)).length;
+ return`<div class="camino${BW<145?' poco':''}" style="width:${W}px;height:${H}px"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none" stroke="#8d8377" stroke-width="1.5" aria-hidden="true">${line}${kin?`<path stroke-dasharray="4 5" d="M${x[0].toFixed(1)} ${y[0]-30}C${x[0].toFixed(1)} 14 ${x[n].toFixed(1)} 14 ${x[n].toFixed(1)} ${y[n]-30}"/>`:''}</svg>${kin?`<em style="width:${W}px">${esc(kin)}</em>`:''}${w.map((k,i)=>{const s=show(i);return s?`<div class="nom" style="left:${(x[i]-BW/2).toFixed(1)}px;top:${y[i]-26-rise[i]}px;width:${BW.toFixed(1)}px">${s.map(q=>pill(q,'',(maybe.includes(q)?' talvez':'')+(ic?' con':'')).replace('</button>',(ic?icon(ic):'')+'</button>')).join('')}</div>`:`<i style="left:${(x[i]-15).toFixed(1)}px;top:${y[i]-10}px"></i>`}).join('')}</div>${blank?`<p class="sr">${L.between(blank)}</p>`:''}`}
+const LOOKS={list:c=>`<div class="fila varias">${c.who.map(k=>pill(k)).join('')}</div>`,
+ chain:c=>`<ol class="cadena">${c.who.map((k,i)=>`<li style="margin-left:${i*24}px">${pill(k,M[k].ys,'',given(M[k]))}</li>`).join('')}</ol>`, // from father to son, as in the tree
+ sides:c=>`<div class="bandos">${c.sides.map(([h,w],i)=>`<div class="bando ${i?'der':'uno'}"><h5>${esc(h)}</h5>${w.map(k=>`<button data-id="${esc(k)}">${esc(M[k].short.join(' '))}<small>${esc(c.proof?.[k]||'')}</small></button>`).join('')}</div>`).join('')}<div class="fr" aria-hidden="true">${icon('war')}</div></div>`,
+ quote:c=>`<div class="fila">${c.who.slice().reverse().map(k=>pill(k)).join('')}</div>`,
+ cross:c=>camino(c.sides[0],c.sides[1],{icon:'pin',maybe:c.maybe}),
+ arc:c=>camino([c.who[1]],[c.who[0]]),
+ kin:c=>camino([c.who[0]],[c.who[1]],{named:[c.who[2]],kin:c.maybeKin}),
+ trip:c=>{if(!D.map)return LOOKS.list(c);const ids=[...new Set(c.trips.flatMap(t=>t.slice(1)))],W=350,H=330,m=camera(ids,W,H,54);m.x+=14;
+  const f=roomy/W,dot=ids.map(k=>{const p=XY(k);return[(p[0]*m.s+m.x)*f,(p[1]*m.s+m.y)*f]}),kept=[],side=ids.map((k,i)=>{const[x,y]=dot[i],wd=D.places[k].n.length*7.6+15,hit=(a,b)=>a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]&&b[1]<a[3]; // each name goes where it covers no other name, and no other point if it can be helped
+   const at=(c.left?.includes(k)?[1,0]:[0,1]).map(l=>({l,b:l?[x-wd,y-10,x+5,y+10]:[x-5,y-10,x+wd,y+10]})).filter(o=>o.b[0]>2&&o.b[2]<roomy-2&&!kept.some(q=>hit(q,o.b))),best=at.find(o=>!dot.some(([a,b],j)=>j!==i&&hit(o.b,[a-5,b-5,a+5,b+5])))||at[0];if(best)kept.push(best.b);return best?best.l?' izq':'':' mudo'});return`<div class="viaje">${ground(m,W,H,c.trips.map(([k,a,b])=>[a,b,`var(--${tone(M[k])}3)`]))}${ids.map((k,i)=>{const p=XY(k);return`<div class="sitio${side[i]}" style="left:${((p[0]*m.s+m.x)/W*100).toFixed(2)}%;top:${((p[1]*m.s+m.y)/H*100).toFixed(2)}%"><i></i><span>${esc(D.places[k].n)}</span></div>`}).join('')}</div>`}};
+
+// ---- the stories of the surnames: chapters, and a map drawn from public-domain outlines (Natural Earth). No outside service, so nobody learns who is reading ----
+const merc=b=>Math.log(Math.tan(Math.PI/4+b*Math.PI/360))*180/Math.PI,PT=([a,b])=>{const[lon,lat,k]=D.map.frame;return[(a-lon)*k,(merc(lat)-merc(b))*k]},XY=k=>PT(D.places[k].at),FAR=1700,distant=(w,s)=>w/s>FAR; // Mercator, about 1.1 km to a unit in the middle of the map. Beyond FAR units across, the outlines of the whole world take over
+function camera(ids,w,h,pad=70,most=1.75){const a=ids.map(XY),xs=a.map(p=>p[0]),ys=a.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),s=Math.min(most,(w-2*pad)/Math.max(1,x1-x0),(h-1.6*pad)/Math.max(1,y1-y0));return{s,x:w/2-(x0+x1)/2*s,y:h/2-(y0+y1)/2*s}}
+const curve=(a,b)=>{const[x1,y1]=XY(a),[x2,y2]=XY(b),k=.16;return`M${x1.toFixed(1)} ${y1.toFixed(1)}Q${((x1+x2)/2+(y2-y1)*k).toFixed(1)} ${((y1+y2)/2-(x2-x1)*k).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`};
+const cuts=new Map,cut=d=>{if(!cuts.has(d)){const out=[];for(const s of d.split('M')){if(!s)continue;const[h,r='']=s.replace('z','').split('l'),n=r.split(' ').map(Number);let[x,y]=h.split(' ').map(Number);const x0=x,y0=y; // the outlines in short pieces: drawn whole, a long one takes seconds on a slow device
+  for(let i=0;i<n.length;i+=200){let q=`M${x} ${y}l${n.slice(i,i+200).join(' ')}`;for(let j=i;j<Math.min(n.length,i+200);j+=2){x+=n[j];y+=n[j+1]}if(i+200>=n.length&&s.endsWith('z'))q+=`L${x0} ${y0}`;out.push(`<path d="${q}"/>`)}}cuts.set(d,out.join(''))}return cuts.get(d)};
+const ground=(m,w,h,trips=[])=>{const g=D.map,p=(d,a)=>{if(!d)return'';const f=/fill="[^"]+"/.exec(a)?.[0],l=a.replace(/fill="[^"]+"/,'').replace(/stroke-width="([\d.]+)"/,'style="stroke-width:calc($1px*var(--k))"');return(f?`<path d="${d}" ${f}/>`:'')+`<g ${l}>${cut(d)}</g>`}, // --k undoes the zoom, so lines keep their width
+ round='stroke-linejoin="round" stroke-linecap="round"';return`<svg${distant(w,m.s)?' class="lejos"':''} viewBox="0 0 ${w} ${h}" aria-hidden="true"><g class="suelo" fill="none" style="--k:${1/m.s}" transform="translate(${m.x.toFixed(2)} ${m.y.toFixed(2)}) scale(${m.s.toFixed(4)})"><g class="mundo">${p(g.world,`stroke="#17303a" stroke-width="9" ${round}`)}${p(g.world,'stroke="#4e6a70" stroke-width="3"')}${p(g.world,'fill="#1b1916" stroke="#332e27" stroke-width="1"')}${p(g.worldHome,'fill="#2a251e" stroke="#6b6152" stroke-width="1"')}</g><g class="cerca">${p(g.land,`stroke="#12242a" stroke-width="26" ${round}`)}${p(g.land,`stroke="#17303a" stroke-width="13" ${round}`)}${p(g.land,'stroke="#4e6a70" stroke-width="3"')}${p(g.land,'fill="#1b1916" stroke="#332e27" stroke-width="1"')}${p(g.home,'fill="#2a251e" stroke="#6b6152" stroke-width="1"')}${p(g.regions,'stroke="#40392e" stroke-width="1"')}${p(g.rivers,`stroke="#35596a" stroke-width="1.5" ${round}`)}${p(g.lakes,'fill="#12242a" stroke="#35596a" stroke-width="1"')}</g><g class="rutas">${trips.map(([a,b,c])=>`<path d="${curve(a,b)}" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 8"/>`).join('')}</g></g></svg>`}; // dots, not a line: we know the two ends, not the road
+const at1=(p,m)=>`transform:translate(${(p[0]*m.s+m.x).toFixed(1)}px,${(p[1]*m.s+m.y).toFixed(1)}px)`,spot1=(k,m,cls='')=>`<div class="sitio${cls}" data-sitio="${k}" style="${at1(XY(k),m)}"><u></u><i></i><span>${esc(D.places[k].n)}<small>${esc(D.places[k].s||'')}</small></span></div>`;
+let owner='',hist=null,cam=null,capi=-1,flying=0; // owner: whose surnames, the person chosen on the way in; opening a card from a chapter doesn't change it. hist: {s: the story, color, w, h}
+function lines4(){ // the four grandparents of the chosen person, each with a story if there is one of that surname in their blood line
+ const a=M[owner]||me,all=(D.stories||[]).map((s,i)=>({...s,i}));if(!a)return all.map((s,n)=>({s,name:s.name,hue:HUES[n%4]}));
+ const g=SIDES.flatMap(x=>SIDES.map(t=>M[M[a[x]]?.[t]])),got=new Set,out=g.map((q,n)=>{const s=q&&all.find(s=>has(q.id,s.from)&&q.short[1]?.startsWith(s.name));if(s)got.add(s.i);return{s,name:s?.name||q?.short[1]?.split(' ')[0]||'',hue:HUES[n]}}).filter(x=>x.name);
+ const more=s=>out.push({s,name:s.name,hue:tone(M[s.from])}),mine=s=>has(a.id,s.from);all.filter(s=>!got.has(s.i)&&mine(s)).forEach(more);if(!out.some(x=>x.s))return all.map((s,n)=>({s,name:s.name,hue:HUES[n%4]}));all.filter(s=>!got.has(s.i)&&!mine(s)).forEach(more);return out} // then the stories of the other branches
+function tell1(want){ // want: the number of a story
+ const all4=lines4(),pick=all4.find(x=>x.s&&x.s.i===(want??hist?.s.i))||all4.find(x=>x.s),box=$('historias');if(!pick)return;const o=pick.s.origin,own=pick.s.chapters,s={...pick.s,chapters:[...(o?.chapters||[]).map(x=>({...x,raiz:1})),...own].map(x=>({...x,at:x.at?.length?x.at:x.go?[x.go[1]]:[],who:x.who||[]}))},c=pick.hue,ids=[...new Set(own.flatMap(x=>[...x.go||[],...x.at||[]]))],mapped=!!D.map&&s.chapters.some(x=>x.at.length),far0=[...new Set((o?.chapters||[]).flatMap(x=>[...x.go||[],...x.at||[]]))].filter(k=>!ids.includes(k));
+ box.style.cssText=`--c:var(--${c}3)`;
+ box.innerHTML=`<div class="apes" role="group" aria-label="${L.surnames}">${all4.filter(x=>x.s).map(x=>`<button data-story="${x.s.i}" aria-pressed="${x===pick}" style="--c:var(--${x.hue}3)"><i></i>${esc(x.name)}</button>`).join('')}</div>
+ <div class="hilo${mapped?'':' sinmapa'}">${mapped?`<div class="mapa"><div class="tela"></div><div class="marcas">${ids.map(k=>spot1(k,{s:1,x:0,y:0},' suyo')).join('')}${far0.map(k=>spot1(k,{s:1,x:0,y:0},' raiz')).join('')}${(D.map.labels||[]).map(l=>`<div class="agua" data-agua="${l.at}"${l.far?' data-lejos="1"':''}>${esc(l.n)}</div>`).join('')}</div><div class="pasos">${[0,...s.chapters].map((x,i)=>`<button data-cap="${i}" aria-label="${i?esc(L.chapter(i,x.title)):L.beginning}"></button>`).join('')}</div></div>`:''}
+ <div class="caps"><section class="cap tapa"><span class="big">${esc(s.name)}</span><p>${esc(s.intro)}</p>${mapped&&s.chapters.some(x=>x.go)?`<small>${L.road}</small>`:''}</section>${s.chapters.map((x,n)=>`${o?.jump&&n===o.chapters.length?`<div class="salto"><i></i><b>${esc(o.jump.n)}</b><p>${esc(o.jump.text)}</p><i></i></div>`:''}<section class="cap${x.raiz?' raiz':''}"><span class="big${x.when&&!/^\D{7}/.test(x.when)?'':' sf'}">${esc(x.when||L.noDate)}</span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>${x.gap?`<p class="hueco">${esc(x.gap)}</p>`:''}<div class="gentes"${x.who.length?'':' hidden'}>${x.who.map(k=>`<button data-id="${esc(k)}" style="${tint(tone(M[k]))}"><i aria-hidden="true">${face0(M[k])}</i>${esc(M[k].short.join(' '))}</button>`).join('')}</div>${docs(x.src,x.by)}</section>`).join('')}
+ ${all4.filter(x=>x.s&&x!==pick).length?`<section class="cap"><h3>${L.otherStory}</h3><div class="otra">${all4.filter(x=>x.s&&x!==pick).map(x=>`<button data-story="${x.s.i}">${esc(x.name)}</button>`).join('')}</div></section>`:''}</div></div>`;
+ hist={s,ids,trips:s.chapters.map(x=>x.go&&{go:x.go,raiz:!!x.raiz})};cam=null;capi=-1;box.scrollTop=0;if(wide()&&want!==undefined)scrollTo(0,0);chapter(0,true)}
+function chapter(i,quiet){ // the map goes where the chapter is
+ const m=document.querySelector('#historias .mapa');if(!m||!hist||i===capi&&!quiet)return;capi=i;const w=m.clientWidth,h=m.clientHeight,x=hist.s.chapters[i-1];if(!w||!h)return;
+ const at=x?x.go||x.at:[],raiz=!!x?.raiz&&!!at.length,all=hist.ids.length?hist.ids:hist.s.chapters.flatMap(x=>x.at),to=at.length?camera(at,w,h-24,x.go?h<340?62:84:70):camera(all,w,h-24,52);m.classList.toggle('antes',raiz);
+ m.querySelectorAll('.pasos button').forEach((b,n)=>{b.className=n<=i?'ya':'';b.setAttribute('aria-current',n===i?'step':'false')});
+ m.querySelectorAll('.sitio').forEach(e=>e.classList.toggle('aqui',e.dataset.sitio===x?.at[0]));
+ const trips=hist.trips.filter((t,n)=>t&&(!i||n<i)&&t.raiz===raiz).map(t=>[...t.go,raiz?'#cfc6ba':'var(--c)']);
+ if(!m.querySelector('svg.fondo')){m.querySelector('.tela').innerHTML=ground(to,w,h);m.querySelector('.tela svg').classList.add('fondo')}m.querySelector('.rutas').innerHTML=trips.map(([a,b,c])=>`<path d="${curve(a,b)}" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 8"/>`).join('');
+ fly(m,to,cam&&!calm()?Math.abs(Math.log(to.s/cam.s))>1.2?1500:900:0)}
+function place1(m,q){cam=q;const w=m.clientWidth,far=distant(w,q.s);m.querySelector('svg.fondo').classList.toggle('lejos',far);m.querySelector('.suelo').style.setProperty('--k',1/q.s);m.querySelector('.suelo').setAttribute('transform',`translate(${q.x.toFixed(2)} ${q.y.toFixed(2)}) scale(${q.s.toFixed(4)})`);
+ m.querySelectorAll('.sitio').forEach(e=>{const p=XY(e.dataset.sitio),x=p[0]*q.s+q.x;e.hidden=m.classList.contains('antes')?!e.classList.contains('aqui')&&!hist.s.chapters[capi-1]?.go?.includes(e.dataset.sitio):e.classList.contains('raiz');e.style.cssText=at1(p,q);e.classList.toggle('izq',x>w*.56)});const o=m.querySelector('.sitio.aqui');if(o){const c=XY(o.dataset.sitio),dots=[...m.querySelectorAll('.sitio:not([hidden])')].filter(e=>e!==o).map(e=>{const p=XY(e.dataset.sitio);return[(p[0]-c[0])*q.s,(p[1]-c[1])*q.s]}).filter(([,y])=>y>-20&&y<38),x=c[0]*q.s+q.x,r=dots.some(([d])=>d>0&&d<170),l=dots.some(([d])=>d<0&&d>-170);if(r&&!l&&x>o.querySelector('span').firstChild.data.length*11+24)o.classList.add('izq');else if(l&&!r&&x<w-160)o.classList.remove('izq')} // the big name goes to the side with no other town
+ const kept=[];[...m.querySelectorAll('.sitio:not([hidden])')].sort((a,b)=>b.classList.contains('aqui')-a.classList.contains('aqui')).forEach(e=>{const p=XY(e.dataset.sitio),x=p[0]*q.s+q.x,y=p[1]*q.s+q.y,on=e.classList.contains('aqui'),a=y-(on?16:10),b=y+(on?32:10),pl=D.places[e.dataset.sitio],wd=on?Math.max(pl.n.length*11.5,(pl.s||'').length*7)+24:pl.n.length*7.6+15,left=e.classList.contains('izq'),l=left?x-wd:x-(on?10:5),z=left?x+(on?10:5):x+wd,shut=!on&&kept.some(([,v,t,p,q])=>a<t&&v<b&&l<q&&p<z);e.classList.toggle('mudo',shut);if(!shut)kept.push([x,a,b,l,z])}); // two names never lie on each other
+ m.querySelectorAll('.agua').forEach(e=>{const g=PT(e.dataset.agua.split(',').map(Number)),x=g[0]*q.s+q.x,y=g[1]*q.s+q.y;e.style.cssText=at1(g,q);e.hidden=far!==!!e.dataset.lejos||y<14||x<6||x>w-60||y>m.clientHeight-40||kept.some(([v,t,u])=>y<u+4&&y+16>t&&Math.abs(v-x)<190)})}
+function fly(m,to,ms){cancelAnimationFrame(flying);if(!ms)return place1(m,to);const a=cam,w=m.clientWidth/2,h=m.clientHeight/2,t0=now(),A=[(w-a.x)/a.s,(h-a.y)/a.s],Z=[(w-to.x)/to.s,(h-to.y)/to.s],far=Math.hypot(Z[0]-A[0],Z[1]-A[1]),dip=Math.min(.75,far*Math.min(a.s,to.s)/1400); // a long way: rise a little on the way, as if looking up from the page
+ const f=()=>{const t=Math.min(1,(now()-t0)/ms),e=t<.5?4*t**3:1-(-2*t+2)**3/2,s=a.s*(to.s/a.s)**e*(1-dip*Math.sin(Math.PI*e)),x=A[0]+(Z[0]-A[0])*e,yy=A[1]+(Z[1]-A[1])*e;place1(m,{s,x:w-x*s,y:h-yy*s});if(t<1)flying=requestAnimationFrame(f)};f()}
+function jump(i){const c=document.querySelectorAll('#historias .cap')[i],b=$('historias'),m=b.querySelector('.mapa');if(!c)return;if(wide())scrollTo({top:scrollY+c.getBoundingClientRect().top-90,behavior:calm()?'auto':'smooth'});else b.scrollTo?.({top:c.offsetTop-(m?.offsetHeight||0),behavior:calm()?'auto':'smooth'});chapter(i)}
+let read1=0;function reading(){if(!cuento||read1)return;read1=requestAnimationFrame(()=>{read1=0;const c=[...document.querySelectorAll('#historias .cap')],m=document.querySelector('#historias .mapa');if(!m)return;const r=m.getBoundingClientRect(),line=wide()?innerHeight*.45:r.bottom+(innerHeight-r.bottom)*.35;let i=0;c.forEach((e,n)=>{if(e.getBoundingClientRect().top<line)i=n});chapter(Math.min(i,hist.s.chapters.length))})}
+$('historias').addEventListener('scroll',reading,{passive:true});addEventListener('scroll',reading,{passive:true});addEventListener('resize',()=>{if(datos)list();if(cuento){cam=null;const t=document.querySelector('.tela');if(t){t.innerHTML='';chapter(capi,true)}}});
+
+// ---- every curious fact in one place, the ones of the chosen person's family first ----
+let datos=false,cuento=false;
+function list(){
+ const p=M[sel],[own,theirs]=p?facts(p,99):[[],[]],mine=[...own,...theirs],in1=new Set(mine.map(c=>c.i)),rest=(D.facts||[]).filter((c,i)=>!in1.has(i));
+ const box=$('datos'),st=getComputedStyle(box),cw=(box.clientWidth||innerWidth)-(parseFloat(st.paddingLeft)||0)-(parseFloat(st.paddingRight)||0);roomy=Math.round(Math.max(236,Math.min(440,(cw>=778?(cw-18)/2:cw)-40))); // the drawings that place people need their width in px
+ const item=c=>`<article class="dato" data-look="${c.look}"><h4>${esc(c.title)}</h4><div class="vis">${(LOOKS[c.look]||LOOKS.list)(c)}</div><p>${esc(c.text)}</p>${docs(c.src,c.proof&&c.sides?.every(s=>s[1].every(k=>c.proof[k]))?'':c.by)}</article>`,part=(h,a,top='')=>a||top?`<section>${h?`<h3>${h}</h3>`:''}${top}<div class="ver">${two(a)}</div></section>`:'';
+ $('datos').innerHTML=part(p?L.inFamily(esc(ref(p))):'',(p?mine:rest).map(item).join(''),repeated(names(p),p))+(p?part(L.otherBranches,rest.map(item).join('')):'')}
+let tab='familia'; // every card opens on the family: this is about where someone comes from
+function pickTab(k,f){tab=k;document.querySelectorAll('#who [role=tab]').forEach(b=>{const y=b.dataset.tab===k;b.setAttribute('aria-selected',y);b.tabIndex=y?0:-1;$('p-'+b.dataset.tab).hidden=!y;if(y&&f)b.focus({preventScroll:true})})}
+function fitNames(){ // a name that would take three lines gets smaller letters, so the boxes beside each other keep their lines
+ const w=$('who'),full=(w.clientWidth||(wide()?414:innerWidth))-(innerWidth>=900&&innerHeight>=520?48:36);
+ for(const b of w.querySelectorAll('.nodo b')){const n=b.closest('.nodo'),up=n.closest('.par'),f0=up?16:17.5,W=(n.closest('.uno')?full*.62:n.closest('.dos,.par')?(full-12)/2:n.closest('.solo')?full*.62:(full-30)/2)-28-(up&&n.querySelector('img')?innerWidth<380?22:32:0),words=b.textContent.split(' ');let f=f0;
+  const fits=()=>{let lines=1,x=0;for(const t of words){const k=tw(t,f);if(k>W)return false;if(x&&x+tw(' ',f)+k>W){lines++;x=k}else x+=(x?tw(' ',f):0)+k}return lines<3};
+  while(f>12&&!fits())f-=.5;b.style.fontSize=f+'px'}}
+function show(id,focus){
+ const p=M[id];if(!p)return;if($('who').dataset.of!==id)tab='familia';if(view==='arbol'){sel=id;const a=me&&has(me.id,id)?me:null;around(a?a.id:last(p)[0].id);known=!!a}else{if(!fan.has(id))return;cur=p}
+ const refs=[],see=k=>{if(!refs.includes(k))refs.push(k);return D.sources[k]},out='target="_blank" rel="noopener"';
+ const src=(a,by)=>{(a||[]).filter(k=>D.sources[k]).forEach(see);return docs(a,by)};
+ const ev=(p.life||birth(p)).filter(e=>!e.kin).map(e=>({...e,t:when(e.when)})),t=trail(p),bad=t.filter(q=>q.link==='likely');
+ const said=[p.years,p.place].filter(Boolean).map(t=>t[0].toUpperCase()+t.slice(1)+'.').join(' '),bits=ev.some(e=>e.k==='birth')?'':said; // what the line of life doesn't say already
+ const life=ev.length?`<ol class="life">${ev.map((e,i)=>{const next=ev.slice(i+1).find(x=>x.t),n=e.t&&next&&ev[i+1]===next?next.t.y-e.t.y:0,far=n>14;
+  return`<li id="ev-${i}" tabindex="-1" style="--gap:${far?Math.round(58+Math.min(34,n*.5)):Math.round(28+n)}px"><div class="dot">${icon(e.k)}</div><div class="on${e.t?'':' no'}">${e.t?`<b>${L.about0.test(e.when)?'~':''}${e.t.y}</b>`:''}<span>${esc([e.t?e.t.r.replace(L.about1,''):p.life?L.noDate:L.beginning1,e.at].filter(Boolean).join(' · '))}</span></div><div class="what">${e.title?`<b>${esc(e.title)}</b><p>${esc(e.text)}</p>`:`<p class="solo">${esc(e.text.replace(/\.$/,''))}</p>`}${src(e.src,e.by)}</div>${far?`<div class="luego">${L.later(n,L.rough.test(e.when)||L.rough.test(next.when))}</div>`:''}</li>`}).join('')}</ol>`:'';
+ const ini=q=>pic(q)?`<img src="${pic(q)}" alt="">`:esc(q.short[0][0]+((q.short[1]||'')[0]||''));
+ const ss=sibs(p),ask=!p.living||p.father||p.mother,one=p.living&&!!p.father!==!!p.mother; // someone alive with one parent in the tree: only that one, with no empty box asking for the other
+ const years=a=>a.some(q=>q?.ys),box=(q,w,ys,up)=>`<button class="nodo${pic(q)?' foto':''}${up?' alta':''}${doubt(q)?' duda':''}" data-id="${esc(q.id)}" style="${tint(hue(p,q))}">${pic(q)?`<img src="${pic(q,up)}" alt="">`:up?`<em aria-hidden="true">${ini(q)}</em>`:''}<span>${w?`<small>${w}</small>`:''}<b>${esc(q.name)}</b>${ys?`<small class="ys">${esc(q.ys||'')}</small>`:''}${doubt(q)?`<span class="sr">${L.unsure}</span>`:''}</span></button>`,yp=years([M[p.father],M[p.mother]]),yk=years(p.kids);
+ const slot=s=>{const q=M[p[s]],r=role(q,s);return q?box(q,r,yp,step):`<div class="nodo no${step?' alta':''}"><span><small>${r}</small><b>${L.nameMissing}</b></span></div>`},ks=p.kids,n=ks.length;
+ const ph=a=>a.some(q=>q&&pic(q)),step=ph([M[p.father],M[p.mother]]),olds=SIDES.map(s=>M[p[s]]?SIDES.map(t=>M[M[p[s]][t]]):[]),
+  elder=(q,k,s,t)=>{const w=L.elder(q?sex(q):t==='father'?'m':'f');return q?box(q,`<span class="sr">${esc(L.elderBy(w,M[p[s]].short[0]))}</span>`,!!q.ys):`<div class="nodo no"><span><b>${L.elderMissing(w)}</b></span></div>`},
+  pair=(s,i)=>{const k=M[p[s]];return`<div class="par">${k&&olds[i].some(Boolean)?`<div>${SIDES.map((t,n)=>olds[i][n]||!k.living?elder(olds[i][n],k,s,t):'').join('')}</div><i></i>`:''}</div>`},
+  above=olds.flat().some(Boolean)?`<p class="sobre">${L.grandparents}</p><div class="pares${one?' uno':''}">${SIDES.map((s,i)=>one&&!p[s]?'':pair(s,i)).join('')}</div>`:'',
+  parents=one?`<div class="dos uno">${slot(p.father?'father':'mother')}</div><div class="une uno"><i class="c"></i></div>`:`<div class="dos">${slot('father')}${slot('mother')}</div><div class="une"><i class="a"></i><i class="b"></i><i class="c"></i></div>`,
+  two=(a,i)=>ph(a.slice(i-i%2,i-i%2+2)); // the row of box i has a photo
+ const kins=`<div class="kin"><div class="arbolito"><h3 class="sr">${L.family}</h3>${ask?above+parents:''}<div class="yo">${esc(p.name)}</div>${n?`<div class="baja"><i></i><p>${word('children',ks)}</p><i></i></div>${n===1?`<ul class="solo"><li>${box(ks[0],'',yk,ph(ks))}</li></ul>`:`<ul class="ramas">${ks.map((q,i)=>{const left=i%2===0,alone=left&&i===n-1;return`<li class="${alone?'fin':left?'iz':'de'}">${alone?'<i class="v"></i>':left?`<i class="v${i>=n-2?' u':''}"></i><i class="h"></i>`:'<i class="h"></i>'}${box(q,'',yk,two(ks,i))}</li>`}).join('')}</ul>`}`:''}</div>${p.gap?`<p class="note">${esc(p.gap)}</p>`:''}${ss.length?`<div class="hnos"><h3>${word('siblings',ss)}</h3><ul class="dos">${ss.map((q,i)=>`<li>${box(q,'',years(ss),two(ss,i))}</li>`).join('')}</ul></div>`:''}</div>`;
+ const rest=(p.state==='above'||p.state==='likely'&&bad.length>1)&&(p.depth||!known)?`<p>${L.leans(p.state==='above'&&p.link==='record',bad.filter(q=>q!==p).map(q=>`<b>${esc(q.name)}</b>`),esc(p.short[0]))}</p>`:'';
+ const steps=known&&t.length>2?`<div class="path">${t.map((q,i)=>(i?`<i>›</i>${q.link==='likely'?'<span class="lk">?</span>':''}`:'')+(q===p?`<b>${esc(q.short[0])}</b>`:`<button data-id="${esc(q.id)}">${esc(q.short[0])}</button>`)).join('')}</div>`:'';
+ const h=tone(p)==='m'?'k':tone(p),how=`<div class="how"><h3>${L.howKnown}</h3><b>${L.link[p.link]||L.link.told}${p.depth&&!p.living?': '+esc(L.parentLow(sex(p),ref(M[p.kid]))):''}</b>${p.depth&&p.why?`<p>${esc(p.why)}</p>${src(p.whySrc)}`:''}${p.caution?`<p>${esc(p.caution)}</p>${src(p.cautionSrc)}`:''}${(p.life||[]).filter(e=>e.kin).map(e=>`<p>${esc(e.text)}</p>${src(e.src,e.by)}`).join('')}${p.depth?rest:''}${steps}</div>`;
+ const recs=refs.length?`<div><h3>${L.documents}</h3><ol class="recs">${refs.map(k=>{const s=D.sources[k];return`<li><a href="${esc(s.url)}" ${out}>${icon('doc')}<span>${esc(s.short||s.title)}${s.short?`<small>${esc(s.title)}</small>`:''}</span>${icon('go')}</a></li>`}).join('')}</ol>${refs.some(k=>D.sources[k].url.includes('familysearch.org'))?`<p class="note" style="margin-top:10px">${L.fsNote}</p>`:''}</div>`:'';
+ const seen=p.photo?.by&&FOTO[p.id]?`<div class="how"><h3>${L.photoCredit}</h3><b>${esc(p.photo.by)}</b>${src(p.photo.src)}</div>`:'';
+ const from1=p.father||p.mother?view==='arbol'||p!==S?`<button class="slim" id="from">${icon('fan')}<span>${view==='arbol'?L.seeFan:esc(L.putCenter(p.short[0]))}</span>${icon('go')}</button>`:'':'';
+ const act=!me&&maybeHere(p)?`<button class="act alt" data-am="${esc(id)}">${L.thatsMe}</button>`:'';
+ const others=bad.filter(q=>q!==p),why=p.maybe?L.nameUnsure:p.state==='likely'&&p.depth?L.linkUnsure(sex(p),ref(M[p.kid])):doubt(p)&&others.length?L.aboveUnsure(others.map(q=>q.name)):'';
+ const face=pic(p,1)?`<img src="${pic(p,1)}" alt="${esc(L.photoOf(ref(p)))}">`:ini(p),w=$('who'),under=p===me?from(p):relation(p);
+ for(const[k,v]of[['--c1',h+'1'],['--ct',h+'t']])w.style.setProperty(k,`var(--${v})`);
+ const line=span(p,ev);
+ const story=`${p.headline?`<p class="big">${esc(p.headline)}</p>`:''}${bits?`<p class="born">${esc(bits)}</p>`:''}${life}`,panes=[['familia',L.tabFamily,kins+from1],...(p.headline||bits||life?[['historia',L.tabStory,story]]:[]),['documentos',L.documents,how+seen+recs]];
+ const at=panes.some(q=>q[0]===tab)?tab:panes[0][0];
+ dress(w,p);
+ w.innerHTML=`<header class="crown rings"><button id="shut">${icon('go')}${datos?L.backFacts:cuento?L.backStory:view==='arbol'?L.backTree:L.backFan}</button><div class="top"><div class="face" id="face">${face}</div><div><h2>${esc(p.name)}</h2>${under?`<p>${esc(under)}</p>`:''}</div></div>${why||p.also?`<p>${esc([why,p.also?L.also(p.also):''].filter(Boolean).join(' '))}</p>`:''}${line}</header>${act?`<div class="acts">${act}</div>`:''}<div class="tabs" role="tablist">${panes.map(([k,l])=>`<button role="tab" id="t-${k}" data-tab="${k}" aria-controls="p-${k}" aria-selected="${k===at}" tabindex="${k===at?0:-1}">${l}</button>`).join('')}</div><div class="in">${panes.map(([k,,c])=>`<div class="pane" role="tabpanel" id="p-${k}" aria-labelledby="t-${k}"${k===at?'':' hidden'}>${c}</div>`).join('')}</div>`;
+ w.dataset.of=id;w.scrollTop=0;
+ if(focus){$('main').classList.remove('info');$('main').classList.add('open');w.focus({preventScroll:true})}
+ fitNames();
+ if(view==='arbol')tree();else draw();if(datos)list();if(focus)look(id);if(focus&&wide()&&!datos&&!cuento){const d=document.querySelector('.view').getBoundingClientRect().top-76;if(Math.abs(d)>1)scrollBy(0,d)} // the picture and the card, whole, under the bar
+ tell('tree:person',{id,card:w})}
+function go(id){const on=$('main').classList.contains('open');if(!on)opener=document.activeElement;
+ if(decodeURIComponent(location.hash)==='#'+id)route();else if(on&&location.hash)try{history.replaceState(null,'','#'+id);route()}catch{location.hash=id}else location.hash=id}
+function fold(ms){ // the panel goes away, and the view goes back to where it was unless a hand moved it meanwhile
+ const m=$('main').classList,was=m.contains('open'),v=here(),b=back;m.remove('open','info');if(!was)return false;back=null;v.below=0;if(v.size())v.go(b?.v===v&&b.id&&b.hands===v.hands&&!wide()?{s:b.s,x:b.x,y:b.y}:{},ms);return true}
+function shut(quiet){const was=fold(quiet?0:220);
+ if(was&&location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+ if(quiet)return;if(was)(document.querySelector(view==='arbol'?`[data-tree="${sel}"]`:`#fan g[data-id="${(cur||S)?.id}"]`)||opener)?.focus?.({preventScroll:true})}
+function route(){let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch{}
+ if(M[h]){if(view==='abanico'&&!(S&&has(S.id,h)))center(home(M[h]));show(h,true)}
+ else if(h==='mas'&&!wide()){fold(220);$('main').classList.add('info');$('mas').scrollTop=0;$('mas').focus({preventScroll:true})}
+ else{fold(220);if(view==='abanico')S&&wide()?show((cur||S).id):draw();else tree()}}
+
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tree],[data-id],[data-gap],[data-mid],[data-view]:not(main),[data-am],[data-out],[data-do],[data-tab],[data-ev],[data-cap],[data-story],[data-lang],#shut,#from');if(!e.target.closest('#find'))$('hits').hidden=true;if(!t)return;const q=t.dataset;
+ if(q.lang)return speak(q.lang);if(q.story)return tell1(+q.story);if(q.cap)return jump(+q.cap);
+ if(t.id==='shut')shut();
+ else if(q.tab)pickTab(q.tab);
+ else if(q.ev){pickTab('historia');const e=$('ev-'+q.ev);e?.scrollIntoView({block:'start',behavior:calm()?'auto':'smooth'});e?.focus({preventScroll:true})}
+ else if(q.do==='all'){here().size();here().hands++;here().all(300)}
+ else if(q.do==='me')mine();
+ else if(q.do==='mas')location.hash='mas';
+ else if(q.do==='menos'){$('main').classList.remove('info');try{history.replaceState(null,'',location.pathname+location.search)}catch{}$('ver').focus({preventScroll:true})}
+ else if(t.id==='from'){if(view==='arbol')swap('abanico');else{const p=cur;cur=null;center(p.id);if(!wide())shut();else show(p.id)}}
+ else if(q.view)swap(q.view);
+ else if(q.tree)choose(q.tree);
+ else if(q.am){const p=M[q.am];$('name').value='';$('hits').hidden=true;if(!me)iam(p.id);if(view==='abanico'){cur=null;if(!S||!has(S.id,p.id)||p===me)center(p.father||p.mother?p.id:home(p))}go(p.id)}
+ else if(q.out){iam('');$('name').focus()}
+ else if(q.mid){cur=null;center(q.mid);if(wide())show(q.mid)}
+ else go(q.id||q.gap)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('hits').hidden)$('hits').hidden=true;else if($('main').classList.contains('open'))shut();else $('main').classList.contains('info')&&$('menos').click()}
+ if(/^Arrow(Left|Right)$/.test(e.key)&&e.target.matches?.('[role=tab]')){const a=[...document.querySelectorAll('#who [role=tab]')],i=a.indexOf(e.target)+(e.key==='ArrowRight'?1:-1);e.preventDefault();pickTab(a[(i+a.length)%a.length].dataset.tab,true)}
+ if(e.key==='Enter'&&e.target.id==='name'){e.preventDefault();document.querySelector('#hits button')?.click()}
+ if(e.key==='ArrowDown'&&e.target.closest?.('#find')){e.preventDefault();(e.target.id==='name'?document.querySelector('#hits button'):e.target.nextElementSibling)?.focus()}
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('#fan g[data-id]')){e.preventDefault();go(e.target.dataset.id)}});
+T=stage($('pan'),{pad:20,top:40,max:2.6,move:over,pick:(x,yy,t)=>{const id=near(x,yy);if(id)choose(id)},
+ home:(v,ms)=>{const q=me&&spot[me.id];if(q)v.put(q,wide()?1:Math.min(1,(v.vw-14)/((spot[me.father||me.mother]?.x??q.x+BOX+36)-q.x+BOX)),wide()?.12:.24,.45,ms);else v.put(spot[M[D.root].father]||spot[D.root],wide()?.9:.7,.4,.5,ms)}}); // the visitor at a size to read. Nobody chosen: where the families meet
+F=stage($('round'),{pad:120,top:0,max:3,pick:(x,yy,t)=>{const g=t.closest?.('#fan g[data-id],#fan g[data-gap]');if(g)go(g.dataset.id||g.dataset.gap)},
+ home:(v,ms)=>{if(Math.max(...[...fan.values()].map(p=>p.depth))<3)return v.all(ms);if(!wide())return v.put(ring0[S.id],1,.5,.5,ms);const a=Object.values(ring0),x=Math.min(...a.map(q=>q.x)),yy=Math.min(...a.map(q=>q.y)),w=Math.max(...a.map(q=>q.x+q.w))-x,h=Math.max(...a.map(q=>q.y+q.h))-yy;v.put({x,y:yy,w,h},Math.min(1,v.vw/v.w,(v.vh-16)/h),.5,.5,ms)}});
+document.addEventListener('gesturestart',e=>{if(!wide()&&!pinched()&&!e.target.closest?.('#who,#mas'))e.preventDefault()}); // two fingers on the title or the buttons would zoom the whole page
+window.visualViewport?.addEventListener('resize',()=>document.querySelectorAll('.stage').forEach(b=>b.style.touchAction=pinched()?'auto':''));
+addEventListener('hashchange',route);$('name').addEventListener('input',seek);
+
+const title=document.querySelector('h1'),big=matchMedia('(min-width:900px) and (min-height:520px)'),low1=matchMedia('(max-height:519px)'),put=()=>{big.matches?$('bar').prepend(title):$('cap').prepend(title);big.matches||low1.matches?$('bar').append($('idioma')):$('ver').before($('idioma'))};put();big.addEventListener('change',put);low1.addEventListener('change',put);new ResizeObserver(()=>$('main').style.setProperty('--bar',$('bar').offsetHeight+'px')).observe($('bar')); // one line at the top where there is room
+// ---- what a site of one's own may add, from site/head.html and site/body.html: references/your-own-site.md. Without it, SITE is empty and all of this does nothing ----
+function start(d){
+ begin(d);prepare();plan();fixed();
+ const was=kept('yo');me='me'in SITE?M[SITE.me]||null:D.askWho?M[was]||null:M[D.root]; // askWho: the page is for the whole family, so it asks who is looking. Otherwise it opens on the person it was made for
+ sel=me?.id||null;who();$('ver').innerHTML=icon('info');
+ if(kept('vista')==='abanico'){view='';swap('abanico')}else{head();tree();T.home()}
+ route();if(!wide()&&!kept('tip')){$('tip').hidden=false;keep('tip','1');setTimeout(()=>$('tip').hidden=true,6000)}
+ const ro=new ResizeObserver(()=>{const v=here();v.below=covered();if(view==='arbol'||S)v.fit()});ro.observe($('pan'));ro.observe($('round'));
+ document.fonts?.ready.then(()=>{settled='';tree();draw();fitNames()});addEventListener('resize',fitNames);
+ window.TREE={get data(){return RAW},get person(){return $('main').classList.contains('open')||view==='abanico'?$('who').dataset.of||null:null},open:go,show:swap,redraw,renew};
+ if(SITE.photos)faces();tell('tree:ready')}
+const tell=(k,detail)=>document.dispatchEvent(new CustomEvent(k,{detail}));
+const redraw=()=>{const open=$('main').classList.contains('open')||wide()&&view==='abanico',id=$('who').dataset.of,k=tab;tree();draw();if(id&&M[id]&&open){show(id);if(k)pickTab(k)}};
+async function faces(){try{const f=await SITE.photos();if(f&&Object.keys(f).length){FOTO={...FOTO,...f};settled='';redraw()}}catch(e){console.error(e)}}
+async function renew(d){ // the family's data changed: read everyone again, and leave the view where it was
+ const same=q=>q&&M[q.id]||null,old=[me,S,base,cur,C];d=d||await load();begin(structuredClone(d));prepare();settled='';AGE=undefined;plan();fixed();
+ [me,S,base,cur,C]=old.map(same);sel=M[sel]?sel:null;fan=undefined;if(C)around(C.id);who();redraw();head();if(SITE.photos)await faces()}
+const load=()=>SITE.data?Promise.resolve(SITE.data()):fetch('tree.json').then(r=>{if(!r.ok)throw r.status;return r.json()});
+{const d=$('data').textContent.trim();if(d)start(JSON.parse(d));else load().then(start).catch(e=>{$('lead').textContent='El árbol no cargó. Vuelve a cargar la página. / The tree did not load. Please reload the page.';console.error(e)})}
+}
+</script>
+</body>
+</html>

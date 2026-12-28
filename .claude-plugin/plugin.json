@@ -1,0 +1,20 @@
+{
+  "name": "tronco-e-family",
+  "displayName": "Tronco 'e Family",
+  "version": "1.2.0",
+  "description": "One trunk of a family. Research your family with Claude and turn it into a page of your own: an interactive tree, a fan chart of ancestors, and, if you want them, surname stories, maps and curious facts. The page changes between Spanish and English with a button. / Investiga tu familia con Claude y conviértela en una página propia: árbol, abanico de ancestros y, si quieres, historias de apellidos, mapas y datos curiosos. La página cambia entre español e inglés con un botón.",
+  "author": {
+    "name": "dbohorquez8"
+  },
+  "homepage": "https://github.com/dbohorquez8/tronco-e-family",
+  "repository": "https://github.com/dbohorquez8/tronco-e-family",
+  "license": "MIT",
+  "keywords": [
+    "genealogy",
+    "family tree",
+    "ancestry",
+    "familysearch",
+    "árbol genealógico",
+    "genealogía"
+  ]
+}

@@ -1,0 +1,2314 @@
+{
+ "lang": "es",
+ "langs": [
+  "es",
+  "en"
+ ],
+ "title": {
+  "es": "Familia Valmora",
+  "en": "The Valmora family"
+ },
+ "updated": "2026-12-28",
+ "root": "clara",
+ "note": {
+  "es": "Familia de muestra: nombres, fechas, documentos e historias son inventados. Las caras de hoy están hechas con IA. Las fotos antiguas son de personas desconocidas, de museos y archivos.",
+  "en": "A sample family: names, dates, documents and stories are invented. The faces of today were made with AI. The old photos are of unknown people, from museums and archives."
+ },
+ "people": [
+  {
+   "id": "clara",
+   "name": "Clara Valmora Teixedo",
+   "short": [
+    "Clara",
+    "Valmora Teixedo"
+   ],
+   "father": "martin",
+   "mother": "ines",
+   "g": "f",
+   "living": true,
+   "ys": "1995 -",
+   "born": {
+    "when": "1995",
+    "place": "Rosario"
+   },
+   "photo": {
+    "file": "photos/clara.jpg",
+    "by": {"es": "Cara hecha con IA. No es una persona real", "en": "Face made with AI. Not a real person"}
+   }
+  },
+  {
+   "id": "julian",
+   "name": "Julián Fermín Valmora Teixedo",
+   "short": [
+    "Julián Fermín",
+    "Valmora Teixedo"
+   ],
+   "father": "martin",
+   "mother": "ines",
+   "g": "m",
+   "living": true,
+   "link": "told",
+   "ys": "1992 -",
+   "born": {
+    "when": "1992",
+    "place": "Rosario"
+   },
+   "photo": {
+    "file": "photos/julian.jpg",
+    "by": {"es": "Cara hecha con IA. No es una persona real", "en": "Face made with AI. Not a real person"}
+   }
+  },
+  {
+   "id": "bruno",
+   "name": "Bruno Fermín Ocampo Valmora",
+   "short": [
+    "Bruno Fermín",
+    "Ocampo Valmora"
+   ],
+   "father": "daniel",
+   "mother": "lucia",
+   "g": "m",
+   "living": true,
+   "link": "told"
+  },
+  {
+   "id": "emma",
+   "name": "Emma Rosa Ocampo Valmora",
+   "short": [
+    "Emma Rosa",
+    "Ocampo Valmora"
+   ],
+   "father": "daniel",
+   "mother": "lucia",
+   "g": "f",
+   "living": true,
+   "link": "told"
+  },
+  {
+   "id": "martin",
+   "name": "Martín Valmora Arrizaga",
+   "short": [
+    "Martín",
+    "Valmora Arrizaga"
+   ],
+   "father": "ernesto",
+   "mother": "amalia",
+   "g": "m",
+   "living": true,
+   "link": "told",
+   "ys": "1958 -",
+   "born": {
+    "when": "1958",
+    "place": "Rosario"
+   },
+   "photo": {
+    "file": "photos/martin.jpg",
+    "by": {"es": "Cara hecha con IA. No es una persona real", "en": "Face made with AI. Not a real person"}
+   }
+  },
+  {
+   "id": "ines",
+   "name": "Inés Teixedo Lindmark",
+   "short": [
+    "Inés",
+    "Teixedo Lindmark"
+   ],
+   "father": "ramiro",
+   "mother": "elsa",
+   "g": "f",
+   "living": true,
+   "link": "told",
+   "ys": "1961 -",
+   "born": {
+    "when": "1961",
+    "place": "Colonia del Sacramento"
+   },
+   "photo": {
+    "file": "photos/ines.jpg",
+    "by": {"es": "Cara hecha con IA. No es una persona real", "en": "Face made with AI. Not a real person"}
+   }
+  },
+  {
+   "id": "lucia",
+   "name": "Lucía Rosa Valmora Arrizaga",
+   "short": [
+    "Lucía Rosa",
+    "Valmora Arrizaga"
+   ],
+   "father": "ernesto",
+   "mother": "amalia",
+   "g": "f",
+   "living": true,
+   "link": "told",
+   "ys": "1970 -",
+   "born": {
+    "when": "1970",
+    "place": "Rosario"
+   },
+   "photo": {
+    "file": "photos/lucia.jpg",
+    "by": {"es": "Cara hecha con IA. No es una persona real", "en": "Face made with AI. Not a real person"}
+   }
+  },
+  {
+   "id": "daniel",
+   "name": "Daniel Ocampo",
+   "short": [
+    "Daniel",
+    "Ocampo"
+   ],
+   "g": "m",
+   "living": true,
+   "link": "told"
+  },
+  {
+   "id": "ernesto",
+   "name": "Ernesto Valmora Ridolfi",
+   "short": [
+    "Ernesto",
+    "Valmora Ridolfi"
+   ],
+   "father": "pietro",
+   "mother": "rosa",
+   "g": "m",
+   "link": "record",
+   "why": {
+    "es": "El acta de nacimiento de Martín lo nombra como su papá.",
+    "en": "Martín’s birth record names him as the father."
+   },
+   "whySrc": [
+    "acta-martin"
+   ],
+   "ys": "1931 - 2014",
+   "years": {
+    "es": "1931 a 2014",
+    "en": "1931 to 2014"
+   },
+   "place": {
+    "es": "Nació en Buenos Aires",
+    "en": "Born in Buenos Aires"
+   },
+   "headline": {
+    "es": "Arregló relojes en la misma esquina de Rosario durante cuarenta años.",
+    "en": "He repaired watches on the same corner in Rosario for forty years."
+   },
+   "life": [
+    {
+     "when": {
+      "es": "3 de mayo de 1931",
+      "en": "3 May 1931"
+     },
+     "title": {
+      "es": "Nacimiento",
+      "en": "Birth"
+     },
+     "text": {
+      "es": "Nació en Buenos Aires, en el barrio de La Boca. Fue el menor de los hijos de Pietro y Rosa.",
+      "en": "He was born in Buenos Aires, in the La Boca neighborhood, the youngest child of Pietro and Rosa."
+     },
+     "k": "birth",
+     "src": [
+      "acta-ernesto"
+     ]
+    },
+    {
+     "when": "1949",
+     "title": {
+      "es": "Se va a Rosario",
+      "en": "He leaves for Rosario"
+     },
+     "text": {
+      "es": "Entró de aprendiz en una relojería, a los 18 años.",
+      "en": "He became an apprentice watchmaker at 18."
+     },
+     "k": "road",
+     "by": {
+      "es": "la familia",
+      "en": "the family"
+     }
+    },
+    {
+     "when": "1956",
+     "title": {
+      "es": "El taller propio",
+      "en": "A shop of his own"
+     },
+     "text": {
+      "es": "Abrió su relojería en una esquina del centro.",
+      "en": "He opened his watch shop on a corner downtown."
+     },
+     "k": "land",
+     "src": [
+      "permiso-1956"
+     ]
+    },
+    {
+     "when": "1958",
+     "title": {
+      "es": "Nace Martín",
+      "en": "Martín is born"
+     },
+     "text": {
+      "es": "Su primer hijo.",
+      "en": "His first child."
+     },
+     "k": "child",
+     "src": [
+      "acta-martin"
+     ]
+    },
+    {
+     "when": "2014",
+     "title": {
+      "es": "Muerte",
+      "en": "Death"
+     },
+     "text": {
+      "es": "Murió en Rosario, a los 83 años.",
+      "en": "He died in Rosario at 83."
+     },
+     "k": "death",
+     "by": {
+      "es": "la familia",
+      "en": "the family"
+     }
+    }
+   ],
+   "photo": {
+    "file": "photos/ernesto.jpg",
+    "by": {"es": "Cara hecha con IA. No es una persona real", "en": "Face made with AI. Not a real person"}
+   }
+  },
+  {
+   "id": "amalia",
+   "name": "Amalia Arrizaga Sanz",
+   "short": [
+    "Amalia",
+    "Arrizaga Sanz"
+   ],
+   "father": "fermin",
+   "mother": "nelida",
+   "g": "f",
+   "link": "record",
+   "why": {
+    "es": "El acta de nacimiento de Martín la nombra como su mamá.",
+    "en": "Martín’s birth record names her as the mother."
+   },
+   "whySrc": [
+    "acta-martin"
+   ],
+   "ys": "1934 - 2019",
+   "years": {
+    "es": "1934 a 2019",
+    "en": "1934 to 2019"
+   },
+   "place": {
+    "es": "Nació en Montevideo",
+    "en": "Born in Montevideo"
+   },
+   "headline": {
+    "es": "Fue maestra de música.",
+    "en": "She was a music teacher."
+   },
+   "life": [
+    {
+     "when": "1934",
+     "title": {
+      "es": "Nacimiento",
+      "en": "Birth"
+     },
+     "text": {
+      "es": "Nació en Montevideo.",
+      "en": "She was born in Montevideo."
+     },
+     "k": "birth",
+     "src": [
+      "bautismo-amalia"
+     ]
+    },
+    {
+     "when": "1953",
+     "title": {
+      "es": "Maestra de música",
+      "en": "Music teacher"
+     },
+     "text": {
+      "es": "Se graduó y empezó a dar clases de piano.",
+      "en": "She graduated and began to teach piano."
+     },
+     "k": "school",
+     "by": {
+      "es": "la familia",
+      "en": "the family"
+     }
+    },
+    {
+     "when": "2019",
+     "title": {
+      "es": "Muerte",
+      "en": "Death"
+     },
+     "text": {
+      "es": "Murió en Rosario.",
+      "en": "She died in Rosario."
+     },
+     "k": "death",
+     "by": {
+      "es": "la familia",
+      "en": "the family"
+     }
+    }
+   ],
+   "photo": {
+    "file": "photos/amalia.jpg",
+    "by": {"es": "Cara hecha con IA. No es una persona real", "en": "Face made with AI. Not a real person"}
+   }
+  },
+  {
+   "id": "ramiro",
+   "name": "Ramiro Teixedo Prado",
+   "short": [
+    "Ramiro",
+    "Teixedo Prado"
+   ],
+   "father": "antonio",
+   "mother": "amparo",
+   "g": "m",
+   "link": "record",
+   "why": {
+    "es": "El acta de nacimiento de Inés lo nombra como su papá.",
+    "en": "Inés’ birth record names him as the father."
+   },
+   "whySrc": [
+    "acta-ines"
+   ],
+   "ys": "1933 - 2018",
+   "years": {
+    "es": "1933 a 2018",
+    "en": "1933 to 2018"
+   },
+   "place": {
+    "es": "Nació en Colonia del Sacramento",
+    "en": "Born in Colonia del Sacramento"
+   },
+   "headline": {
+    "es": "Fue capitán de un barco de pasajeros en el Río de la Plata.",
+    "en": "He was captain of a passenger boat on the Río de la Plata."
+   },
+   "life": [
+    {
+     "when": "1933",
+     "title": {
+      "es": "Nacimiento",
+      "en": "Birth"
+     },
+     "text": {
+      "es": "Nació en Colonia del Sacramento.",
+      "en": "Born in Colonia del Sacramento."
+     },
+     "k": "birth",
+     "src": [
+      "bautismo-ramiro"
+     ]
+    },
+    {
+     "when": "1959",
+     "title": {
+      "es": "Capitán",
+      "en": "Captain"
+     },
+     "text": {
+      "es": "Sacó la licencia para llevar pasajeros entre las dos orillas.",
+      "en": "He got his license to carry passengers between the two shores."
+     },
+     "k": "doc",
+     "src": [
+      "licencia-1959"
+     ]
+    },
+    {
+     "when": "2018",
+     "title": {
+      "es": "Muerte",
+      "en": "Death"
+     },
+     "text": {
+      "es": "Murió en Colonia del Sacramento.",
+      "en": "He died in Colonia del Sacramento."
+     },
+     "k": "death",
+     "by": {
+      "es": "la familia",
+      "en": "the family"
+     }
+    }
+   ],
+   "photo": {
+    "file": "photos/ramiro.jpg",
+    "by": {"es": "Cara hecha con IA. No es una persona real", "en": "Face made with AI. Not a real person"}
+   }
+  },
+  {
+   "id": "elsa",
+   "name": "Elsa Lindmark Berg",
+   "short": [
+    "Elsa",
+    "Lindmark Berg"
+   ],
+   "father": "nils",
+   "mother": "greta",
+   "g": "f",
+   "living": true,
+   "link": "record",
+   "why": {
+    "es": "El acta de nacimiento de Inés la nombra como su mamá.",
+    "en": "Inés’ birth record names her as the mother."
+   },
+   "whySrc": [
+    "acta-ines"
+   ],
+   "ys": "1936 -",
+   "born": {
+    "when": "1936",
+    "place": "Oberá"
+   },
+   "photo": {
+    "file": "photos/elsa.jpg",
+    "by": {"es": "Cara hecha con IA. No es una persona real", "en": "Face made with AI. Not a real person"}
+   }
+  },
+  {
+   "id": "pietro",
+   "name": "Pietro Valmora",
+   "short": [
+    "Pietro",
+    "Valmora"
+   ],
+   "father": "giovanni",
+   "mother": "caterina",
+   "g": "m",
+   "link": "record",
+   "why": {
+    "es": "El acta de nacimiento de Ernesto lo nombra como su papá.",
+    "en": "Ernesto’s birth record names him as the father."
+   },
+   "whySrc": [
+    "acta-ernesto"
+   ],
+   "ys": "1889 - 1966",
+   "years": {
+    "es": "1889 a 1966",
+    "en": "1889 to 1966"
+   },
+   "place": {
+    "es": "Nació en Camogli, Italia",
+    "en": "Born in Camogli, Italy"
+   },
+   "also": "Pietro Valmore",
+   "headline": {
+    "es": "Cruzó el mar a los 21 años con la caja de herramientas de su papá.",
+    "en": "He crossed the sea at 21 with his father’s toolbox."
+   },
+   "life": [
+    {
+     "when": {
+      "es": "12 de marzo de 1889",
+      "en": "12 March 1889"
+     },
+     "title": {
+      "es": "Nacimiento",
+      "en": "Birth"
+     },
+     "text": {
+      "es": "Nació en Camogli, un puerto cerca de Génova. Lo bautizaron dos días después.",
+      "en": "He was born in Camogli, a port near Genoa, and baptized two days later."
+     },
+     "k": "birth",
+     "src": [
+      "bautismo-pietro"
+     ]
+    },
+    {
+     "when": "1910",
+     "title": {
+      "es": "El viaje",
+      "en": "The crossing"
+     },
+     "text": {
+      "es": "Llegó a Buenos Aires en el vapor Aurora. La lista de pasajeros dice «carpintero, 21 años, soltero».",
+      "en": "He reached Buenos Aires on the steamer Aurora. The passenger list says «carpintero, 21 años, soltero»: carpenter, 21, single."
+     },
+     "k": "road",
+     "src": [
+      "lista-1910"
+     ]
+    },
+    {
+     "when": "1922",
+     "title": {
+      "es": "El astillero",
+      "en": "The boatyard"
+     },
+     "text": {
+      "es": "Compró una parte de un astillero pequeño en La Boca.",
+      "en": "He bought a share of a small boatyard in La Boca."
+     },
+     "k": "land",
+     "src": [
+      "escritura-1922"
+     ]
+    },
+    {
+     "when": "1931",
+     "title": {
+      "es": "Nace Ernesto",
+      "en": "Ernesto is born"
+     },
+     "text": {
+      "es": "El menor de sus hijos.",
+      "en": "The youngest of his children."
+     },
+     "k": "child",
+     "src": [
+      "acta-ernesto"
+     ]
+    },
+    {
+     "when": "1966",
+     "title": {
+      "es": "Muerte",
+      "en": "Death"
+     },
+     "text": {
+      "es": "Murió en Buenos Aires, a los 77 años.",
+      "en": "He died in Buenos Aires at 77."
+     },
+     "k": "death",
+     "src": [
+      "entierro-pietro"
+     ]
+    }
+   ],
+   "photo": {
+    "file": "photos/pietro.jpg",
+    "by": {"es": "Persona desconocida. Rijksmuseum, dominio público", "en": "Unknown sitter. Rijksmuseum, public domain"}
+   }
+  },
+  {
+   "id": "rosa",
+   "name": "Rosa Ridolfi",
+   "short": [
+    "Rosa",
+    "Ridolfi"
+   ],
+   "father": "agostino",
+   "g": "f",
+   "link": "record",
+   "why": {
+    "es": "El acta de nacimiento de Ernesto la nombra como su mamá.",
+    "en": "Ernesto’s birth record names her as the mother."
+   },
+   "whySrc": [
+    "acta-ernesto"
+   ],
+   "ys": "1896 - 1971",
+   "years": {
+    "es": "1896 a 1971",
+    "en": "1896 to 1971"
+   },
+   "place": {
+    "es": "Nació en Buenos Aires",
+    "en": "Born in Buenos Aires"
+   },
+   "life": [
+    {
+     "when": "1896",
+     "title": {
+      "es": "Nacimiento",
+      "en": "Birth"
+     },
+     "text": {
+      "es": "Nació en Buenos Aires, hija de italianos.",
+      "en": "She was born in Buenos Aires to Italian parents."
+     },
+     "k": "birth",
+     "src": [
+      "censo-1914"
+     ]
+    },
+    {
+     "when": "1971",
+     "title": {
+      "es": "Muerte",
+      "en": "Death"
+     },
+     "text": {
+      "es": "Murió en Buenos Aires.",
+      "en": "She died in Buenos Aires."
+     },
+     "k": "death",
+     "by": {
+      "es": "la familia",
+      "en": "the family"
+     }
+    }
+   ],
+   "gap": {
+    "es": "Todavía no sabemos el nombre de su mamá.",
+    "en": "We don’t know her mother’s name yet."
+   },
+   "photo": {
+    "file": "photos/rosa.jpg",
+    "by": {"es": "Persona desconocida. Rijksmuseum, dominio público", "en": "Unknown sitter. Rijksmuseum, public domain"}
+   }
+  },
+  {
+   "id": "fermin",
+   "name": "Fermín Arrizaga Uriondo",
+   "short": [
+    "Fermín",
+    "Arrizaga Uriondo"
+   ],
+   "father": "eneko",
+   "mother": "itziar",
+   "g": "m",
+   "link": "record",
+   "why": {
+    "es": "El bautismo de Amalia lo nombra como su papá.",
+    "en": "Amalia’s baptism record names him as the father."
+   },
+   "whySrc": [
+    "bautismo-amalia"
+   ],
+   "ys": "1901 - 1978",
+   "years": {
+    "es": "1901 a 1978",
+    "en": "1901 to 1978"
+   },
+   "place": {
+    "es": "Nació en Bermeo, País Vasco",
+    "en": "Born in Bermeo, Basque Country"
+   },
+   "headline": {
+    "es": "Tuvo una librería frente al puerto de Montevideo.",
+    "en": "He had a bookshop across from the port of Montevideo."
+   },
+   "life": [
+    {
+     "when": "1901",
+     "title": {
+      "es": "Nacimiento",
+      "en": "Birth"
+     },
+     "text": {
+      "es": "Nació en Bermeo.",
+      "en": "He was born in Bermeo."
+     },
+     "k": "birth",
+     "src": [
+      "bautismo-fermin"
+     ]
+    },
+    {
+     "when": "1924",
+     "title": {
+      "es": "Llega a Montevideo",
+      "en": "He arrives in Montevideo"
+     },
+     "text": {
+      "es": "Vino a trabajar con un tío que vendía libros usados.",
+      "en": "He came to work for an uncle who sold used books."
+     },
+     "k": "road",
+     "by": {
+      "es": "la familia",
+      "en": "the family"
+     }
+    },
+    {
+     "when": "1978",
+     "title": {
+      "es": "Muerte",
+      "en": "Death"
+     },
+     "text": {
+      "es": "Murió en Montevideo.",
+      "en": "He died in Montevideo."
+     },
+     "k": "death",
+     "by": {
+      "es": "la familia",
+      "en": "the family"
+     }
+    }
+   ],
+   "photo": {
+    "file": "photos/fermin.jpg",
+    "by": {"es": "Persona desconocida. Rijksmuseum, dominio público", "en": "Unknown sitter. Rijksmuseum, public domain"}
+   }
+  },
+  {
+   "id": "nelida",
+   "name": "Nélida Sanz",
+   "short": [
+    "Nélida",
+    "Sanz"
+   ],
+   "g": "f",
+   "link": "record",
+   "why": {
+    "es": "El bautismo de Amalia la nombra como su mamá.",
+    "en": "Amalia’s baptism record names her as the mother."
+   },
+   "whySrc": [
+    "bautismo-amalia"
+   ],
+   "ys": "1906 - 1988",
+   "years": {
+    "es": "1906 a 1988",
+    "en": "1906 to 1988"
+   },
+   "place": {
+    "es": "Nació en Montevideo",
+    "en": "Born in Montevideo"
+   },
+   "life": [
+    {
+     "when": "1906",
+     "title": {
+      "es": "Nacimiento",
+      "en": "Birth"
+     },
+     "text": {
+      "es": "Nació en Montevideo.",
+      "en": "She was born in Montevideo."
+     },
+     "k": "birth",
+     "by": {
+      "es": "la familia",
+      "en": "the family"
+     }
+    },
+    {
+     "when": "1988",
+     "title": {
+      "es": "Muerte",
+      "en": "Death"
+     },
+     "text": {
+      "es": "Murió en Montevideo.",
+      "en": "She died in Montevideo."
+     },
+     "k": "death",
+     "by": {
+      "es": "la familia",
+      "en": "the family"
+     }
+    }
+   ],
+   "photo": {
+    "file": "photos/nelida.jpg",
+    "by": {"es": "Persona desconocida. Rijksmuseum, dominio público", "en": "Unknown sitter. Rijksmuseum, public domain"}
+   }
+  },
+  {
+   "id": "antonio",
+   "name": "Antonio Teixedo Couto",
+   "short": [
+    "Antonio",
+    "Teixedo Couto"
+   ],
+   "father": "xoan",
+   "mother": "rosalia",
+   "g": "m",
+   "link": "record",
+   "why": {
+    "es": "El bautismo de Ramiro lo nombra como su papá.",
+    "en": "Ramiro’s baptism record names him as the father."
+   },
+   "whySrc": [
+    "bautismo-ramiro"
+   ],
+   "ys": "1899 - 1972",
+   "years": {
+    "es": "1899 a 1972",
+    "en": "1899 to 1972"
+   },
+   "place": {
+    "es": "Nació en Muros, Galicia",
+    "en": "Born in Muros, Galicia"
+   },
+   "headline": {
+    "es": "Pescador en Galicia y después en Colonia.",
+    "en": "A fisherman in Galicia and later in Colonia."
+   },
+   "life": [
+    {
+     "when": "1899",
+     "title": {
+      "es": "Nacimiento",
+      "en": "Birth"
+     },
+     "text": {
+      "es": "Nació en Muros, en la costa de Galicia.",
+      "en": "He was born in Muros, on the coast of Galicia."
+     },
+     "k": "birth",
+     "src": [
+      "bautismo-antonio"
+     ]
+    },
+    {
+     "when": {
+      "es": "Hacia 1926",
+      "en": "About 1926"
+     },
+     "title": {
+      "es": "El viaje",
+      "en": "The crossing"
+     },
+     "text": {
+      "es": "Se fue a Colonia del Sacramento con dos primos.",
+      "en": "He left for Colonia del Sacramento with two cousins."
+     },
+     "k": "road",
+     "by": {
+      "es": "la familia",
+      "en": "the family"
+     }
+    },
+    {
+     "when": "1972",
+     "title": {
+      "es": "Muerte",
+      "en": "Death"
+     },
+     "text": {
+      "es": "Murió en Colonia del Sacramento.",
+      "en": "He died in Colonia del Sacramento."
+     },
+     "k": "death",
+     "by": {
+      "es": "la familia",
+      "en": "the family"
+     }
+    }
+   ],
+   "photo": {
+    "file": "photos/antonio.jpg",
+    "by": {"es": "Persona desconocida, 1933. Archivos Nacionales de EE. UU., dominio público", "en": "Unknown sitter, 1933. US National Archives, public domain"}
+   }
+  },
+  {
+   "id": "amparo",
+   "name": "Amparo Prado",
+   "short": [
+    "Amparo",
+    "Prado"
+   ],
+   "father": "benito",
+   "g": "f",
+   "link": "record",
+   "why": {
+    "es": "El bautismo de Ramiro la nombra como su mamá.",
+    "en": "Ramiro’s baptism record names her as the mother."
+   },
+   "whySrc": [
+    "bautismo-ramiro"
+   ],
+   "ys": "1903 - 1991",
+   "years": {
+    "es": "1903 a 1991",
+    "en": "1903 to 1991"
+   },
+   "place": {
+    "es": "Nació en Colonia del Sacramento",
+    "en": "Born in Colonia del Sacramento"
+   },
+   "life": [
+    {
+     "when": "1903",
+     "title": {
+      "es": "Nacimiento",
+      "en": "Birth"
+     },
+     "text": {
+      "es": "Nació en Colonia del Sacramento.",
+      "en": "Born in Colonia del Sacramento."
+     },
+     "k": "birth",
+     "by": {
+      "es": "la familia",
+      "en": "the family"
+     }
+    },
+    {
+     "when": "1991",
+     "title": {
+      "es": "Muerte",
+      "en": "Death"
+     },
+     "text": {
+      "es": "Murió a los 88 años.",
+      "en": "She died at 88."
+     },
+     "k": "death",
+     "by": {
+      "es": "la familia",
+      "en": "the family"
+     }
+    }
+   ],
+   "photo": {
+    "file": "photos/amparo.jpg",
+    "by": {"es": "Persona desconocida. Rijksmuseum, dominio público", "en": "Unknown sitter. Rijksmuseum, public domain"}
+   }
+  },
+  {
+   "id": "nils",
+   "name": "Nils Lindmark",
+   "short": [
+    "Nils",
+    "Lindmark"
+   ],
+   "father": "anders",
+   "mother": "maja",
+   "g": "m",
+   "link": "record",
+   "why": {
+    "es": "El registro de la colonia nombra a Elsa como hija de Nils y Greta.",
+    "en": "The colony’s register names Elsa as the daughter of Nils and Greta."
+   },
+   "whySrc": [
+    "colonia-1936"
+   ],
+   "ys": "1884 - 1951",
+   "years": {
+    "es": "1884 a 1951",
+    "en": "1884 to 1951"
+   },
+   "place": {
+    "es": "Nació en Kalmar, Suecia",
+    "en": "Born in Kalmar, Sweden"
+   },
+   "headline": {
+    "es": "Sembró yerba mate en la selva de Misiones.",
+    "en": "He grew yerba mate in the jungle of Misiones."
+   },
+   "life": [
+    {
+     "when": "1884",
+     "title": {
+      "es": "Nacimiento",
+      "en": "Birth"
+     },
+     "text": {
+      "es": "Nació en Kalmar.",
+      "en": "He was born in Kalmar."
+     },
+     "k": "birth",
+     "src": [
+      "libro-kalmar"
+     ]
+    },
+    {
+     "when": "1913",
+     "title": {
+      "es": "El viaje",
+      "en": "The crossing"
+     },
+     "text": {
+      "es": "Salió con un grupo de familias suecas hacia Misiones.",
+      "en": "He set out for Misiones with a group of Swedish families."
+     },
+     "k": "road",
+     "src": [
+      "lista-1913"
+     ]
+    },
+    {
+     "when": "1928",
+     "title": {
+      "es": "La yerba",
+      "en": "The yerba farm"
+     },
+     "text": {
+      "es": "Recibió el título de 25 hectáreas en Oberá.",
+      "en": "He was given title to 25 hectares in Oberá."
+     },
+     "k": "land",
+     "src": [
+      "titulo-1928"
+     ]
+    },
+    {
+     "when": "1951",
+     "title": {
+      "es": "Muerte",
+      "en": "Death"
+     },
+     "text": {
+      "es": "Murió en Oberá.",
+      "en": "He died in Oberá."
+     },
+     "k": "death",
+     "by": {
+      "es": "la familia",
+      "en": "the family"
+     }
+    }
+   ],
+   "photo": {
+    "file": "photos/nils.jpg",
+    "by": {"es": "Persona desconocida. Rijksmuseum, dominio público", "en": "Unknown sitter. Rijksmuseum, public domain"}
+   }
+  },
+  {
+   "id": "greta",
+   "name": "Greta Berg",
+   "short": [
+    "Greta",
+    "Berg"
+   ],
+   "g": "f",
+   "link": "record",
+   "why": {
+    "es": "El registro de la colonia nombra a Elsa como hija de Nils y Greta.",
+    "en": "The colony’s register names Elsa as the daughter of Nils and Greta."
+   },
+   "whySrc": [
+    "colonia-1936"
+   ],
+   "ys": "~1895 - 1969",
+   "years": {
+    "es": "Hacia 1895 a 1969",
+    "en": "About 1895 to 1969"
+   },
+   "place": {
+    "es": "Nació en Suecia",
+    "en": "Born in Sweden"
+   },
+   "headline": {
+    "es": "Cruzó el mar con una máquina de coser.",
+    "en": "She crossed the sea with a sewing machine."
+   },
+   "life": [
+    {
+     "when": {
+      "es": "Hacia 1895",
+      "en": "About 1895"
+     },
+     "title": {
+      "es": "Nacimiento",
+      "en": "Birth"
+     },
+     "text": {
+      "es": "Nació en Suecia. No sabemos en qué pueblo.",
+      "en": "She was born in Sweden. We don’t know in which town."
+     },
+     "k": "birth",
+     "by": {
+      "es": "la familia",
+      "en": "the family"
+     }
+    },
+    {
+     "when": "1969",
+     "title": {
+      "es": "Muerte",
+      "en": "Death"
+     },
+     "text": {
+      "es": "Murió en Oberá.",
+      "en": "She died in Oberá."
+     },
+     "k": "death",
+     "by": {
+      "es": "la familia",
+      "en": "the family"
+     }
+    }
+   ],
+   "gap": {
+    "es": "No sabemos quiénes fueron sus papás.",
+    "en": "We don’t know who her parents were."
+   },
+   "photo": {
+    "file": "photos/greta.jpg",
+    "by": {"es": "Persona desconocida. Rijksmuseum, dominio público", "en": "Unknown sitter. Rijksmuseum, public domain"}
+   }
+  },
+  {
+   "id": "giovanni",
+   "name": "Giovanni Valmora",
+   "short": [
+    "Giovanni",
+    "Valmora"
+   ],
+   "father": "luca",
+   "g": "m",
+   "link": "record",
+   "why": {
+    "es": "El bautismo de Pietro lo nombra como su papá.",
+    "en": "Pietro’s baptism record names him as the father."
+   },
+   "whySrc": [
+    "bautismo-pietro"
+   ],
+   "ys": "1856 - 1921",
+   "years": {
+    "es": "1856 a 1921",
+    "en": "1856 to 1921"
+   },
+   "place": {
+    "es": "Nació en Camogli, Italia",
+    "en": "Born in Camogli, Italy"
+   },
+   "life": [
+    {
+     "when": "1856",
+     "title": {
+      "es": "Nacimiento",
+      "en": "Birth"
+     },
+     "text": {
+      "es": "Nació en Camogli.",
+      "en": "He was born in Camogli."
+     },
+     "k": "birth",
+     "src": [
+      "bautismo-giovanni"
+     ]
+    },
+    {
+     "when": "1889",
+     "title": {
+      "es": "Carpintero de ribera",
+      "en": "Shipwright"
+     },
+     "text": {
+      "es": "Así aparece en el bautismo de Pietro.",
+      "en": "That is his trade in Pietro’s baptism record."
+     },
+     "k": "doc",
+     "src": [
+      "bautismo-pietro"
+     ]
+    },
+    {
+     "when": "1921",
+     "title": {
+      "es": "Muerte",
+      "en": "Death"
+     },
+     "text": {
+      "es": "Murió en Camogli.",
+      "en": "He died in Camogli."
+     },
+     "k": "death",
+     "src": [
+      "entierro-giovanni"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "caterina",
+   "name": "Caterina Olivari",
+   "short": [
+    "Caterina",
+    "Olivari"
+   ],
+   "g": "f",
+   "link": "record",
+   "why": {
+    "es": "El bautismo de Pietro la nombra como su mamá.",
+    "en": "Pietro’s baptism record names her as the mother."
+   },
+   "whySrc": [
+    "bautismo-pietro"
+   ],
+   "ys": "~1861 - ?"
+  },
+  {
+   "id": "agostino",
+   "name": "Agostino Ridolfi",
+   "short": [
+    "Agostino",
+    "Ridolfi"
+   ],
+   "g": "m",
+   "link": "likely",
+   "why": {
+    "es": "En el censo de 1914 vive en la misma casa que Rosa, pero la hoja no dice qué parentesco tenían.",
+    "en": "In the 1914 census he lives in the same house as Rosa, but the page doesn’t say how they were related."
+   },
+   "whySrc": [
+    "censo-1914"
+   ],
+   "ys": "? - 1915"
+  },
+  {
+   "id": "eneko",
+   "name": "Eneko Arrizaga",
+   "short": [
+    "Eneko",
+    "Arrizaga"
+   ],
+   "g": "m",
+   "link": "record",
+   "why": {
+    "es": "El bautismo de Fermín lo nombra como su papá.",
+    "en": "Fermín’s baptism record names him as the father."
+   },
+   "whySrc": [
+    "bautismo-fermin"
+   ],
+   "ys": "1868 - 1940"
+  },
+  {
+   "id": "itziar",
+   "name": "Itziar Uriondo",
+   "short": [
+    "Itziar",
+    "Uriondo"
+   ],
+   "g": "f",
+   "link": "record",
+   "why": {
+    "es": "El bautismo de Fermín la nombra como su mamá.",
+    "en": "Fermín’s baptism record names her as the mother."
+   },
+   "whySrc": [
+    "bautismo-fermin"
+   ],
+   "ys": "~1873 - ?"
+  },
+  {
+   "id": "xoan",
+   "name": "Xoán Teixedo",
+   "short": [
+    "Xoán",
+    "Teixedo"
+   ],
+   "g": "m",
+   "link": "record",
+   "why": {
+    "es": "El bautismo de Antonio lo nombra como su papá.",
+    "en": "Antonio’s baptism record names him as the father."
+   },
+   "whySrc": [
+    "bautismo-antonio"
+   ],
+   "ys": "1870 - 1933"
+  },
+  {
+   "id": "rosalia",
+   "name": "Rosalía Couto",
+   "short": [
+    "Rosalía",
+    "Couto"
+   ],
+   "g": "f",
+   "link": "record",
+   "why": {
+    "es": "El bautismo de Antonio la nombra como su mamá.",
+    "en": "Antonio’s baptism record names her as the mother."
+   },
+   "whySrc": [
+    "bautismo-antonio"
+   ],
+   "ys": "~1874 - ?"
+  },
+  {
+   "id": "benito",
+   "name": "Benito Prado",
+   "short": [
+    "Benito",
+    "Prado"
+   ],
+   "g": "m",
+   "link": "told",
+   "why": {
+    "es": "La familia lo nombra como el papá de Amparo.",
+    "en": "The family names him as Amparo’s father."
+   }
+  },
+  {
+   "id": "anders",
+   "name": "Anders Lindmark",
+   "short": [
+    "Anders",
+    "Lindmark"
+   ],
+   "father": "per",
+   "g": "m",
+   "link": "record",
+   "why": {
+    "es": "El libro de familias de Kalmar pone a Nils entre sus hijos.",
+    "en": "The family book of Kalmar lists Nils among their children."
+   },
+   "whySrc": [
+    "libro-kalmar"
+   ],
+   "ys": "1851 - 1919"
+  },
+  {
+   "id": "maja",
+   "name": "Maja Persdotter",
+   "short": [
+    "Maja",
+    "Persdotter"
+   ],
+   "g": "f",
+   "link": "record",
+   "why": {
+    "es": "El libro de familias de Kalmar pone a Nils entre sus hijos.",
+    "en": "The family book of Kalmar lists Nils among their children."
+   },
+   "whySrc": [
+    "libro-kalmar"
+   ],
+   "ys": "1857 - ?"
+  },
+  {
+   "id": "luca",
+   "name": "Luca Valmora",
+   "short": [
+    "Luca",
+    "Valmora"
+   ],
+   "g": "m",
+   "link": "likely",
+   "why": {
+    "es": "Un Luca Valmora de la misma edad vivía en la misma calle en 1857. Falta ver el bautismo de Giovanni completo.",
+    "en": "A Luca Valmora of the right age lived on the same street in 1857. Giovanni’s full baptism record still has to be read."
+   },
+   "whySrc": [
+    "censo-camogli"
+   ],
+   "ys": "~1825 - ?"
+  },
+  {
+   "id": "per",
+   "name": "Per Lindmark",
+   "short": [
+    "Per",
+    "Lindmark"
+   ],
+   "g": "m",
+   "link": "record",
+   "why": {
+    "es": "El libro de familias de Kalmar pone a Anders entre sus hijos.",
+    "en": "The family book of Kalmar lists Anders among their children."
+   },
+   "whySrc": [
+    "libro-kalmar"
+   ],
+   "ys": "1820 - 1888"
+  }
+ ],
+ "sources": {
+  "acta-martin": {
+   "title": {
+    "es": "Acta de nacimiento de Martín, 1958 (documento inventado para la muestra)",
+    "en": "Martín’s birth record, 1958 (a document invented for the example)"
+   },
+   "short": {
+    "es": "Acta de nacimiento de Martín, 1958",
+    "en": "Martín’s birth record, 1958"
+   },
+   "url": "https://example.com/acta-martin"
+  },
+  "acta-ines": {
+   "title": {
+    "es": "Acta de nacimiento de Inés, 1961 (documento inventado para la muestra)",
+    "en": "Inés’ birth record, 1961 (a document invented for the example)"
+   },
+   "short": {
+    "es": "Acta de nacimiento de Inés, 1961",
+    "en": "Inés’ birth record, 1961"
+   },
+   "url": "https://example.com/acta-ines"
+  },
+  "acta-ernesto": {
+   "title": {
+    "es": "Acta de nacimiento de Ernesto, 1931 (documento inventado para la muestra)",
+    "en": "Ernesto’s birth record, 1931 (a document invented for the example)"
+   },
+   "short": {
+    "es": "Acta de nacimiento de Ernesto, 1931",
+    "en": "Ernesto’s birth record, 1931"
+   },
+   "url": "https://example.com/acta-ernesto"
+  },
+  "permiso-1956": {
+   "title": {
+    "es": "Permiso municipal del taller, 1956 (documento inventado para la muestra)",
+    "en": "City permit for the shop, 1956 (a document invented for the example)"
+   },
+   "short": {
+    "es": "Permiso municipal del taller, 1956",
+    "en": "City permit for the shop, 1956"
+   },
+   "url": "https://example.com/permiso-1956"
+  },
+  "bautismo-amalia": {
+   "title": {
+    "es": "Bautismo de Amalia, 1934 (documento inventado para la muestra)",
+    "en": "Amalia’s baptism, 1934 (a document invented for the example)"
+   },
+   "short": {
+    "es": "Bautismo de Amalia, 1934",
+    "en": "Amalia’s baptism, 1934"
+   },
+   "url": "https://example.com/bautismo-amalia"
+  },
+  "bautismo-ramiro": {
+   "title": {
+    "es": "Bautismo de Ramiro, 1933 (documento inventado para la muestra)",
+    "en": "Ramiro’s baptism, 1933 (a document invented for the example)"
+   },
+   "short": {
+    "es": "Bautismo de Ramiro, 1933",
+    "en": "Ramiro’s baptism, 1933"
+   },
+   "url": "https://example.com/bautismo-ramiro"
+  },
+  "licencia-1959": {
+   "title": {
+    "es": "Licencia de capitán, 1959 (documento inventado para la muestra)",
+    "en": "Captain’s license, 1959 (a document invented for the example)"
+   },
+   "short": {
+    "es": "Licencia de capitán, 1959",
+    "en": "Captain’s license, 1959"
+   },
+   "url": "https://example.com/licencia-1959"
+  },
+  "bautismo-pietro": {
+   "title": {
+    "es": "Bautismo de Pietro, 1889 (documento inventado para la muestra)",
+    "en": "Pietro’s baptism, 1889 (a document invented for the example)"
+   },
+   "short": {
+    "es": "Bautismo de Pietro, 1889",
+    "en": "Pietro’s baptism, 1889"
+   },
+   "url": "https://example.com/bautismo-pietro"
+  },
+  "lista-1910": {
+   "title": {
+    "es": "Lista de pasajeros del Aurora, 1910 (documento inventado para la muestra)",
+    "en": "Passenger list of the Aurora, 1910 (a document invented for the example)"
+   },
+   "short": {
+    "es": "Lista de pasajeros del Aurora, 1910",
+    "en": "Passenger list of the Aurora, 1910"
+   },
+   "url": "https://example.com/lista-1910"
+  },
+  "escritura-1922": {
+   "title": {
+    "es": "Escritura del astillero, 1922 (documento inventado para la muestra)",
+    "en": "Deed to the boatyard, 1922 (a document invented for the example)"
+   },
+   "short": {
+    "es": "Escritura del astillero, 1922",
+    "en": "Deed to the boatyard, 1922"
+   },
+   "url": "https://example.com/escritura-1922"
+  },
+  "entierro-pietro": {
+   "title": {
+    "es": "Registro de entierro de Pietro, 1966 (documento inventado para la muestra)",
+    "en": "Pietro’s burial, 1966 (a document invented for the example)"
+   },
+   "short": {
+    "es": "Registro de entierro de Pietro, 1966",
+    "en": "Pietro’s burial, 1966"
+   },
+   "url": "https://example.com/entierro-pietro"
+  },
+  "censo-1914": {
+   "title": {
+    "es": "Censo de 1914, La Boca (documento inventado para la muestra)",
+    "en": "1914 census, La Boca (a document invented for the example)"
+   },
+   "short": {
+    "es": "Censo de 1914, La Boca",
+    "en": "1914 census, La Boca"
+   },
+   "url": "https://example.com/censo-1914"
+  },
+  "bautismo-fermin": {
+   "title": {
+    "es": "Bautismo de Fermín, 1901 (documento inventado para la muestra)",
+    "en": "Fermín’s baptism, 1901 (a document invented for the example)"
+   },
+   "short": {
+    "es": "Bautismo de Fermín, 1901",
+    "en": "Fermín’s baptism, 1901"
+   },
+   "url": "https://example.com/bautismo-fermin"
+  },
+  "bautismo-antonio": {
+   "title": {
+    "es": "Bautismo de Antonio, 1899 (documento inventado para la muestra)",
+    "en": "Antonio’s baptism, 1899 (a document invented for the example)"
+   },
+   "short": {
+    "es": "Bautismo de Antonio, 1899",
+    "en": "Antonio’s baptism, 1899"
+   },
+   "url": "https://example.com/bautismo-antonio"
+  },
+  "colonia-1936": {
+   "title": {
+    "es": "Registro de la colonia, 1936 (documento inventado para la muestra)",
+    "en": "Colony register, 1936 (a document invented for the example)"
+   },
+   "short": {
+    "es": "Registro de la colonia, 1936",
+    "en": "Colony register, 1936"
+   },
+   "url": "https://example.com/colonia-1936"
+  },
+  "libro-kalmar": {
+   "title": {
+    "es": "Libro de familias de Kalmar (documento inventado para la muestra)",
+    "en": "Family book of Kalmar (a document invented for the example)"
+   },
+   "short": {
+    "es": "Libro de familias de Kalmar",
+    "en": "Family book of Kalmar"
+   },
+   "url": "https://example.com/libro-kalmar"
+  },
+  "lista-1913": {
+   "title": {
+    "es": "Lista de pasajeros, 1913 (documento inventado para la muestra)",
+    "en": "Passenger list, 1913 (a document invented for the example)"
+   },
+   "short": {
+    "es": "Lista de pasajeros, 1913",
+    "en": "Passenger list, 1913"
+   },
+   "url": "https://example.com/lista-1913"
+  },
+  "titulo-1928": {
+   "title": {
+    "es": "Título de tierras, 1928 (documento inventado para la muestra)",
+    "en": "Land title, 1928 (a document invented for the example)"
+   },
+   "short": {
+    "es": "Título de tierras, 1928",
+    "en": "Land title, 1928"
+   },
+   "url": "https://example.com/titulo-1928"
+  },
+  "bautismo-giovanni": {
+   "title": {
+    "es": "Bautismo de Giovanni, 1856 (documento inventado para la muestra)",
+    "en": "Giovanni’s baptism, 1856 (a document invented for the example)"
+   },
+   "short": {
+    "es": "Bautismo de Giovanni, 1856",
+    "en": "Giovanni’s baptism, 1856"
+   },
+   "url": "https://example.com/bautismo-giovanni"
+  },
+  "entierro-giovanni": {
+   "title": {
+    "es": "Entierro de Giovanni, 1921 (documento inventado para la muestra)",
+    "en": "Giovanni’s burial, 1921 (a document invented for the example)"
+   },
+   "short": {
+    "es": "Entierro de Giovanni, 1921",
+    "en": "Giovanni’s burial, 1921"
+   },
+   "url": "https://example.com/entierro-giovanni"
+  },
+  "censo-camogli": {
+   "title": {
+    "es": "Censo de Camogli, 1857 (documento inventado para la muestra)",
+    "en": "Camogli census, 1857 (a document invented for the example)"
+   },
+   "short": {
+    "es": "Censo de Camogli, 1857",
+    "en": "Camogli census, 1857"
+   },
+   "url": "https://example.com/censo-camogli"
+  }
+ },
+ "missing": [
+  {
+   "what": {
+    "es": "El bautismo completo de Giovanni",
+    "en": "Giovanni’s full baptism record"
+   },
+   "why": {
+    "es": "Diría si Luca Valmora era su papá.",
+    "en": "It would say whether Luca Valmora was his father."
+   }
+  },
+  {
+   "what": {
+    "es": "La mamá de Rosa Ridolfi",
+    "en": "Rosa Ridolfi’s mother"
+   },
+   "why": {
+    "es": "El acta de matrimonio de Rosa debería nombrarla.",
+    "en": "Rosa’s marriage record should name her."
+   }
+  },
+  {
+   "what": {
+    "es": "El pueblo de Greta Berg",
+    "en": "Greta Berg’s town"
+   },
+   "why": {
+    "es": "Con el pueblo se puede buscar su libro de familias.",
+    "en": "With the town, its family book can be searched."
+   }
+  }
+ ],
+ "places": {
+  "camogli": {
+   "n": "Camogli",
+   "s": {
+    "es": "Liguria, Italia",
+    "en": "Liguria, Italy"
+   },
+   "at": [
+    9.155,
+    44.348
+   ]
+  },
+  "buenos-aires": {
+   "n": "Buenos Aires",
+   "s": "Argentina",
+   "at": [
+    -58.3816,
+    -34.6037
+   ]
+  },
+  "rosario": {
+   "n": "Rosario",
+   "s": "Argentina",
+   "at": [
+    -60.6393,
+    -32.9468
+   ]
+  },
+  "bermeo": {
+   "n": "Bermeo",
+   "s": {
+    "es": "País Vasco, España",
+    "en": "Basque Country, Spain"
+   },
+   "at": [
+    -2.7217,
+    43.4208
+   ]
+  },
+  "montevideo": {
+   "n": "Montevideo",
+   "s": "Uruguay",
+   "at": [
+    -56.1645,
+    -34.9011
+   ]
+  },
+  "muros": {
+   "n": "Muros",
+   "s": {
+    "es": "Galicia, España",
+    "en": "Galicia, Spain"
+   },
+   "at": [
+    -9.0594,
+    42.775
+   ]
+  },
+  "colonia": {
+   "n": "Colonia",
+   "s": "Uruguay",
+   "at": [
+    -57.844,
+    -34.4626
+   ]
+  },
+  "kalmar": {
+   "n": "Kalmar",
+   "s": {
+    "es": "Suecia",
+    "en": "Sweden"
+   },
+   "at": [
+    16.3616,
+    56.6616
+   ]
+  },
+  "obera": {
+   "n": "Oberá",
+   "s": "Misiones, Argentina",
+   "at": [
+    -55.1199,
+    -27.4871
+   ]
+  }
+ },
+ "mapLabels": [
+  {
+   "n": {
+    "es": "Océano Atlántico",
+    "en": "Atlantic Ocean"
+   },
+   "at": [
+    -28,
+    8
+   ],
+   "far": true
+  },
+  {
+   "n": {
+    "es": "Río de la Plata",
+    "en": "Río de la Plata"
+   },
+   "at": [
+    -56.9,
+    -35.35
+   ]
+  },
+  {
+   "n": {
+    "es": "río Paraná",
+    "en": "Paraná River"
+   },
+   "at": [
+    -60.1,
+    -31.9
+   ]
+  },
+  {
+   "n": {
+    "es": "mar de Liguria",
+    "en": "Ligurian Sea"
+   },
+   "at": [
+    8.9,
+    43.75
+   ]
+  }
+ ],
+ "stories": [
+  {
+   "name": "Valmora",
+   "from": "luca",
+   "intro": {
+    "es": "De un puerto de Liguria a una relojería de Rosario.",
+    "en": "From a port in Liguria to a watch shop in Rosario."
+   },
+   "origin": {
+    "chapters": [
+     {
+      "when": "1482",
+      "title": {
+       "es": "Un valle llamado Valmora",
+       "en": "A valley called Valmora"
+      },
+      "text": {
+       "es": "El apellido parece venir de un valle con moreras, cerca de Camogli. Aparece así en una lista de tierras.",
+       "en": "The surname seems to come from a valley of mulberry trees near Camogli. It is written that way in a list of lands."
+      },
+      "at": [
+       "camogli"
+      ],
+      "who": [],
+      "src": [
+       "censo-camogli"
+      ],
+      "gap": {
+       "es": "No sabemos si la familia viene de ese valle.",
+       "en": "We don’t know whether the family comes from that valley."
+      }
+     }
+    ],
+    "jump": {
+     "n": {
+      "es": "343 años",
+      "en": "343 years"
+     },
+     "text": {
+      "es": "No hay una línea directa entre ese valle y la familia.",
+      "en": "No direct line joins that valley and the family."
+     }
+    }
+   },
+   "chapters": [
+    {
+     "when": "1856",
+     "title": {
+      "es": "Giovanni, carpintero de ribera",
+      "en": "Giovanni, shipwright"
+     },
+     "text": {
+      "es": "Nació en Camogli y pasó la vida reparando barcos de pesca.",
+      "en": "He was born in Camogli and spent his life repairing fishing boats."
+     },
+     "at": [
+      "camogli"
+     ],
+     "who": [
+      "giovanni",
+      "luca"
+     ],
+     "src": [
+      "bautismo-giovanni"
+     ]
+    },
+    {
+     "when": "1910",
+     "title": {
+      "es": "Pietro cruza el mar",
+      "en": "Pietro crosses the sea"
+     },
+     "text": {
+      "es": "Llegó a Buenos Aires a los 21 años, con la caja de herramientas de su papá.",
+      "en": "He reached Buenos Aires at 21, with his father’s toolbox."
+     },
+     "at": [
+      "buenos-aires"
+     ],
+     "who": [
+      "pietro"
+     ],
+     "src": [
+      "lista-1910"
+     ],
+     "go": [
+      "camogli",
+      "buenos-aires"
+     ]
+    },
+    {
+     "when": "1922",
+     "title": {
+      "es": "El astillero de La Boca",
+      "en": "The boatyard in La Boca"
+     },
+     "text": {
+      "es": "Con dos socios compró un astillero pequeño, donde trabajó hasta viejo.",
+      "en": "With two partners he bought a small boatyard, where he worked into old age."
+     },
+     "at": [
+      "buenos-aires"
+     ],
+     "who": [
+      "pietro",
+      "rosa"
+     ],
+     "src": [
+      "escritura-1922"
+     ]
+    },
+    {
+     "when": "1949",
+     "title": {
+      "es": "Ernesto y los relojes",
+      "en": "Ernesto and the watches"
+     },
+     "text": {
+      "es": "A Ernesto no le gustaban los barcos. Se fue a Rosario a aprender relojería.",
+      "en": "Ernesto didn’t like boats. He went to Rosario to learn watchmaking."
+     },
+     "at": [
+      "rosario"
+     ],
+     "who": [
+      "ernesto"
+     ],
+     "by": {
+      "es": "la familia",
+      "en": "the family"
+     },
+     "go": [
+      "buenos-aires",
+      "rosario"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Arrizaga",
+   "from": "eneko",
+   "intro": {
+    "es": "De los libros de un tío a una librería frente al puerto.",
+    "en": "From an uncle’s used books to a shop across from the port."
+   },
+   "chapters": [
+    {
+     "when": "1901",
+     "title": {
+      "es": "Bermeo",
+      "en": "Bermeo"
+     },
+     "text": {
+      "es": "Fermín nació en un pueblo de pescadores del País Vasco.",
+      "en": "Fermín was born in a fishing town in the Basque Country."
+     },
+     "at": [
+      "bermeo"
+     ],
+     "who": [
+      "fermin",
+      "eneko",
+      "itziar"
+     ],
+     "src": [
+      "bautismo-fermin"
+     ]
+    },
+    {
+     "when": "1924",
+     "title": {
+      "es": "Montevideo",
+      "en": "Montevideo"
+     },
+     "text": {
+      "es": "Vino a trabajar con un tío que vendía libros usados.",
+      "en": "He came to work for an uncle who sold used books."
+     },
+     "at": [
+      "montevideo"
+     ],
+     "who": [
+      "fermin"
+     ],
+     "by": {
+      "es": "la familia",
+      "en": "the family"
+     },
+     "go": [
+      "bermeo",
+      "montevideo"
+     ]
+    },
+    {
+     "when": "",
+     "title": {
+      "es": "Amalia y el piano",
+      "en": "Amalia and the piano"
+     },
+     "text": {
+      "es": "Amalia estudió música en Montevideo y se la llevó consigo a Rosario.",
+      "en": "Amalia studied music in Montevideo and took it with her to Rosario."
+     },
+     "at": [
+      "rosario"
+     ],
+     "who": [
+      "amalia"
+     ],
+     "by": {
+      "es": "la familia",
+      "en": "the family"
+     },
+     "go": [
+      "montevideo",
+      "rosario"
+     ],
+     "gap": {
+      "es": "No sabemos en qué año se fue.",
+      "en": "We don’t know what year she left."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Teixedo",
+   "from": "xoan",
+   "intro": {
+    "es": "Una familia que nunca vivió lejos del agua.",
+    "en": "A family that never lived far from the water."
+   },
+   "chapters": [
+    {
+     "when": "1899",
+     "title": {
+      "es": "Muros",
+      "en": "Muros"
+     },
+     "text": {
+      "es": "Antonio nació en un puerto de Galicia, hijo de pescadores.",
+      "en": "Antonio was born in a port in Galicia, to a fishing family."
+     },
+     "at": [
+      "muros"
+     ],
+     "who": [
+      "antonio",
+      "xoan",
+      "rosalia"
+     ],
+     "src": [
+      "bautismo-antonio"
+     ]
+    },
+    {
+     "when": {
+      "es": "Hacia 1926",
+      "en": "About 1926"
+     },
+     "title": {
+      "es": "Colonia del Sacramento",
+      "en": "Colonia del Sacramento"
+     },
+     "text": {
+      "es": "Se fue con dos primos y siguió pescando en el Río de la Plata.",
+      "en": "He left with two cousins and went on fishing in the Río de la Plata."
+     },
+     "at": [
+      "colonia"
+     ],
+     "who": [
+      "antonio"
+     ],
+     "by": {
+      "es": "la familia",
+      "en": "the family"
+     },
+     "go": [
+      "muros",
+      "colonia"
+     ]
+    },
+    {
+     "when": "1959",
+     "title": {
+      "es": "Ramiro, capitán",
+      "en": "Ramiro, captain"
+     },
+     "text": {
+      "es": "Su hijo llevó pasajeros entre las dos orillas.",
+      "en": "His son carried passengers between the two shores."
+     },
+     "at": [
+      "colonia"
+     ],
+     "who": [
+      "ramiro"
+     ],
+     "src": [
+      "licencia-1959"
+     ],
+     "go": [
+      "colonia",
+      "buenos-aires"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Lindmark",
+   "from": "per",
+   "intro": {
+    "es": "De la nieve de Kalmar a la selva de Misiones.",
+    "en": "From the snow of Kalmar to the jungle of Misiones."
+   },
+   "chapters": [
+    {
+     "when": "1884",
+     "title": {
+      "es": "Kalmar",
+      "en": "Kalmar"
+     },
+     "text": {
+      "es": "Nils nació en la costa de Suecia, en una familia de granjeros.",
+      "en": "Nils was born on the coast of Sweden, to a family of farmers."
+     },
+     "at": [
+      "kalmar"
+     ],
+     "who": [
+      "nils",
+      "anders",
+      "maja"
+     ],
+     "src": [
+      "libro-kalmar"
+     ]
+    },
+    {
+     "when": "1913",
+     "title": {
+      "es": "El viaje",
+      "en": "The crossing"
+     },
+     "text": {
+      "es": "Salió con un grupo de familias suecas.",
+      "en": "He set out with a group of Swedish families."
+     },
+     "at": [
+      "obera"
+     ],
+     "who": [
+      "nils"
+     ],
+     "src": [
+      "lista-1913"
+     ],
+     "go": [
+      "kalmar",
+      "obera"
+     ]
+    },
+    {
+     "when": "1936",
+     "title": {
+      "es": "Elsa",
+      "en": "Elsa"
+     },
+     "text": {
+      "es": "Nació en la chacra, entre plantas de yerba mate.",
+      "en": "She was born on the farm, among the yerba mate plants."
+     },
+     "at": [
+      "obera"
+     ],
+     "who": [
+      "greta",
+      "nils"
+     ],
+     "src": [
+      "colonia-1936"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "title": {
+    "es": "Dos barcos y un mismo océano",
+    "en": "Two ships, one ocean"
+   },
+   "text": {
+    "es": "Pietro salió de Camogli y Nils de Kalmar, con tres años de diferencia. Sus nietos Martín e Inés se conocieron en Rosario.",
+    "en": "Pietro left Camogli and Nils left Kalmar, three years apart. Their grandchildren Martín and Inés met in Rosario."
+   },
+   "who": [
+    "pietro",
+    "nils"
+   ],
+   "look": "trip",
+   "trips": [
+    [
+     "pietro",
+     "camogli",
+     "buenos-aires"
+    ],
+    [
+     "nils",
+     "kalmar",
+     "obera"
+    ]
+   ],
+   "left": [
+    "buenos-aires"
+   ],
+   "src": [
+    "lista-1910",
+    "lista-1913"
+   ],
+   "by": {
+    "es": "la familia",
+    "en": "the family"
+   }
+  },
+  {
+   "title": {
+    "es": "La final de 1930",
+    "en": "The 1930 final"
+   },
+   "text": {
+    "es": "Uruguay le ganó a Argentina. Fermín tenía la librería en Montevideo y Pietro el astillero en Buenos Aires. Cada uno decía que estuvo en la tribuna.",
+    "en": "Uruguay beat Argentina. Fermín had his bookshop in Montevideo and Pietro his boatyard in Buenos Aires. Each said he had been in the stands."
+   },
+   "who": [
+    "fermin",
+    "pietro"
+   ],
+   "look": "sides",
+   "sides": [
+    [
+     "Uruguay",
+     [
+      "fermin"
+     ]
+    ],
+    [
+     "Argentina",
+     [
+      "pietro"
+     ]
+    ]
+   ],
+   "proof": {
+    "fermin": {
+     "es": "Lo cuenta la familia",
+     "en": "Told by the family"
+    },
+    "pietro": {
+     "es": "Lo cuenta la familia",
+     "en": "Told by the family"
+    }
+   },
+   "by": {
+    "es": "la familia",
+    "en": "the family"
+   }
+  },
+  {
+   "title": {
+    "es": "Cuatro generaciones con las mismas herramientas",
+    "en": "Four generations with the same tools"
+   },
+   "text": {
+    "es": "La caja de carpintero pasó de papá a hijo. Martín todavía la guarda.",
+    "en": "The carpenter’s box went from father to son. Martín still keeps it."
+   },
+   "who": [
+    "giovanni",
+    "pietro",
+    "ernesto",
+    "martin"
+   ],
+   "look": "chain",
+   "by": {
+    "es": "la familia",
+    "en": "the family"
+   }
+  },
+  {
+   "title": {
+    "es": "Cruzó el mar con una máquina de coser",
+    "en": "She crossed the sea with a sewing machine"
+   },
+   "text": {
+    "es": "Greta la llevó desde Suecia. Con ella cosió las velas del primer barco de Ramiro.",
+    "en": "Greta brought it from Sweden. With it she sewed the sails of Ramiro’s first boat."
+   },
+   "who": [
+    "greta",
+    "ramiro"
+   ],
+   "look": "quote",
+   "by": {
+    "es": "la familia",
+    "en": "the family"
+   }
+  }
+ ]
+}

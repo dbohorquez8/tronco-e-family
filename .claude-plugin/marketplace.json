@@ -1,0 +1,14 @@
+{
+  "name": "tronco-e-family",
+  "description": "Tronco 'e Family: research your family with Claude and make a page of it.",
+  "owner": {
+    "name": "dbohorquez8"
+  },
+  "plugins": [
+    {
+      "name": "tronco-e-family",
+      "source": "./",
+      "description": "Research your family with Claude and turn it into a page of your own, in Spanish and English."
+    }
+  ]
+}

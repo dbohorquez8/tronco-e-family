@@ -1,0 +1,28 @@
+# Your family stays out of the repository.
+# This leaves out the usual names only. Look at `git status` before each commit.
+
+# the project folder that the skills make, and the page
+/family-tree*/
+tree.html
+tree.json
+example.html
+
+# its files, wherever they are
+family.json
+notes.md
+map.json
+photos/
+documents/
+*.ged
+*.gedcom
+*.heic
+*.zip
+
+# the invented family of the example does belong here
+!/skills/tree-page/assets/example/family.json
+!/skills/tree-page/assets/example/map.json
+!/skills/tree-page/assets/example/photos/
+
+__pycache__/
+.DS_Store
+.claude/settings.local.json
