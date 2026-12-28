@@ -6,7 +6,7 @@ The people in the photos have nothing to do with the invented names, dates and s
 
 ## Faces made with AI
 
-These nine people don't exist. A computer made their faces: `clara.jpg`, `julian.jpg`, `ines.jpg`, `martin.jpg`, `lucia.jpg`, `ernesto.jpg`, `amalia.jpg`, `ramiro.jpg` and `elsa.jpg`, in `skills/tree-page/assets/example/photos/`. They also appear in `docs/sample.png`.
+These nine people don't exist. A computer made their faces: `clara.jpg`, `julian.jpg`, `ines.jpg`, `martin.jpg`, `lucia.jpg`, `ernesto.jpg`, `amalia.jpg`, `ramiro.jpg` and `elsa.jpg`, in `skills/tree-page/assets/example/photos/`. They also appear in the pictures of `docs/`.
 
 They were cut from the sample pictures of two collections by David Beniaguev, both under the MIT License. Their pages say that every image is synthetic, and that there are no privacy or license issues with them (read on 28 December 2026).
 

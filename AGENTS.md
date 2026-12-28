@@ -17,7 +17,8 @@ For whoever changes the plugin, person or assistant. Someone who only wants to m
 | `skills/tree-page/assets/template.html` | The whole page: style, words in each language (`LANGS`) and code, with no library |
 | `skills/tree-page/scripts/build.py` | Checks `family.json` and writes the page |
 | `skills/story-maps/scripts/make_map.py` | Draws `map.json` from the outlines in `assets/` |
-| `docs/sample.png` | The picture in the README |
+| `README.md`, `README.es.md` | The same page in two languages. Change both |
+| `docs/` | Their pictures: real captures of the example, never of a real family. Take them again when the page changes |
 
 ## Rules of the code
 
