@@ -41,9 +41,9 @@ claude plugin install tronco-e-family@tronco-e-family
 
 Agrega primero el plugin en la web, con la misma cuenta. Si Duet no lo encuentra, descarga este repositorio como zip y adjúntalo en el chat.
 
-**Otros asistentes**
+**Otros agentes**
 
-Dale esta carpeta al asistente. Tiene que poder leer archivos y correr Python 3.8 o más nuevo.
+El plugin está hecho y probado para Claude. Probablemente también funcione bien con otros agentes que puedan leer archivos y correr Python 3.8 o más nuevo. Dales esta carpeta.
 
 ## Empezar
 

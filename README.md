@@ -41,9 +41,9 @@ claude plugin install tronco-e-family@tronco-e-family
 
 Add the plugin on the web first, with the same account. If Duet doesn't find it, download this repository as a zip file and attach it to your chat.
 
-**Other assistants**
+**Other agents**
 
-Give the assistant this folder. It must be able to read files and run Python 3.8 or later.
+This plugin is made and tested for Claude. It will probably work fine with other agents that can read files and run Python 3.8 or later. Give the agent this folder.
 
 ## Start
 
