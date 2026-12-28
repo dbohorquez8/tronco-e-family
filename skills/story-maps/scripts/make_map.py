@@ -188,6 +188,16 @@ def main():
         'labels': d.get('mapLabels') or [],
         'places': at,  # so that build.py can tell when the map is out of date
     }
+    if d.get('mapRivers'):  # the rivers the stories go along, drawn brighter: each point takes the line nearest to it
+        q, features = load('rivers')
+        lines, bright = [(bb, decode(flat, q)) for _, rings in features for bb, flat in rings], []
+        for p in d['mapRivers']:
+            near1 = [(min(math.hypot(a - p[0], b - p[1]) for a, b in pts), n) for n, (bb, pts) in enumerate(lines) if bb[0] - .5 < p[0] < bb[2] + .5 and bb[1] - .5 < p[1] < bb[3] + .5]
+            if not near1 or min(near1)[0] > .5:
+                print(f'warning: mapRivers: no river of the map is near {p}, so nothing was drawn brighter there')
+            elif min(near1)[1] not in bright:
+                bright.append(min(near1)[1])
+        m['bright'], m['brightAt'] = ''.join(path(run, False, .5) for n in bright for b in near for run in clip_line(lines[n][1], b)), d['mapRivers']
     out = os.path.join(folder, 'map.json')
     with open(out, 'w', encoding='utf8') as f:
         json.dump(m, f, ensure_ascii=False, separators=(',', ':'))

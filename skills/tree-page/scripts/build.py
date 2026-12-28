@@ -24,13 +24,13 @@ PICTURES = ('jpg', 'jpeg', 'png', 'webp')
 
 # The fields of each thing: s a text, l a list, d an object, b true or false
 FIELDS = {
-    'family': dict(lang='s', langs='l', title='s', updated='s', root='s', askWho='b', people='l', sources='d', missing='l', note='s', stories='l', places='d', mapLabels='l', facts='l'),
+    'family': dict(lang='s', langs='l', title='s', updated='s', root='s', askWho='b', people='l', sources='d', missing='l', note='s', stories='l', places='d', mapLabels='l', mapRivers='l', ownStories='b', facts='l'),
     'person': dict(id='s', name='s', short='l', father='s', mother='s', g='s', link='s', why='s', whySrc='l', living='b', ys='s', born='d', years='s', place='s', headline='s', life='l', also='s', gap='s', caution='s', cautionSrc='l', maybe='b', unnamed='b', photo='d', ref='s'),
     'born': dict(when='s', place='s'),
     'photo': dict(file='s', by='s', src='l'),
     'life': dict(when='s', title='s', text='s', k='s', src='l', by='s', at='s', kin='b'),
     'source': dict(title='s', short='s', url='s'),
-    'place': dict(n='s', s='s', at='l'),
+    'place': dict(n='s', s='s', at='l', wide='b'),
     'missing': dict(what='s', why='s'),
     'label': dict(n='s', at='l', far='b'),
     'story': {'name': 's', 'from': 's', 'intro': 's', 'chapters': 'l', 'origin': 'd'},
@@ -154,6 +154,9 @@ def shape(d):
     for m in top.get('missing') or []:
         if not form('missing', m, 'missing').get('what'):
             bad.append('missing: each needs "what"')
+    for a in top.get('mapRivers') or []:
+        if not (isinstance(a, list) and len(a) == 2 and all(isinstance(x, (int, float)) for x in a)):
+            bad.append('mapRivers: each one is a point on a river, [longitude, latitude]')
     for m in top.get('mapLabels') or []:
         m = form('mapLabels', m, 'label')
         if not m.get('n') or not position(m.get('at')):
@@ -525,7 +528,7 @@ def icon(folder):
 
 
 def additions(folder, name):
-    """What a site of one's own adds to the page, from site/head.html or site/body.html. references/your-own-site.md explains it."""
+    """What a site of one's own adds to the page, from site/head.html, site/body.html or site/fonts.css. references/your-own-site.md explains it."""
     f = os.path.join(folder, 'site', name)
     if not os.path.exists(f):
         return ''
@@ -533,7 +536,10 @@ def additions(folder, name):
         return h.read()
 
 
-def fonts(text):
+def fonts(text, folder):
+    own = additions(folder, 'fonts.css')
+    if own:  # a site that brings its letters from somewhere else
+        return own
     parts = ['latin'] + (['latin-ext'] if re.search('[\u0100-\u02ff\u1e00-\u1eff]', text) else [])
     ranges = {'latin': 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD', 'latin-ext': 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0,U+2C60-2C7F,U+A720-A7FF'}
     css = []
@@ -544,6 +550,26 @@ def fonts(text):
                     b = base64.b64encode(f.read()).decode()
                 css.append(f'@font-face{{font-family:"{family}";font-weight:{weight};font-style:{style};src:url(data:font/woff2;base64,{b}) format("woff2");unicode-range:{ranges[part]}}}')
     return '\n'.join(css)
+
+
+def write(folder, target, lang, title, d, apart):
+    """The page. With apart, the family goes to tree.json, or nowhere if there is none: then site/head.html says where it comes from."""
+    with open(os.path.join(ASSETS, 'template.html'), encoding='utf8') as f:
+        page = f.read()
+    plain = json.dumps(d, ensure_ascii=False, separators=(',', ':'))
+    data = plain.replace('<', '\\u003c').replace('\u2028', '\\u2028').replace('\u2029', '\\u2029')
+    mark, notes = icon(folder)
+    for n in notes:
+        print('look at:', n)
+    fill = {'/*{{FONTS}}*/': fonts(data, folder), '{{LANG}}': html.escape(lang), '{{TITLE}}': html.escape('' if apart else title), '{{DATA}}': '' if apart else data, '{{ICON}}': mark, '{{HEAD}}': additions(folder, 'head.html'), '{{BODY}}': additions(folder, 'body.html')}
+    page = re.sub(r'/\*\{\{FONTS\}\}\*/|\{\{(?:LANG|TITLE|DATA|ICON|HEAD|BODY)\}\}', lambda x: fill[x.group()], page)
+    if apart and d:
+        beside = os.path.join(os.path.dirname(target), 'tree.json')
+        with open(beside, 'w', encoding='utf8') as f:
+            f.write(plain)
+        print(f'{beside}: the data. The page asks for it, so it opens only from a server, not with a double click')
+    with open(target, 'w', encoding='utf8') as f:
+        f.write(page)
 
 
 def main():
@@ -559,6 +585,9 @@ def main():
         with open(os.path.join(folder, 'family.json'), encoding='utf-8-sig') as f:
             d = json.load(f)
     except FileNotFoundError:
+        if apart and not only and 'data' in additions(folder, 'head.html'):  # a site that keeps the family on its own server
+            write(folder, target, 'en', '', None, True)
+            return print(f'{target}: the page alone, with no family in it. site/head.html says where the family comes from')
         sys.exit(f'There is no family.json in {folder}')
     except json.JSONDecodeError as e:
         sys.exit(f'family.json is not valid JSON: line {e.lineno}, column {e.colno}: {e.msg}')
@@ -596,28 +625,11 @@ def main():
         with open(m, encoding='utf8') as f:
             d['map'] = json.load(f)
         drawn = d['map'].pop('places', {})
-        if any(drawn.get(k) != d['places'][k]['at'] for k in used) or (d.get('mapLabels') or []) != d['map'].get('labels'):
+        if any(drawn.get(k) != d['places'][k]['at'] for k in used) or (d.get('mapLabels') or []) != d['map'].get('labels') or (d.get('mapRivers') or []) != d['map'].pop('brightAt', []):
             print('look at: places changed after the map was drawn. Run make_map.py of the skill story-maps again, then build')
     elif used:
         print('look at: the stories or facts name places, but there is no map.json, so they show without a map. The skill story-maps draws it')
-    with open(os.path.join(ASSETS, 'template.html'), encoding='utf8') as f:
-        page = f.read()
-    plain = json.dumps(d, ensure_ascii=False, separators=(',', ':'))
-    data = plain.replace('<', '\\u003c').replace('\u2028', '\\u2028').replace('\u2029', '\\u2029')
-    lang = first
-    title = pick(d.get('title'), first, first, languages) or {'es': 'Árbol familiar'}.get(first, 'Family tree')
-    mark, notes = icon(folder)
-    for n in notes:
-        print('look at:', n)
-    fill = {'/*{{FONTS}}*/': fonts(data), '{{LANG}}': html.escape(lang), '{{TITLE}}': html.escape('' if apart else title), '{{DATA}}': '' if apart else data, '{{ICON}}': mark, '{{HEAD}}': additions(folder, 'head.html'), '{{BODY}}': additions(folder, 'body.html')}
-    page = re.sub(r'/\*\{\{FONTS\}\}\*/|\{\{(?:LANG|TITLE|DATA|ICON|HEAD|BODY)\}\}', lambda x: fill[x.group()], page)
-    if apart:
-        beside = os.path.join(os.path.dirname(target), 'tree.json')
-        with open(beside, 'w', encoding='utf8') as f:
-            f.write(plain)
-        print(f'{beside}: the data. The page asks for it, so it opens only from a server, not with a double click')
-    with open(target, 'w', encoding='utf8') as f:
-        f.write(page)
+    write(folder, target, first, pick(d.get('title'), first, first, languages) or {'es': 'Árbol familiar'}.get(first, 'Family tree'), d, apart)
     print(f'{target}: {os.path.getsize(target) / 1e6:.1f} MB, {len(d["photos"])} photos{", with the map" if d.get("map") else ""}')
 
 

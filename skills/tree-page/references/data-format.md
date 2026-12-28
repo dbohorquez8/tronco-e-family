@@ -59,7 +59,8 @@ Any text can be written once, or once for each language:
 | `people`, `sources` | Below |
 | `missing` | What is still to be found: `what` and `why` |
 | `note` | A line at the foot of the page |
-| `stories`, `places`, `mapLabels`, `facts` | Optional. Their own skills explain them |
+| `stories`, `places`, `mapLabels`, `mapRivers`, `facts` | Optional. Their own skills explain them |
+| `ownStories` | `true` shows each person only the stories of their own surnames. Without it, those of the other branches come after them. Someone with no story of their own sees them all |
 
 ## A person
 

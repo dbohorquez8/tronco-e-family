@@ -22,6 +22,7 @@ It needs stories first (`surname-stories`). The outlines come with this skill an
    "mapLabels": [{"n": "Atlantic Ocean", "at": [-28, 8], "far": true}, {"n": "Paraná river", "at": [-60.1, -31.9]}]
    ```
    When the page has two languages, names of seas and rivers and of countries go in both: `"n": {"en": "Atlantic Ocean", "es": "Océano Atlántico"}`, `"s": {"en": "Liguria, Italy", "es": "Liguria, Italia"}`. Towns are written once.
+   Two more, only if they help. `mapRivers` draws a river brighter, for a story that goes along it: give a point on it, or one for each stretch, because a long river comes in several (`"mapRivers": [[-60.6, -31.8]]`). And `"wide": true` in a place shows its chapter from farther away, for a place far from the rest of the story, so that its country is recognized.
 4. Draw it, then build the page with `tree-page`:
    ```
    python3 ${CLAUDE_SKILL_DIR}/scripts/make_map.py family-tree
@@ -29,6 +30,6 @@ It needs stories first (`surname-stories`). The outlines come with this skill an
    (The script is `scripts/make_map.py` in this skill's folder.) It writes `family-tree/map.json` and says which countries it found. A warning about the sea nearly always means that longitude and latitude are swapped, or a minus sign is missing.
 5. Open each story and go through its chapters. Is the point in the right place? Do two names lie on each other?
 
-Run it again whenever a place or a name of the sea is added or moved, and then build. The builder says so if you forget.
+Run it again whenever a place, a name of the sea or a point of `mapRivers` is added or moved, and then build. The builder says so if you forget.
 
 The dotted line joins two places. It isn't the road they took, and the page says so. Borders are today's. If the family lived under other borders, say it in the text. Don't put a living person's address on the map: the town is the smallest unit.

@@ -11,6 +11,7 @@ family-tree/
   site/
     head.html      optional, goes at the end of <head>
     body.html      optional, goes right after the page and before its code
+    fonts.css      optional, in place of the letters that come inside the page
 ```
 
 ## The icon
@@ -20,6 +21,8 @@ The page comes with a cut trunk. Put `icon.svg`, `icon.png` or `icon.ico` in the
 ## Colors, buttons and code
 
 `site/head.html` and `site/body.html` go into the page as they are. Colors are changed in the first with a `<style>`: the names of the colors are at the top of the style in `assets/template.html`. An empty `<div id="site">` waits at the foot of the page for buttons of one's own.
+
+`site/fonts.css` is for a site that doesn't let a page carry its own letters: write there where they come from, or leave it with a comment and load them in `head.html`. The page asks for `Newsreader` and `Hanken Grotesk`, and uses the ones of the device if they don't come.
 
 These files can hold any code, so use only what the person wrote or asked for.
 
@@ -38,12 +41,31 @@ writes the page without the family in it, and the family in `tree.json`. The pag
 window.SITE = {
   data: () => fetch('/my-family').then(r => r.json()),   // in place of tree.json. The same shape as tree.json
   photos: () => fetch('/my-photos').then(r => r.json()), // {"id of a person": {"full": "address", "mini": "address"}}, added to the ones in the page
-  me: 'clara'                                            // who is looking, if the site already knows. null if they aren't in the tree
+  me: 'clara',                                           // who is looking, if the site already knows. null if they aren't in the tree
+  leave: '/who'                                          // where "That's not me" leads, when the site is the one that asks who is looking
 };
 </script>
 ```
 
-All three are optional. `window.TREE` is there once the page has started:
+All of them are optional. If `data` is there, the page can also be built with no `family.json` in the folder: it comes out alone, with no family in it, and what the site gives isn't checked by the builder.
+
+## Gaps that relatives can fill in
+
+If the site has a form of its own, the tree, the fan and the cards can show a button in each empty place ("+ Father", "+ surname") that opens it:
+
+```js
+SITE.gaps = {
+  can: (person, what) => true,  // may this be asked about this person? what: 'parents', 'name', 'surname' or 'dates'
+  given: (id, what) => '',      // what this visitor already sent and nobody has reviewed, or ''. It shows in the gap as a draft
+  ask: (id, what) => {}         // they pressed the button: open the form. Here 'father' or 'mother' come in place of 'parents'
+}
+```
+
+The page only shows the gaps. Receiving the answers, reviewing them and keeping them is the site's work. After one is sent call `TREE.redraw()`, and after one is accepted `TREE.renew()`.
+
+## What the page offers to that code
+
+`window.TREE` is there once the page has started:
 
 | | |
 |---|---|
