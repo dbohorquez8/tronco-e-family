@@ -1,64 +1,34 @@
 <img src="docs/en/cover.webp" width="100%" alt="Tronco 'e Family. One trunk of a family. A cut trunk with two leaves, beside a family tree on a computer and one person's card on a phone">
 
-Tell Claude what you know about your family. It looks for the rest with you, and makes a page of it that is yours.
+Tronco 'e Family is a plugin for Claude. It helps you find your ancestors and puts your family tree on a page.
 
-**[Install](#install)** · **[Your family's data](#your-familys-data)** · **[En español](README.es.md)**
+In the Spanish of Colombia's Caribbean coast, *¡tronco 'e familia!* means one heck of a family. A *tronco* is also the trunk of a tree.
 
-*In the Spanish of Colombia's Caribbean coast, "¡tronco 'e familia!" means one heck of a family. A tronco is also the trunk of a tree.*
+[Leer en español](README.es.md)
 
-## Everyone in one tree
+## The page
 
-Tap someone to follow their line and read their life, with the source of each fact.
+Select a person in the **Tree** to read about their life. Each fact shows its source.
 
 <img src="docs/en/tree.gif" width="100%" alt="The tree of an invented family, coming closer to a great-grandfather. His card opens with his years, his story and the record behind each event">
 
-## A fan for each person
-
-Put anyone in the middle. The empty places show who is still to be found.
+The **Fan** shows the ancestors of one person. The gaps are the people you haven't found yet.
 
 <img src="docs/en/fan.webp" width="100%" alt="A fan chart with Clara in the middle and five generations of ancestors around her, in one color for each grandparent">
 
-## The story of a surname
-
-The map moves with each chapter. It is drawn on your computer, with no map service.
+**Stories** follow a surname across a map. **Curious facts** show what relatives have in common, such as a name that repeats. Both are optional.
 
 <img src="docs/en/story.webp" width="100%" alt="A chapter of a story: in 1910 Pietro crosses the sea, with a dotted line on the map from Camogli to Buenos Aires">
 
-## What ties them together
-
-<img src="docs/en/facts.webp" width="100%" alt="Curious facts: the names that repeat the most, four generations with the same tools, and a sewing machine that crossed the sea">
-
-## Two languages, one button
-
-<img src="docs/languages.webp" width="100%" alt="The same card in Spanish and in English, with the record that shows whose father he was">
-
-## On a phone too
-
-<img src="docs/en/phone.webp" width="100%" alt="The tree, the fan and a card on the screen of a phone">
-
-<br>
-
-## How it begins
-
-> **You:** I want to make my family tree.
->
-> **Claude:** You tell me what you already know, and I put it on a page right away. Then we look for documents. Shall we begin?
->
-> **You:** Yes. I'm Clara. My dad is Martín, and his dad was Ernesto, born in Buenos Aires around 1930.
->
-> **Claude:** Here is your first page. Next I'd look for Ernesto's birth record, because it should name his parents.
-
-To see one before you start, ask **"Show me an example of the page"**.
-
-By default it covers you, your ancestors, and your children and grandchildren. Brothers, sisters, uncles, aunts and cousins go in if you ask.
+The page works on computers and phones, in English and Spanish.
 
 ## Install
 
-**Claude, on the web or in the desktop app**
+**Claude on the web or desktop**
 
 1. Open **Customize > Plugins > Add > Add marketplace**.
 2. Enter `dbohorquez8/tronco-e-family`.
-3. Find Tronco 'e Family in the list and add it.
+3. Add Tronco 'e Family from the list.
 
 **Claude Code**
 
@@ -67,45 +37,30 @@ claude plugin marketplace add dbohorquez8/tronco-e-family
 claude plugin install tronco-e-family@tronco-e-family
 ```
 
-**Claude Duet:** add it to Claude on the web first, with the same account. If it doesn't show, download this repository as a zip, attach it in the chat and write "Use the instructions in this file to make my family tree".
+**Claude Duet**
 
-<details>
-<summary>Somewhere else, or without code</summary>
+Add the plugin on the web first, with the same account. If Duet doesn't find it, download this repository as a zip file and attach it to your chat.
 
-<br>
+**Other assistants**
 
-The skills are plain text, and one Python file builds the page: Python 3.8 or later, nothing to install, no internet. Give the folder to an assistant that can read files and run it. Where no code can run, Claude can still ask, research and keep your notes, and the page is built later somewhere else.
+Give the assistant this folder. It must be able to read files and run Python 3.8 or later.
 
-</details>
+## Start
 
-<details>
-<summary>The seven skills</summary>
+Write "I want to make my family tree". Claude asks what you know and makes a first page from your answers. Then it helps you look for records, mostly on FamilySearch. FamilySearch is free, but you need an account.
 
-<br>
+The tree includes you, your ancestors, your children and your grandchildren. If you want other relatives in it, ask Claude to add them.
 
-| Skill | What for |
-|---|---|
-| `start-family-tree` | Explains, asks, and sets up the project |
-| `find-records` | Where to look, how to read a document, and when to believe it |
-| `familysearch` | Open the free account, search, and take out the facts |
-| `tree-page` | The page: tree, fan, cards and photos |
-| `surname-stories` | Optional: the story of each surname |
-| `story-maps` | Optional: the map of those stories |
-| `curious-facts` | Optional: what ties relatives to each other |
+To see a sample first, write "Show me an example of the page".
 
-</details>
+## Privacy
 
-## Your family's data
+The page is a file, and you decide where to put it. **It has no password.** Anyone who opens it can read everything, including the names of living relatives.
 
-- **The page is a file of yours.** It calls no outside service. You decide where to put it.
-- **It has no password.** Anyone who opens it can read all of it, names of living relatives included.
-- **FamilySearch is a separate site,** with its own account and terms.
-- **Working inside a copy of this repository?** `.gitignore` leaves out the `family-tree/` folder and the usual names (`family.json`, `notes.md`, `photos/`, `.ged`, the finished page), but it can't recognize a file with another name. Look at `git status` before each commit, or keep your family in a folder outside this one.
-
-Your own icon, colors, buttons or server go in your family's folder, without changing the code: [your-own-site.md](skills/tree-page/references/your-own-site.md).
+If you work in a copy of this repository, keep your family's files in a folder called `family-tree`. Git ignores that folder.
 
 ## License
 
-MIT, except the photos, fonts and maps, which keep their own: [CREDITS.md](CREDITS.md).
+MIT. The photos, fonts and maps have their own licenses, listed in [CREDITS.md](CREDITS.md).
 
-The family in these pictures is invented. **Its nine faces of today were made with AI and belong to nobody.** The eight old photos are real, of unknown people, in the public domain.
+The family in the pictures is invented. The modern faces were made with AI. The old photos show real people whose names are unknown.
