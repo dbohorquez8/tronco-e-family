@@ -4,7 +4,7 @@ Cuéntale a Claude lo que sabes de tu familia. Busca el resto contigo y lo convi
 
 **[Instalar](#instalar)** · **[Los datos de tu familia](#los-datos-de-tu-familia)** · **[In English](README.md)**
 
-<sub>En costeño, "¡tronco 'e familia!" es tremenda familia. Y el tronco es también el del árbol.</sub>
+*En costeño, "¡tronco 'e familia!" es tremenda familia. Y el tronco es también el del árbol.*
 
 ## Todos en un árbol
 

@@ -4,7 +4,7 @@ Tell Claude what you know about your family. It looks for the rest with you, and
 
 **[Install](#install)** · **[Your family's data](#your-familys-data)** · **[En español](README.es.md)**
 
-<sub>In the Spanish of Colombia's Caribbean coast, "¡tronco 'e familia!" means one heck of a family. A tronco is also the trunk of a tree.</sub>
+*In the Spanish of Colombia's Caribbean coast, "¡tronco 'e familia!" means one heck of a family. A tronco is also the trunk of a tree.*
 
 ## Everyone in one tree
 
